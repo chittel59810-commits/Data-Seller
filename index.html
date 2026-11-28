@@ -118,11 +118,12 @@
         .section-box { background: #ffffff; padding: 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 14px; }
         .section-title { font-size: 15px; font-weight: bold; color: #0d47a1; border-bottom: 2px solid #eef6ff; padding-bottom: 8px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
 
-        /* Operator Switcher (Mytel / Atom / Any Bill) */
-        .op-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
-        .op-btn { padding: 10px 4px; font-size: 13px; background: #f1f3f5; color: #495057; border: 2px solid transparent; margin: 0; }
+        /* Operator Switcher (Mytel / Atom / U9 / Any Bill) */
+        .op-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
+        .op-btn { padding: 10px 2px; font-size: 12px; background: #f1f3f5; color: #495057; border: 2px solid transparent; margin: 0; }
         .op-btn.active-mytel { background: #fff0e6; color: #ff6b00; border-color: #ff6b00; }
         .op-btn.active-atom { background: #e6f2ff; color: #0056b3; border-color: #0056b3; }
+        .op-btn.active-u9 { background: #f3e8ff; color: #6f42c1; border-color: #6f42c1; }
         .op-btn.active-any { background: #e8f5e9; color: #2e7d32; border-color: #2e7d32; }
 
         /* Sub-category Tabs */
@@ -200,7 +201,7 @@
 <div class="container">
     <div class="notice-bar">
         <marquee behavior="scroll" direction="left" scrollamount="5">
-            📢 24 နာရီ (24Hr) အချိန်မရွေး Order တင်နိုင်ပါပြီ! ⏰ MB/Data များကို မနက် 7:00 မှ ည 7:00 အတွင်း ထည့်သွင်းပေးပါသည်။ 📱 Any Bill (All Operators) 1,000 Ks = 980 Ks ဖြင့် ဝယ်ယူနိုင်ပါပြီ။ 🔐 Wave Password ဖြင့် ငွေထုတ်စနစ် အသစ်ပါဝင်ပါပြီ။
+            📢 24 နာရီ (24Hr) အချိန်မရွေး Order တင်နိုင်ပါပြီ! ⏰ MB/Data များကို မနက် 7:00 မှ ည 7:00 အတွင်း ထည့်သွင်းပေးပါသည်။ 📱 Any Bill (All Operators) 1,000 Ks = 980 Ks ဖြင့် ဝယ်ယူနိုင်ပါပြီ။ 🟣 U9 Data & Plan များ စုံလင်စွာ ရရှိပါပြီ။
         </marquee>
     </div>
 
@@ -236,7 +237,7 @@
             <!-- ==================== PAGE 1: DATA / BILL / PLAN ဝယ်ယူရန် ==================== -->
             <div id="page-shop">
                 <div class="section-box">
-                    <div class="section-title">🛒 Data / Any Bill / Plan ဝယ်ယူရန် (24Hr)</div>
+                    <div class="section-title">🛒 Data / U9 / Any Bill ဝယ်ယူရန် (24Hr)</div>
                     <label>ထည့်သွင်းမည့် ဖုန်းနံပါတ် ရိုက်ထည့်ပါ:</label>
                     <input type="tel" id="target-phone" maxlength="11" inputmode="numeric" placeholder="ဥပမာ - 09xxxxxxxxx">
 
@@ -244,6 +245,7 @@
                     <div class="op-grid">
                         <button id="op-mytel" class="op-btn active-mytel" onclick="selectOperator('mytel')">🟠 Mytel</button>
                         <button id="op-atom" class="op-btn" onclick="selectOperator('atom')">🔵 Atom</button>
+                        <button id="op-u9" class="op-btn" onclick="selectOperator('u9')">🟣 U9</button>
                         <button id="op-any" class="op-btn" onclick="selectOperator('any')">📱 Any Bill</button>
                     </div>
 
@@ -634,7 +636,7 @@
     fetchServerPackages();
 
     function forgotPassword() {
-        alert("🔑 Password မေ့သွားပါသလား?\n\n💬 Telegram: @htet7701\n📞 Viber: 09764088902");
+        alert("🔑 Password မေ့သွားပါသလား?\n\n💬 Telegram: @htet7701\n📞 Viber: 09764088902 ကိုဆက်သွယ်မေးမြန်ပါ");
     }
 
     function toggleAuthMode() {
@@ -649,7 +651,6 @@
         const pass = document.getElementById('auth-pass').value.trim();
         if (!phone || !pass) return alert("ဖုန်းနံပါတ်နှင့် Password ပြည့်စုံစွာထည့်ပါ။");
 
-        // အကောင့်သစ်ဖွင့်လျှင် ဖုန်းနံပါတ် တစ်ခုလျှင် တစ်ကောင့်သာ ဖွင့်နိုင်ရန် စစ်ဆေးခြင်း
         if (!isLoginMode && !/^09\d{7,9}$/.test(phone)) {
             return alert("⚠️ ဖုန်းနံပါတ် မှားယွင်းနေပါသည်။\n09 ဖြင့်စသော ဂဏန်းသီးသန့် (၉ လုံး မှ ၁၁ လုံးအတွင်း) သာ ရိုက်ထည့်ပါ။ စာသားနှင့် Space မထည့်ပါနှင့်။");
         }
@@ -719,6 +720,7 @@
         currentOperator = op;
         document.getElementById('op-mytel').className = op === 'mytel' ? 'op-btn active-mytel' : 'op-btn';
         document.getElementById('op-atom').className = op === 'atom' ? 'op-btn active-atom' : 'op-btn';
+        document.getElementById('op-u9').className = op === 'u9' ? 'op-btn active-u9' : 'op-btn';
         document.getElementById('op-any').className = op === 'any' ? 'op-btn active-any' : 'op-btn';
 
         const subContainer = document.getElementById('sub-tabs-container');
@@ -739,6 +741,13 @@
                 <button id="sub-atom_otp" class="sub-btn" onclick="loadSubPackages('atom_otp')">OTP Data</button>
             `;
             loadSubPackages('atom_bill');
+        } else if (op === 'u9') {
+            subContainer.innerHTML = `
+                <button id="sub-u9_normal" class="sub-btn active" onclick="loadSubPackages('u9_normal')">Normal</button>
+                <button id="sub-u9_plan" class="sub-btn" onclick="loadSubPackages('u9_plan')">Plan</button>
+                <button id="sub-u9_min" class="sub-btn" onclick="loadSubPackages('u9_min')">Min</button>
+            `;
+            loadSubPackages('u9_normal');
         } else {
             subContainer.innerHTML = `
                 <button id="sub-any_bill" class="sub-btn active" onclick="loadSubPackages('any_bill')">All Operators Ph Bill</button>
@@ -756,15 +765,17 @@
         const noteBox = document.getElementById('shop-note-box');
         let notes = [];
 
-        } else if (subCat === 'any_bill') {
+        if (subCat === 'any_bill') {
             notes.push("📱 <b>Any Bill:</b> Mytel, Atom, Ooredoo, MPT မည်သည့် Operator မဆို 1,000 Ks = 980 Ks ဖြင့် ၂၄ နာရီ ဝယ်ယူနိုင်ပါသည်။");
         }
-          if (subCat === 'u9_plan') {
-            notes.push("📌 <b>မှတ်ချက်:</b> *140*55# ( Planပါမှ ထည့်ရမယ်)Billချေး/B2B ဖြစ်ပါက Billပဲ ရောက်ပါမယ်သေချာစစ်ပြီးမှတင်ပေးပါ။");
+
+        if (subCat === 'u9_plan') {
+            notes.push("📌 <b>မှတ်ချက်:</b> *140*55# (Plan များသာ စစ်ရန်)");
         }
-         if (subCat === 'u9_normal') {
-            notes.push("📌 <b>မှတ်ချက်:</b> ဆတိုးရ👉ပါတဲ့ သတ်တမ်းထည့်မယ်1day-3d-1m👈❌ ƁƖԼԼချေးမရ / Ɓ2Ɓ မရ❌။");
+        if (subCat === 'u9_normal') {
+            notes.push("📌 <b>မှတ်ချက်:</b> ဆတိုးရပါတယ် သက်တမ်းတိုးပါတယ်");
         }
+
         if (currentOperator === 'atom') {
             notes.push("⚠️ <b>Atom သတိပြုရန်:</b> ဘေလ်ချေးထားသော (ကြိုသုံးယူထားသော) ဆင်းမ်ကတ်များ ထည့်သွင်း၍ မရပါ။");
         }
@@ -775,7 +786,7 @@
             notes.push("📌 <b>မှတ်ချက်:</b> တစ်နေ့လျှင် တစ်ကြိမ်သာ ထည့်သွင်း၍ ရပါမည်။");
         }
         if (subCat === 'atom_otp') {
-            notes.push("📌 <b>မှတ်ချက်:</b> တနင်္လာ နှင့် အင်္ဂါ (၂) ရက်သာ ရပါမည်။ OTP တစ်ကြိမ်ယူပါသည် — ဖုန်းဆက်ပေးပါ (ဆတိုး အကြိုက်ရ)။");
+            notes.push("📌 <b>မှတ်ချက်:</b> တနင်္လာ နှင့် အင်္ဂါ (၂) ရက်သာ ရပါမည်။ OTP တစ်ကြိမ်ယူပါသည် — ဖုန်းဆက်ပေးပါသည် (ဆတိုး အကြိုက်ရ)။");
         }
 
         if (notes.length > 0) {
@@ -807,6 +818,7 @@
 
         if (currentOperator === 'mytel' && !targetPhone.startsWith("096")) return alert("⚠️ Mytel အတွက် 096 ဖြင့်စသော ဖုန်းနံပါတ်ကိုသာ ထည့်သွင်းပါ။");
         if (currentOperator === 'atom' && !targetPhone.startsWith("097")) return alert("⚠️ Atom အတွက် 097 ဖြင့်စသော ဖုန်းနံပါတ်ကိုသာ ထည့်သွင်းပါ။");
+        if (currentOperator === 'u9' && !targetPhone.startsWith("099")) return alert("⚠️ U9 အတွက် 099 ဖြင့်စသော ဖုန်းနံပါတ်ကိုသာ ထည့်သွင်းပါ။");
 
         if (!confirm(`ဖုန်းနံပါတ်: ${targetPhone}\nအမျိုးအစား: ${pkgName}\nကျသင့်ငွေ: ${price.toLocaleString()} Ks\n\nသေချာပါသလား?`)) return;
 
