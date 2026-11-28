@@ -51,7 +51,7 @@ DEFAULT_PACKAGES = {
 
     # U9 Packages
     "un1": {"cat": "u9_normal", "name": "1G ", "price": 930, "provider": "U9", "order": 18},
-    "un1": {"cat": "u9_normal", "name": "3G ", "price": 2750, "provider": "U9", "order": 18},
+    "un2": {"cat": "u9_normal", "name": "3G ", "price": 2750, "provider": "U9", "order": 18},
     "up1": {"cat": "u9_plan", "name": "15GB + 100 Any", "price": 12800, "provider": "U9", "order": 19},
     "up2": {"cat": "u9_plan", "name": "20GB + 200Any", "price": 17000, "provider": "U9", "order": 20},
     "up3": {"cat": "u9_plan", "name": "25GB + 250Any", "price": 17000, "provider": "U9", "order": 21},
