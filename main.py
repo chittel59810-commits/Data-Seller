@@ -29,10 +29,10 @@ DEFAULT_PACKAGES = {
     # Any Bill Package (1K = 980 Ks)
     "anyb1": {"cat": "any_bill", "name": "1,000 Ks ဖုန်းဘေလ် (All Operators)", "price": 980, "provider": "Any Bill", "order": 0},
 
-    # Mytel Package
+    # Mytel Packages
     "mn1": {"cat": "mytel_normal", "name": "1GB (3 Days)", "price": 930, "provider": "Mytel Agent App", "order": 1},
     "mn2": {"cat": "mytel_normal", "name": "1GB (1 Month)", "price": 1030, "provider": "Mytel Agent App", "order": 2},
-    "mm1": {"cat": "mytel_min", "name": "100 Min Onnet (1 Month)", "price": 850, "provider": "Mytel App", "order": 4},
+    "mm1": {"cat": "mytel_min", "name": "100 Min Onnet (1 Month)", "price": 850, "provider": "Mytel App", "order": 3},
     "mm2": {"cat": "mytel_min", "name": "41 Min Anynet (10 Days)", "price": 850, "provider": "Mytel App", "order": 4},
     "mm3": {"cat": "mytel_min", "name": "114 Min Anynet (1 Month)", "price": 2400, "provider": "Mytel App", "order": 5},
     "mm4": {"cat": "mytel_min", "name": "69 Min + 69 SMS (7 Days)", "price": 950, "provider": "Mytel App", "order": 6},
@@ -47,25 +47,25 @@ DEFAULT_PACKAGES = {
     "ap1": {"cat": "atom_plan", "name": "24GB + 8000 Min + 5000 SMS", "price": 13900, "provider": "Eagle App", "order": 13},
     "ap2": {"cat": "atom_plan", "name": "135GB Only", "price": 28000, "provider": "Eagle App", "order": 14},
     "apt1": {"cat": "atom_point", "name": "500 Points (7 Days)", "price": 600, "provider": "Eagle App", "order": 15},
-    "aotp1": {"cat": "atom_otp", "name": "1.5GB အထက် OTP Data (မကုန်မချင်း သက်တမ်းတိုး)", "price": 1200, "provider": "Eagle App", "order": 16}
+    "aotp1": {"cat": "atom_otp", "name": "1.5GB အထက် OTP Data (မကုန်မချင်း သက်တမ်းတိုး)", "price": 1200, "provider": "Eagle App", "order": 16},
 
     # U9 Packages
-    "un1": {"cat": "u9_normal", "name": "1G ", "price": 930, "provider": "U9 App", "order": 18},
-    "un2": {"cat": "u9_normal", "name": "3G ", "price": 2750, "provider": "U9 App", "order": 19},
-    "up1": {"cat": "u9_plan", "name": "15GB + 100 Any", "price": 12800, "provider": "U9 App", "order": 20},
-    "up2": {"cat": "u9_plan", "name": "20GB + 200Any", "price": 17000, "provider": "U9 App", "order": 21},
-    "up3": {"cat": "u9_plan", "name": "25GB + 250Any", "price": 17000, "provider": "U9 App", "order": 22},
-    "up4": {"cat": "u9_plan", "name": "30GB + 300Any", "price": 26000, "provider": "U9 App", "order": 23},
-    "um1": {"cat": "u9_min", "name": "Onnet 69min (15D)", "price": 950, "provider": "U9 App", "order": 24},
-    "um2": {"cat": "u9_min", "name": "Onnet 138min (30D)", "price": 1900, "provider": "U9 App", "order": 25},
-    "um3": {"cat": "u9_min", "name": "Any 45min (15D)", "price": 950, "provider": "U9 App", "order": 26},
-    "um4": {"cat": "u9_min", "name": "Any 91min (30D)", "price": 1900, "provider": "U9 App", "order": 27},
+    "un1": {"cat": "u9_normal", "name": "1G", "price": 930, "provider": "U9 App", "order": 17},
+    "un2": {"cat": "u9_normal", "name": "3G", "price": 2750, "provider": "U9 App", "order": 18},
+    "up1": {"cat": "u9_plan", "name": "15GB + 100 Any", "price": 12800, "provider": "U9 App", "order": 19},
+    "up2": {"cat": "u9_plan", "name": "20GB + 200 Any", "price": 17000, "provider": "U9 App", "order": 20},
+    "up3": {"cat": "u9_plan", "name": "25GB + 250 Any", "price": 17000, "provider": "U9 App", "order": 21},
+    "up4": {"cat": "u9_plan", "name": "30GB + 300 Any", "price": 26000, "provider": "U9 App", "order": 22},
+    "um1": {"cat": "u9_min", "name": "Onnet 69min (15D)", "price": 950, "provider": "U9 App", "order": 23},
+    "um2": {"cat": "u9_min", "name": "Onnet 138min (30D)", "price": 1900, "provider": "U9 App", "order": 24},
+    "um3": {"cat": "u9_min", "name": "Any 45min (15D)", "price": 950, "provider": "U9 App", "order": 25},
+    "um4": {"cat": "u9_min", "name": "Any 91min (30D)", "price": 1900, "provider": "U9 App", "order": 26}
 }
 
 VALID_CATEGORIES = [
     "any_bill",
     "mytel_normal", "mytel_min", "mytel_plan",
-    "atom_normal", "atom_plan", "atom_point", "atom_otp"
+    "atom_normal", "atom_plan", "atom_point", "atom_otp",
     "u9_normal", "u9_plan", "u9_min"
 ]
 
@@ -74,14 +74,14 @@ APP_MAP = {
     "myid": "Mytel App",
     "mbccs": "Mytel MBCCS App",
     "eagle": "Eagle App",
-    "any": "Any Bill"
+    "any": "Any Bill",
     "u9": "U9 App"
 }
 
 DEFAULT_POPUP = {
     "enabled": True,
     "title": "📢 အသိပေး ကြော်ငြာချက်",
-    "body": "Easy Data & MLBB Arena မှ ကြိုဆိုပါတယ်!\n\n✅ 24 နာရီ Data & Any Bill (1K = 980 Ks) ဝယ်ယူနိုင်ပါပြီ။\n✅ Wave ID & Password ဖြင့် ငွေထုတ်စနစ် အသစ်ပါဝင်ပါပြီ။\n✅ MLBB 1v1 - 5v5 ပွဲများ စိန်ခေါ်ဆော့ကစားနိုင်ပါပြီ။"
+    "body": "Easy Data & MLBB Arena မှ ကြိုဆိုပါတယ်!\n\n✅ 24 နာရီ Data, U9 & Any Bill (1K = 980 Ks) ဝယ်ယူနိုင်ပါပြီ။\n✅ Wave ID & Password ဖြင့် ငွေထုတ်စနစ် အသစ်ပါဝင်ပါပြီ။\n✅ MLBB 1v1 - 5v5 ပွဲများ စိန်ခေါ်ဆော့ကစားနိုင်ပါပြီ။"
 }
 
 def get_mm_now():
@@ -116,9 +116,9 @@ def get_all_packages():
         if "mb1" not in existing:
             requests.put(f"{FIREBASE_URL}/packages.json", json=DEFAULT_PACKAGES)
             return DEFAULT_PACKAGES
-        if "anyb1" not in existing:
-            existing["anyb1"] = DEFAULT_PACKAGES["anyb1"]
-            requests.patch(f"{FIREBASE_URL}/packages.json", json={"anyb1": DEFAULT_PACKAGES["anyb1"]})
+        if "anyb1" not in existing or "un1" not in existing:
+            requests.patch(f"{FIREBASE_URL}/packages.json", json=DEFAULT_PACKAGES)
+            existing.update(DEFAULT_PACKAGES)
         return existing
     requests.put(f"{FIREBASE_URL}/packages.json", json=DEFAULT_PACKAGES)
     return DEFAULT_PACKAGES
@@ -183,7 +183,7 @@ def format_user_history_for_admin(phone, filter_mode="all"):
 # ================= WEB, DOWNLOAD & OTA UI ROUTES =================
 @app.route('/', methods=['GET'])
 def index():
-    return "Easy Data 24Hr, Any Bill, Wave Pass & Popup Server V17 is Running!", 200
+    return "Easy Data 24Hr, U9, Any Bill, Wave Pass & Popup Server V18 is Running!", 200
 
 @app.route('/app', methods=['GET'])
 def serve_app_ui():
@@ -213,7 +213,7 @@ def download_page():
     <body>
         <div class="box">
             <h2>📲 Easy Data & MLBB App</h2>
-            <p style="color:#555; font-size:14px; margin:0;">24Hr Data & Any Bill ဝယ်ယူမှု၊ ငွေချိန်း နှင့် MLBB Custom Match App</p>
+            <p style="color:#555; font-size:14px; margin:0;">24Hr Data, U9 & Any Bill ဝယ်ယူမှု၊ ငွေချိန်း နှင့် MLBB Custom Match App</p>
             <a class="btn" href="{APK_DIRECT_URL}">⬇️ Download APK (8.66 MB)</a>
             <div class="guide">
                 <strong>📌 App သွင်းနည်း လမ်းညွှန် -</strong><br>
@@ -476,7 +476,7 @@ def withdraw_money():
 
     return jsonify({"status": "success", "msg": "✅ ငွေထုတ်ယူရန် တင်ပြီးပါပြီ! Admin မှ မကြာမီ လွှဲပေးပါမည်။"})
 
-# ================= 4. DATA / PLAN / ANY BILL ဝယ်ယူခြင်း (24 HOURS) =================
+# ================= 4. DATA / U9 / PLAN / ANY BILL ဝယ်ယူခြင်း (24 HOURS) =================
 @app.route('/buy_package', methods=['POST'])
 def buy_package():
     data = request.json
@@ -491,6 +491,8 @@ def buy_package():
             return jsonify({"status": "error", "msg": "⚠️ Mytel အတွက် 096 ဖြင့်စသော ဖုန်းနံပါတ်သာ ထည့်သွင်းပါ။"})
         if "Eagle" in provider and not target_phone.startswith("097"):
             return jsonify({"status": "error", "msg": "⚠️ Atom အတွက် 097 ဖြင့်စသော ဖုန်းနံပါတ်သာ ထည့်သွင်းပါ။"})
+        if "U9" in provider and not target_phone.startswith("099"):
+            return jsonify({"status": "error", "msg": "⚠️ U9 အတွက် 099 ဖြင့်စသော ဖုန်းနံပါတ်သာ ထည့်သွင်းပါ။"})
 
     user = get_user(user_phone)
     current_bal = user.get("balance", 0) if user else 0
