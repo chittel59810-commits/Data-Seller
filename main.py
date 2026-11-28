@@ -50,16 +50,16 @@ DEFAULT_PACKAGES = {
     "aotp1": {"cat": "atom_otp", "name": "1.5GB အထက် OTP Data (မကုန်မချင်း သက်တမ်းတိုး)", "price": 1200, "provider": "Eagle App", "order": 16}
 
     # U9 Packages
-    "un1": {"cat": "u9_normal", "name": "1G ", "price": 930, "provider": "U9", "order": 18},
-    "un2": {"cat": "u9_normal", "name": "3G ", "price": 2750, "provider": "U9", "order": 18},
-    "up1": {"cat": "u9_plan", "name": "15GB + 100 Any", "price": 12800, "provider": "U9", "order": 19},
-    "up2": {"cat": "u9_plan", "name": "20GB + 200Any", "price": 17000, "provider": "U9", "order": 20},
-    "up3": {"cat": "u9_plan", "name": "25GB + 250Any", "price": 17000, "provider": "U9", "order": 21},
-    "up4": {"cat": "u9_plan", "name": "30GB + 300Any", "price": 26000, "provider": "U9", "order": 22},
-    "um1": {"cat": "u9_min", "name": "Onnet 69min (15D)", "price": 950, "provider": "U9", "order": 23},
-    "um2": {"cat": "u9_min", "name": "Onnet 138min (30D)", "price": 1900, "provider": "U9", "order": 24},
-    "um3": {"cat": "u9_min", "name": "Any 45min (15D)", "price": 950, "provider": "U9", "order": 25},
-    "um4": {"cat": "u9_min", "name": "Any 91min (30D)", "price": 1900, "provider": "U9", "order": 26},
+    "un1": {"cat": "u9_normal", "name": "1G ", "price": 930, "provider": "U9 App", "order": 18},
+    "un2": {"cat": "u9_normal", "name": "3G ", "price": 2750, "provider": "U9 App", "order": 18},
+    "up1": {"cat": "u9_plan", "name": "15GB + 100 Any", "price": 12800, "provider": "U9 App", "order": 19},
+    "up2": {"cat": "u9_plan", "name": "20GB + 200Any", "price": 17000, "provider": "U9 App", "order": 20},
+    "up3": {"cat": "u9_plan", "name": "25GB + 250Any", "price": 17000, "provider": "U9 App", "order": 21},
+    "up4": {"cat": "u9_plan", "name": "30GB + 300Any", "price": 26000, "provider": "U9 App", "order": 22},
+    "um1": {"cat": "u9_min", "name": "Onnet 69min (15D)", "price": 950, "provider": "U9 App", "order": 23},
+    "um2": {"cat": "u9_min", "name": "Onnet 138min (30D)", "price": 1900, "provider": "U9 App", "order": 24},
+    "um3": {"cat": "u9_min", "name": "Any 45min (15D)", "price": 950, "provider": "U9 App", "order": 25},
+    "um4": {"cat": "u9_min", "name": "Any 91min (30D)", "price": 1900, "provider": "U9 App", "order": 26},
 }
 
 VALID_CATEGORIES = [
