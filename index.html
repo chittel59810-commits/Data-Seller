@@ -726,21 +726,19 @@
         const subContainer = document.getElementById('sub-tabs-container');
         if (op === 'mytel') {
             subContainer.innerHTML = `
-                <button id="sub-mytel_bill" class="sub-btn active" onclick="loadSubPackages('mytel_bill')">Ph Bill</button>
                 <button id="sub-mytel_normal" class="sub-btn" onclick="loadSubPackages('mytel_normal')">Normal</button>
+                <button id="sub-mytel_plan" class="sub-btn" onclick="loadSubPackages('mytel_plan')">Plann</button>
                 <button id="sub-mytel_min" class="sub-btn" onclick="loadSubPackages('mytel_min')">Min</button>
-                <button id="sub-mytel_plan" class="sub-btn" onclick="loadSubPackages('mytel_plan')">Plan</button>
             `;
-            loadSubPackages('mytel_bill');
+            loadSubPackages('mytel_normal');
         } else if (op === 'atom') {
             subContainer.innerHTML = `
-                <button id="sub-atom_bill" class="sub-btn active" onclick="loadSubPackages('atom_bill')">Ph Bill</button>
                 <button id="sub-atom_normal" class="sub-btn" onclick="loadSubPackages('atom_normal')">Normal</button>
                 <button id="sub-atom_plan" class="sub-btn" onclick="loadSubPackages('atom_plan')">Plan</button>
                 <button id="sub-atom_point" class="sub-btn" onclick="loadSubPackages('atom_point')">Point</button>
                 <button id="sub-atom_otp" class="sub-btn" onclick="loadSubPackages('atom_otp')">OTP Data</button>
             `;
-            loadSubPackages('atom_bill');
+            loadSubPackages('atom_normal');
         } else if (op === 'u9') {
             subContainer.innerHTML = `
                 <button id="sub-u9_normal" class="sub-btn active" onclick="loadSubPackages('u9_normal')">Normal</button>
