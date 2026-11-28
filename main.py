@@ -29,33 +29,44 @@ DEFAULT_PACKAGES = {
     # Any Bill Package (1K = 980 Ks)
     "anyb1": {"cat": "any_bill", "name": "1,000 Ks ဖုန်းဘေလ် (All Operators)", "price": 980, "provider": "Any Bill", "order": 0},
 
-    # Mytel Packages
-    "mb1": {"cat": "mytel_bill", "name": "1,000 Ks ဖုန်းဘေလ်", "price": 980, "provider": "Mytel Agent App", "order": 1},
-    "mn1": {"cat": "mytel_normal", "name": "1GB (3 Days)", "price": 930, "provider": "Mytel Agent App", "order": 2},
-    "mn2": {"cat": "mytel_normal", "name": "1GB (1 Month)", "price": 1030, "provider": "Mytel Agent App", "order": 3},
+    # Mytel Package
+    "mn1": {"cat": "mytel_normal", "name": "1GB (3 Days)", "price": 930, "provider": "Mytel Agent App", "order": 1},
+    "mn2": {"cat": "mytel_normal", "name": "1GB (1 Month)", "price": 1030, "provider": "Mytel Agent App", "order": 2},
     "mm1": {"cat": "mytel_min", "name": "100 Min Onnet (1 Month)", "price": 850, "provider": "Mytel App", "order": 4},
-    "mm2": {"cat": "mytel_min", "name": "41 Min Anynet (10 Days)", "price": 850, "provider": "Mytel App", "order": 5},
-    "mm3": {"cat": "mytel_min", "name": "114 Min Anynet (1 Month)", "price": 2400, "provider": "Mytel App", "order": 6},
-    "mm4": {"cat": "mytel_min", "name": "69 Min + 69 SMS (7 Days)", "price": 950, "provider": "Mytel App", "order": 7},
-    "mm5": {"cat": "mytel_min", "name": "138 Min + 138 SMS (1 Month)", "price": 1900, "provider": "Mytel App", "order": 8},
-    "mp1": {"cat": "mytel_plan", "name": "15GB Only (1 Month)", "price": 12000, "provider": "Mytel MBCCS App", "order": 9},
-    "mp2": {"cat": "mytel_plan", "name": "15GB + 8000 Min + 5000 SMS (1 Month)", "price": 13900, "provider": "Mytel MBCCS App", "order": 10},
-    "mp3": {"cat": "mytel_plan", "name": "40GB + 250 Min + Offnet 25 Min", "price": 18000, "provider": "Mytel MBCCS App", "order": 11},
-    "mp4": {"cat": "mytel_plan", "name": "120GB Only", "price": 27500, "provider": "Mytel Agent App", "order": 12},
+    "mm2": {"cat": "mytel_min", "name": "41 Min Anynet (10 Days)", "price": 850, "provider": "Mytel App", "order": 4},
+    "mm3": {"cat": "mytel_min", "name": "114 Min Anynet (1 Month)", "price": 2400, "provider": "Mytel App", "order": 5},
+    "mm4": {"cat": "mytel_min", "name": "69 Min + 69 SMS (7 Days)", "price": 950, "provider": "Mytel App", "order": 6},
+    "mm5": {"cat": "mytel_min", "name": "138 Min + 138 SMS (1 Month)", "price": 1900, "provider": "Mytel App", "order": 7},
+    "mp1": {"cat": "mytel_plan", "name": "15GB Only (1 Month)", "price": 12000, "provider": "Mytel MBCCS App", "order": 8},
+    "mp2": {"cat": "mytel_plan", "name": "15GB + 8000 Min + 5000 SMS (1 Month)", "price": 13900, "provider": "Mytel MBCCS App", "order": 9},
+    "mp3": {"cat": "mytel_plan", "name": "40GB + 250 Min + Offnet 25 Min", "price": 18000, "provider": "Mytel MBCCS App", "order": 10},
+    "mp4": {"cat": "mytel_plan", "name": "120GB Only", "price": 27500, "provider": "Mytel Agent App", "order": 11},
 
     # Atom Packages
-    "ab1": {"cat": "atom_bill", "name": "1,000 Ks ဖုန်းဘေလ်", "price": 980, "provider": "Eagle App", "order": 13},
-    "an1": {"cat": "atom_normal", "name": "870MB (3 Days)", "price": 1000, "provider": "Eagle App", "order": 14},
-    "ap1": {"cat": "atom_plan", "name": "24GB + 8000 Min + 5000 SMS", "price": 13900, "provider": "Eagle App", "order": 15},
-    "ap2": {"cat": "atom_plan", "name": "135GB Only", "price": 28000, "provider": "Eagle App", "order": 16},
-    "apt1": {"cat": "atom_point", "name": "500 Points (7 Days)", "price": 600, "provider": "Eagle App", "order": 17},
-    "aotp1": {"cat": "atom_otp", "name": "1.5GB အထက် OTP Data (မကုန်မချင်း သက်တမ်းတိုး)", "price": 1200, "provider": "Eagle App", "order": 18}
+    "an1": {"cat": "atom_normal", "name": "870MB (3 Days)", "price": 1000, "provider": "Eagle App", "order": 12},
+    "ap1": {"cat": "atom_plan", "name": "24GB + 8000 Min + 5000 SMS", "price": 13900, "provider": "Eagle App", "order": 13},
+    "ap2": {"cat": "atom_plan", "name": "135GB Only", "price": 28000, "provider": "Eagle App", "order": 14},
+    "apt1": {"cat": "atom_point", "name": "500 Points (7 Days)", "price": 600, "provider": "Eagle App", "order": 15},
+    "aotp1": {"cat": "atom_otp", "name": "1.5GB အထက် OTP Data (မကုန်မချင်း သက်တမ်းတိုး)", "price": 1200, "provider": "Eagle App", "order": 16}
+
+    # U9 Packages
+    "un1": {"cat": "u9_normal", "name": "1G ", "price": 930, "provider": "U9", "order": 18},
+    "un1": {"cat": "u9_normal", "name": "3G ", "price": 2750, "provider": "U9", "order": 18},
+    "up1": {"cat": "u9_plan", "name": "15GB + 100 Any", "price": 12800, "provider": "U9", "order": 19},
+    "up2": {"cat": "u9_plan", "name": "20GB + 200Any", "price": 17000, "provider": "U9", "order": 20},
+    "up3": {"cat": "u9_plan", "name": "25GB + 250Any", "price": 17000, "provider": "U9", "order": 21},
+    "up4": {"cat": "u9_plan", "name": "30GB + 300Any", "price": 26000, "provider": "U9", "order": 22},
+    "um1": {"cat": "u9_min", "name": "Onnet 69min (15D)", "price": 950, "provider": "U9", "order": 23},
+    "um2": {"cat": "u9_min", "name": "Onnet 138min (30D)", "price": 1900, "provider": "U9", "order": 24},
+    "um3": {"cat": "u9_min", "name": "Any 45min (15D)", "price": 950, "provider": "U9", "order": 25},
+    "um4": {"cat": "u9_min", "name": "Any 91min (30D)", "price": 1900, "provider": "U9", "order": 26},
 }
 
 VALID_CATEGORIES = [
     "any_bill",
-    "mytel_bill", "mytel_normal", "mytel_min", "mytel_plan",
-    "atom_bill", "atom_normal", "atom_plan", "atom_point", "atom_otp"
+    "mytel_normal", "mytel_min", "mytel_plan",
+    "atom_normal", "atom_plan", "atom_point", "atom_otp"
+    "u9_normal", "u9_plan", "u9_min"
 ]
 
 APP_MAP = {
@@ -64,6 +75,7 @@ APP_MAP = {
     "mbccs": "Mytel MBCCS App",
     "eagle": "Eagle App",
     "any": "Any Bill"
+    "u9": "U9 App"
 }
 
 DEFAULT_POPUP = {
