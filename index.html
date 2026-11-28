@@ -756,12 +756,15 @@
         const noteBox = document.getElementById('shop-note-box');
         let notes = [];
 
-        if (subCat.includes('normal') || subCat.includes('plan') || subCat.includes('otp') || subCat.includes('point') || subCat.includes('min')) {
-            notes.push("⏰ <b>အချိန်မှတ်ချက်:</b> 24 နာရီ Order တင်နိုင်ပါသည်။ MB/Data များကို မနက် 7:00 မှ ည 7:00 အတွင်း ထည့်သွင်းပေးပါမည်။");
         } else if (subCat === 'any_bill') {
             notes.push("📱 <b>Any Bill:</b> Mytel, Atom, Ooredoo, MPT မည်သည့် Operator မဆို 1,000 Ks = 980 Ks ဖြင့် ၂၄ နာရီ ဝယ်ယူနိုင်ပါသည်။");
         }
-
+          if (subCat === 'u9_plan') {
+            notes.push("📌 <b>မှတ်ချက်:</b> *140*55# ( Planပါမှ ထည့်ရမယ်)Billချေး/B2B ဖြစ်ပါက Billပဲ ရောက်ပါမယ်သေချာစစ်ပြီးမှတင်ပေးပါ။");
+        }
+         if (subCat === 'u9_normal') {
+            notes.push("📌 <b>မှတ်ချက်:</b> ဆတိုးရ👉ပါတဲ့ သတ်တမ်းထည့်မယ်1day-3d-1m👈❌ ƁƖԼԼချေးမရ / Ɓ2Ɓ မရ❌။");
+        }
         if (currentOperator === 'atom') {
             notes.push("⚠️ <b>Atom သတိပြုရန်:</b> ဘေလ်ချေးထားသော (ကြိုသုံးယူထားသော) ဆင်းမ်ကတ်များ ထည့်သွင်း၍ မရပါ။");
         }
