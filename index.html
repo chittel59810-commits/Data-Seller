@@ -89,6 +89,58 @@
             overflow-y: auto;
         }
 
+        /* Bottom Share Sheet Popup */
+        .share-sheet-overlay {
+            display: none;
+            position: fixed;
+            z-index: 3100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .share-sheet-box {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            border-radius: 20px 20px 0 0;
+            padding: 18px 16px 24px 16px;
+            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
+            animation: slideUp 0.25s ease-out;
+        }
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+        .share-apps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            margin: 14px 0;
+        }
+        .share-app-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 12px;
+            padding: 10px 4px;
+            text-decoration: none;
+            color: #333;
+            font-size: 11.5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .share-app-icon {
+            font-size: 24px;
+            margin-bottom: 4px;
+        }
+
         /* Smart Custom Receipt Upload Box */
         .upload-zone {
             border: 2px dashed #1a73e8;
@@ -132,7 +184,7 @@
         .sub-btn.active { background: #1a73e8; color: #ffffff; border-color: #1a73e8; }
 
         /* Warning & Info Notes */
-        .note-box { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; margin-top: 10px; line-height: 1.5; }
+        .note-box { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; margin-top: 10px; line-height: 1.5; white-space: pre-line; }
         .danger-note { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; margin: 10px 0; line-height: 1.5; font-weight: bold; }
 
         /* Package Card */
@@ -221,11 +273,11 @@
             <input type="tel" id="auth-phone" maxlength="11" inputmode="numeric" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09xxxxxxxxx)">
             <input type="password" id="auth-pass" placeholder="စကားဝှက် (Password)">
             <div id="ref-input-box" class="hidden">
-                <input type="tel" id="auth-ref" maxlength="11" inputmode="numeric" placeholder="🎁 မိတ်ဆက်သူ ဖုန်းနံပါတ် (Optional - မရှိပါက ကျော်ပါ)">
+                <input type="text" id="auth-ref" maxlength="10" style="text-transform:uppercase;" placeholder="🎁 မိတ်ဆက်ကုဒ် Invite Code (Optional - မရှိပါက ကျော်ပါ)">
             </div>
             <button onclick="handleAuth()" id="auth-btn">Login ဝင်မည်</button>
             <button class="btn-secondary" onclick="toggleAuthMode()" id="toggle-btn">အကောင့်အသစ်ဖွင့်ရန်</button>
-            <span class="forgot-link" onclick="forgotPassword()">🔑 Password မေ့နေပါသလား?</span>
+            <span class="forgot-link" onclick="openForgotModal()">🔑 Password မေ့နေပါသလား?</span>
         </div>
 
         <!-- 2. Main Dashboard -->
@@ -426,27 +478,31 @@
                         </div>
                     </div>
 
-                    <label>သင့်ကိုယ်ပိုင် မိတ်ဆက်ကုဒ် (Invite Code):</label>
+                    <label>သင့်ကိုယ်ပိုင် မိတ်ဆက်ကုဒ် (Random Invite Code):</label>
                     <div class="invite-code-box">
                         <div>
                             <small style="color:#555;">အကောင့်သစ်ဖွင့်ရာတွင် ထည့်ရန်:</small><br>
-                            <strong style="font-size:17px; color:#0d47a1;" id="my-invite-code">09xxxxxxxxx</strong>
+                            <strong style="font-size:18px; color:#0d47a1; letter-spacing:1px;" id="my-invite-code">--------</strong>
                         </div>
                         <button onclick="copyInviteCode()" style="width:auto; padding:7px 12px; font-size:12px; margin:0;">Copy Code</button>
                     </div>
 
-                    <button class="btn-success" onclick="shareAppWithFriend()" style="margin-top:8px;">📤 သူငယ်ချင်းထံ App Share မည် (Copy Link)</button>
+                    <button class="btn-success" onclick="openShareSheet()" style="margin-top:8px;">📤 သူငယ်ချင်းထံ App Share မည်</button>
                 </div>
 
                 <!-- Order Proof & Community Groups Box -->
                 <div class="section-box">
                     <div class="section-title">📢 ပို့ပြီးသား Data မှတ်တမ်းများ ကြည့်ရှုရန်</div>
-                    <p style="font-size:13px; color:#555; margin-top:0; line-height:1.5;">
+                    <p style="font-size:13px; color:#555; margin-top:0; margin-bottom:10px; line-height:1.5;">
                         ဝယ်ယူထားသော Data / Bill ပို့ဆောင်ပြီးစီးကြောင်း ပြေစာမှတ်တမ်းများနှင့် အထူးပရိုမိုးရှင်းများကို အောက်ပါ Group နှင့် Channel များတွင် ဝင်ရောက်ကြည့်ရှုနိုင်ပါသည်—
                     </p>
 
+                    <div class="note-box" style="margin-top:0; margin-bottom:10px; background:#fff3cd; border-color:#ffeeba; color:#856404;">
+                        ⚠️ <b>သတိပြုရန်:</b> Messenger Group သို့ ဝင်ရောက်ရန် <b>VPN</b> ချိတ်ဆက်ထားရန် လိုအပ်ပါသည်။
+                    </div>
+
                     <a href="https://m.me/j/JFoQ9H0zgGZgAWT1/?send_source=gc%3Acopy_invite_link_t" target="_blank" class="social-link-btn btn-messenger">
-                        <span>🔵 Messenger Group သို့ ဝင်ရန်</span>
+                        <span>🔵 Messenger Group သို့ ဝင်ရန် (VPN လိုအပ်)</span>
                         <span>➔</span>
                     </a>
 
@@ -539,6 +595,59 @@
         </div>
     </div>
 
+    <!-- Forgot Password Contact Popup Modal (နှိပ်၍ တိုက်ရိုက်ဆက်သွယ်နိုင်မည်) -->
+    <div id="forgotModal" class="announce-overlay">
+        <div class="announce-box">
+            <button class="announce-close-x" onclick="closeForgotModal()">✖</button>
+            <h3 class="announce-title">🔑 Password မေ့နေပါသလား?</h3>
+            <p style="font-size:13px; color:#555; margin:0 0 12px 0;">
+                Password အသစ်ပြန်လည်ရယူရန် အောက်ပါ Admin အကောင့်များသို့ နှိပ်၍ ဆက်သွယ်ပေးပါ—
+            </p>
+            <a href="https://t.me/htet7701" target="_blank" class="social-link-btn btn-telegram" style="margin-bottom:8px;">
+                <span>✈️ Telegram: @htet7701</span>
+                <span>ဆက်သွယ်ရန် ➔</span>
+            </a>
+            <a href="viber://chat?number=%2B959764088902" onclick="copyViberNumber()" class="social-link-btn" style="background:linear-gradient(90deg, #7360f2, #59267c); margin-bottom:0;">
+                <span>📞 Viber: 09764088902</span>
+                <span>ဆက်သွယ်/Copy ➔</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Share App Bottom Sheet (Share App များ & Copy ခလုတ် တန်းပေါ်မည့်စနစ်) -->
+    <div id="shareSheetModal" class="share-sheet-overlay" onclick="if(event.target===this) closeShareSheet()">
+        <div class="share-sheet-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <strong style="font-size:16px; color:#0d47a1;">📤 App ကို သူငယ်ချင်းထံ Share မည်</strong>
+                <button onclick="closeShareSheet()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f3f5; color:#333;">✖</button>
+            </div>
+            <p style="font-size:12.5px; color:#555; margin:0 0 8px 0;">
+                သင့် Invite Code (<b id="sheet-invite-code" style="color:#1a73e8;"></b>) ပါဝင်သော လင့်ခ်ကို ရွေးချယ်ပေးပို့ပါ—
+            </p>
+
+            <div class="share-apps-grid">
+                <a id="share-tg-btn" href="#" target="_blank" class="share-app-item">
+                    <span class="share-app-icon">✈️</span>
+                    <span>Telegram</span>
+                </a>
+                <a id="share-vb-btn" href="#" class="share-app-item">
+                    <span class="share-app-icon">📞</span>
+                    <span>Viber</span>
+                </a>
+                <div onclick="triggerSystemShare()" class="share-app-item">
+                    <span class="share-app-icon">📱</span>
+                    <span>More Apps</span>
+                </div>
+                <div onclick="copyShareMessage()" class="share-app-item" style="background:#eef6ff; border-color:#1a73e8; color:#0d47a1;">
+                    <span class="share-app-icon">📋</span>
+                    <span>Copy Link</span>
+                </div>
+            </div>
+
+            <button class="btn-success" onclick="copyShareMessage()" style="margin-top:4px;">📋 Link နှင့် Invite Code ကို Copy ကူးမည်</button>
+        </div>
+    </div>
+
     <!-- Announcement / Notice Popup Modal (X နှိပ်မှ ပျောက်မည်) -->
     <div id="announceModal" class="announce-overlay">
         <div class="announce-box">
@@ -613,6 +722,7 @@
 
     let isLoginMode = true;
     let currentUser = null;
+    let currentInviteCode = "";
     let currentOperator = 'mytel';
     let currentSubCat = 'mytel_normal';
     let selectedExchangeType = 'Wave to KPay';
@@ -624,6 +734,18 @@
     let currentMode = "1v1";
     let rulesArray = [];
     let selectedMatchId = null;
+
+    // Forgot Password Modal
+    function openForgotModal() {
+        document.getElementById('forgotModal').style.display = "flex";
+    }
+    function closeForgotModal() {
+        document.getElementById('forgotModal').style.display = "none";
+    }
+    function copyViberNumber() {
+        navigator.clipboard.writeText("09764088902");
+        alert("Viber နံပါတ် 09764088902 ကို Copy ကူးပြီးပါပြီ!");
+    }
 
     // Show Announcement Popup on Login
     async function showLoginAnnouncement() {
@@ -704,10 +826,6 @@
     }
     fetchServerPackages();
 
-    function forgotPassword() {
-        alert("🔑 Password မေ့သွားပါသလား?\n\n💬 Telegram: @htet7701\n📞 Viber: 09764088902");
-    }
-
     function toggleAuthMode() {
         isLoginMode = !isLoginMode;
         document.getElementById('auth-title').innerText = isLoginMode ? "အကောင့်ဝင်ရန် (Login)" : "အကောင့်အသစ်ဖွင့်ရန် (Register)";
@@ -719,7 +837,7 @@
     async function handleAuth() {
         const phone = document.getElementById('auth-phone').value.trim();
         const pass = document.getElementById('auth-pass').value.trim();
-        const refPhone = document.getElementById('auth-ref').value.trim();
+        const refCode = document.getElementById('auth-ref').value.trim().toUpperCase();
         if (!phone || !pass) return alert("ဖုန်းနံပါတ်နှင့် Password ပြည့်စုံစွာထည့်ပါ။");
 
         if (!isLoginMode && !/^09\d{7,9}$/.test(phone)) {
@@ -737,13 +855,14 @@
                     mode: isLoginMode ? "login" : "register",
                     phone: phone,
                     password: pass,
-                    ref_phone: refPhone
+                    ref_code: refCode
                 })
             });
             const data = await res.json();
             if (data.status === "success") {
                 if (isLoginMode) {
                     currentUser = phone;
+                    currentInviteCode = data.invite_code || "";
                     enterDashboard(data.balance);
                 } else {
                     alert(data.msg);
@@ -764,7 +883,7 @@
         document.getElementById('main-screen').classList.remove('hidden');
         document.getElementById('bottom-nav').classList.remove('hidden');
         document.getElementById('user-display').innerText = "Acc ID: " + currentUser;
-        document.getElementById('my-invite-code').innerText = currentUser;
+        document.getElementById('my-invite-code').innerText = currentInviteCode || "Loading...";
         document.getElementById('balance-display').innerText = bal.toLocaleString() + " Ks";
         
         switchPage('shop');
@@ -790,30 +909,55 @@
             document.getElementById('balance-display').innerText = data.balance.toLocaleString() + " Ks";
             document.getElementById('ref-count-display').innerText = (data.ref_count || 0) + " ဦး";
             document.getElementById('ref-earned-display').innerText = (data.ref_earned || 0).toLocaleString() + " Ks";
+            if (data.invite_code) {
+                currentInviteCode = data.invite_code;
+                document.getElementById('my-invite-code').innerText = currentInviteCode;
+            }
             allHistoryItems = data.history || [];
             renderHistory();
         } catch (e) {}
     }
 
-    // ==================== SHARE & INVITE FUNCTIONS ====================
-    function copyInviteCode() {
-        if (!currentUser) return;
-        navigator.clipboard.writeText(currentUser);
-        alert("သင့် Invite Code (" + currentUser + ") ကို Copy ကူးပြီးပါပြီ!");
+    // ==================== SHARE SHEET & INVITE FUNCTIONS ====================
+    function getShareText() {
+        return `📲 Easy Data & MLBB Arena App\n\n✅ ဖုန်းဘေလ် 1,000 Ks = 980 Ks (24Hr)\n✅ Mytel, Atom, U9 Data ဈေးတန်တန်\n✅ Wave ⇄ KPay ငွေချိန်း & MLBB 1v1 ကြေးပွဲ\n\n👇 App ဒေါင်းလုဒ်ဆွဲရန် လင့်ခ်:\n${API_URL}/download\n\n🎁 အကောင့်သစ်ဖွင့်ရင် Invite Code နေရာမှာ (${currentInviteCode}) လို့ ထည့်ပေးပါနော်!`;
     }
 
-    function shareAppWithFriend() {
-        if (!currentUser) return;
-        const shareText = `📲 Easy Data & MLBB Arena App\n\n✅ ဖုန်းဘေလ် 1,000 Ks = 980 Ks (24Hr)\n✅ Mytel, Atom, U9 Data ဈေးတန်တန်\n✅ Wave ⇄ KPay ငွေချိန်း & MLBB 1v1 ကြေးပွဲ\n\n👇 App ဒေါင်းလုဒ်ဆွဲရန် လင့်ခ်:\n${API_URL}/download\n\n🎁 အကောင့်သစ်ဖွင့်ရင် မိတ်ဆက်သူနံပါတ်နေရာမှာ (${currentUser}) လို့ ထည့်ပေးပါနော်!`;
+    function copyInviteCode() {
+        if (!currentInviteCode) return;
+        navigator.clipboard.writeText(currentInviteCode);
+        alert("သင့် Invite Code (" + currentInviteCode + ") ကို Copy ကူးပြီးပါပြီ!");
+    }
 
+    function openShareSheet() {
+        const text = getShareText();
+        const encodedText = encodeURIComponent(text);
+        const encodedUrl = encodeURIComponent(`${API_URL}/download`);
+
+        document.getElementById('sheet-invite-code').innerText = currentInviteCode;
+        document.getElementById('share-tg-btn').href = `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`;
+        document.getElementById('share-vb-btn').href = `viber://forward?text=${encodedText}`;
+        document.getElementById('shareSheetModal').style.display = "flex";
+    }
+
+    function closeShareSheet() {
+        document.getElementById('shareSheetModal').style.display = "none";
+    }
+
+    function copyShareMessage() {
+        navigator.clipboard.writeText(getShareText());
+        alert("✅ App ဒေါင်းလုဒ်လင့်ခ်နှင့် Invite Code (" + currentInviteCode + ") ကို Copy ကူးပြီးပါပြီ!");
+    }
+
+    function triggerSystemShare() {
+        const text = getShareText();
         if (navigator.share) {
             navigator.share({
                 title: 'Easy Data & MLBB App',
-                text: shareText
+                text: text
             }).catch(() => {});
         } else {
-            navigator.clipboard.writeText(shareText);
-            alert("✅ App ဒေါင်းလုဒ်လင့်ခ်နှင့် သင့် Invite Code စာသားကို Copy ကူးပြီးပါပြီ! Messenger / Telegram တွင် Paste နှိပ်ပြီး သူငယ်ချင်းထံ ပို့နိုင်ပါပြီ။");
+            copyShareMessage();
         }
     }
 
@@ -829,8 +973,8 @@
         if (op === 'mytel') {
             subContainer.innerHTML = `
                 <button id="sub-mytel_normal" class="sub-btn active" onclick="loadSubPackages('mytel_normal')">Normal</button>
-                <button id="sub-mytel_min" class="sub-btn" onclick="loadSubPackages('mytel_min')">Min</button>
                 <button id="sub-mytel_plan" class="sub-btn" onclick="loadSubPackages('mytel_plan')">Plan</button>
+                <button id="sub-mytel_min" class="sub-btn" onclick="loadSubPackages('mytel_min')">Min</button>
             `;
             loadSubPackages('mytel_normal');
         } else if (op === 'atom') {
@@ -865,17 +1009,15 @@
         const noteBox = document.getElementById('shop-note-box');
         let notes = [];
 
-        if (subCat.includes('normal') || subCat.includes('plan') || subCat.includes('otp') || subCat.includes('point') || subCat.includes('min')) {
-            notes.push("⏰ <b>အချိန်မှတ်ချက်:</b> 24 နာရီ Order တင်နိုင်ပါသည်။ MB/Data များကို မနက် 7:00 မှ ည 7:00 အတွင်း ထည့်သွင်းပေးပါမည်။");
-        } else if (subCat === 'any_bill') {
+        if (subCat === 'any_bill') {
             notes.push("📱 <b>Any Bill:</b> Mytel, Atom, Ooredoo, MPT မည်သည့် Operator မဆို 1,000 Ks = 980 Ks ဖြင့် ၂၄ နာရီ ဝယ်ယူနိုင်ပါသည်။");
         }
 
-        if (subCat === 'u9_plan') {
-            notes.push("📌 <b>မှတ်ချက်:</b> *140*55# (Plan များသာ စစ်ရန်)");
-        }
         if (subCat === 'u9_normal') {
-            notes.push("📌 <b>မှတ်ချက်:</b> ဆတိုးရပါတယ် သက်တမ်းတိုးပါတယ်");
+            notes.push("👉ပါတဲ့ သတ်တမ်းထည့်မယ်1day-3d-1m👈\n❌ ƁƖԼԼချေးမရ / Ɓ2Ɓ မရ❌");
+        }
+        if (subCat === 'u9_plan') {
+            notes.push("*140*55# ( Planပါမှ ထည့်ရမယ်)\nBillချေး/B2B ဖြစ်ပါက Billပဲ ရောက်ပါမယ်🤑");
         }
 
         if (currentOperator === 'atom') {
@@ -888,11 +1030,11 @@
             notes.push("📌 <b>မှတ်ချက်:</b> တစ်နေ့လျှင် တစ်ကြိမ်သာ ထည့်သွင်း၍ ရပါမည်။");
         }
         if (subCat === 'atom_otp') {
-            notes.push("📌 <b>မှတ်ချက်:</b> တနင်္လာ နှင့် အင်္ဂါ (၂) ရက်သာ ရပါမည်။ OTP တစ်ကြိမ်ယူပါသည် — ဖုန်းဆက်ပေးပါ (ဆတိုး အကြိုက်ရ)။");
+            notes.push("📌 <b>မှတ်ချက်:</b> တနင်္လာ နှင့် အင်္ဂါ (၂) ရက်သာ ရပါမည်။ OTP တစ်ကြိမ်ယူပါသည် — ဖုန်းဆက်ပေးပါသည် (ဆတိုး အကြိုက်ရ)။");
         }
 
         if (notes.length > 0) {
-            noteBox.innerHTML = notes.join("<br>");
+            noteBox.innerHTML = notes.join("<br><br>");
             noteBox.classList.remove('hidden');
         } else {
             noteBox.classList.add('hidden');
@@ -1366,8 +1508,10 @@
 
     function logout() {
         currentUser = null;
+        currentInviteCode = "";
         if (autoRefreshTimer) clearInterval(autoRefreshTimer);
         closeAnnouncement();
+        closeShareSheet();
         document.getElementById('main-screen').classList.add('hidden');
         document.getElementById('bottom-nav').classList.add('hidden');
         document.getElementById('auth-screen').classList.remove('hidden');
