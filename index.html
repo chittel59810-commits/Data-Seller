@@ -148,6 +148,15 @@
         .ex-btn { background: #eef6ff; color: #0d47a1; border: 1px solid #b8daff; text-align: left; padding: 12px; font-size: 14px; margin: 0; }
         .ex-btn.active { background: #1a73e8; color: white; border-color: #1a73e8; }
 
+        /* Referral & Community Card Styles */
+        .ref-banner { background: linear-gradient(135deg, #ff6b00, #f7931e); color: white; padding: 15px; border-radius: 12px; margin-bottom: 12px; }
+        .ref-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+        .ref-stat-box { background: #f8fbff; border: 1px solid #cce0ff; border-radius: 10px; padding: 10px; text-align: center; }
+        .invite-code-box { background: #eef6ff; border: 2px dashed #1a73e8; padding: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin: 8px 0; }
+        .social-link-btn { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 14px; margin-bottom: 10px; color: white; box-shadow: 0 3px 8px rgba(0,0,0,0.12); }
+        .btn-messenger { background: linear-gradient(90deg, #0084ff, #0066cc); }
+        .btn-telegram { background: linear-gradient(90deg, #2aabee, #229ed9); }
+
         /* MLBB Custom Styles */
         .mode-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
         .mode-btn { background: #eef6ff; color: #1a73e8; border: 1px solid #cce0ff; padding: 9px 4px; font-size: 13px; margin: 0; }
@@ -186,10 +195,10 @@
         .badge-buy { background: #ffe8d6; color: #b84400; }
         .hist-time { font-size: 12px; color: #555; background: #f1f3f5; padding: 5px 8px; border-radius: 6px; margin-top: 6px; display: block; }
 
-        /* Bottom Navigation Bar (4 Tabs) */
+        /* Bottom Navigation Bar (5 Tabs) */
         .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 420px; background: #ffffff; border-top: 1px solid #dee2e6; display: flex; justify-content: space-around; padding: 6px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); z-index: 100; }
-        .nav-item { background: none; color: #6c757d; border: none; margin: 0; padding: 5px 2px; font-size: 11px; display: flex; flex-direction: column; align-items: center; gap: 3px; border-radius: 0; }
-        .nav-item span.icon { font-size: 18px; }
+        .nav-item { background: none; color: #6c757d; border: none; margin: 0; padding: 5px 2px; font-size: 10.5px; display: flex; flex-direction: column; align-items: center; gap: 3px; border-radius: 0; }
+        .nav-item span.icon { font-size: 17px; }
         .nav-item.active { color: #1a73e8; font-weight: bold; }
 
         .forgot-link { display: block; text-align: center; margin-top: 12px; color: #dc3545; font-size: 14px; text-decoration: underline; cursor: pointer; }
@@ -201,7 +210,7 @@
 <div class="container">
     <div class="notice-bar">
         <marquee behavior="scroll" direction="left" scrollamount="5">
-            📢 24 နာရီ (24Hr) အချိန်မရွေး Order တင်နိုင်ပါပြီ! ⏰ MB/Data များကို မနက် 7:00 မှ ည 7:00 အတွင်း ထည့်သွင်းပေးပါသည်။ 📱 Any Bill (All Operators) 1,000 Ks = 980 Ks ဖြင့် ဝယ်ယူနိုင်ပါပြီ။ 🟣 U9 Data & Plan များ စုံလင်စွာ ရရှိပါပြီ။
+            📢 24 နာရီ (24Hr) အချိန်မရွေး Order တင်နိုင်ပါပြီ! 🎁 App ကို သူငယ်ချင်းထံ Share ပြီး ပထမဆုံး 10,000 Ks ငွေသွင်းပါက 1,000 Ks Auto ဆုကြေးရရှိပါမည်။ 📱 Any Bill 1,000 Ks = 980 Ks ဖြင့် ဝယ်ယူနိုင်ပါပြီ။
         </marquee>
     </div>
 
@@ -211,6 +220,9 @@
             <h2 id="auth-title">အကောင့်ဝင်ရန် (Login)</h2>
             <input type="tel" id="auth-phone" maxlength="11" inputmode="numeric" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09xxxxxxxxx)">
             <input type="password" id="auth-pass" placeholder="စကားဝှက် (Password)">
+            <div id="ref-input-box" class="hidden">
+                <input type="tel" id="auth-ref" maxlength="11" inputmode="numeric" placeholder="🎁 မိတ်ဆက်သူ ဖုန်းနံပါတ် (Optional - မရှိပါက ကျော်ပါ)">
+            </div>
             <button onclick="handleAuth()" id="auth-btn">Login ဝင်မည်</button>
             <button class="btn-secondary" onclick="toggleAuthMode()" id="toggle-btn">အကောင့်အသစ်ဖွင့်ရန်</button>
             <span class="forgot-link" onclick="forgotPassword()">🔑 Password မေ့နေပါသလား?</span>
@@ -234,7 +246,7 @@
                 </div>
             </div>
 
-            <!-- ==================== PAGE 1: DATA / BILL / PLAN ဝယ်ယူရန် ==================== -->
+            <!-- ==================== PAGE 1: DATA / U9 / ANY BILL ဝယ်ယူရန် ==================== -->
             <div id="page-shop">
                 <div class="section-box">
                     <div class="section-title">🛒 Data / U9 / Any Bill ဝယ်ယူရန် (24Hr)</div>
@@ -321,8 +333,8 @@
                             ✂️ <b>ဝန်ဆောင်ခ အတွက် (200 Ks) ဖြတ်တောက်ပါမည်။</b>
                         </div>
 
-                        <label>Wave ID (wave ငွေလွဲ sms မှ ကျလာသော ဂဏန်းရိုက်ထည့်):</label>
-                        <input type="tel" id="wp-wave-id" placeholder="ဥပမာ - 213987659">
+                        <label>Wave ID (Wave ဖွင့်ထားသော ဖုန်းနံပါတ်):</label>
+                        <input type="tel" id="wp-wave-id" placeholder="ဥပမာ - 09xxxxxxxxx">
 
                         <label>Wave Password (ဂဏန်း ၆ လုံး):</label>
                         <input type="password" id="wp-wave-pass" maxlength="6" inputmode="numeric" placeholder="****** (ဂဏန်း ၆ လုံး ရိုက်ထည့်ပါ)">
@@ -392,7 +404,60 @@
                 </div>
             </div>
 
-            <!-- ==================== PAGE 4: WALLET ငွေဖြည့်သွင်းရန် (TOP-UP) ==================== -->
+            <!-- ==================== PAGE 4: SHARE & COMMUNITY GROUPS ==================== -->
+            <div id="page-share" class="hidden">
+                <!-- Referral Program Box -->
+                <div class="section-box">
+                    <div class="ref-banner">
+                        <h3 style="color:white; margin:0 0 6px 0; text-align:left;">🎁 App ကို Share ပြီး 1,000 Ks ရယူပါ!</h3>
+                        <p style="margin:0; font-size:13px; line-height:1.5;">
+                            သူငယ်ချင်းထံ App ကို မျှဝေပေးပြီး သူငယ်ချင်းမှ အကောင့်ဖွင့်ကာ <b>ပထမဆုံး ငွေသွင်း 10,000 Ks</b> ပြုလုပ်လိုက်တာနဲ့ သင့် Wallet ထဲသို့ <b>1,000 Ks</b> အလိုအလျောက် ဝင်ရောက်ပါမည်။
+                        </p>
+                    </div>
+
+                    <div class="ref-stats">
+                        <div class="ref-stat-box">
+                            <small style="color:#666;">မိတ်ဆက်ပြီးသူ အရေအတွက်</small><br>
+                            <strong style="font-size:18px; color:#1a73e8;" id="ref-count-display">0 ဦး</strong>
+                        </div>
+                        <div class="ref-stat-box">
+                            <small style="color:#666;">ရရှိပြီး ဆုကြေးစုစုပေါင်း</small><br>
+                            <strong style="font-size:18px; color:#28a745;" id="ref-earned-display">0 Ks</strong>
+                        </div>
+                    </div>
+
+                    <label>သင့်ကိုယ်ပိုင် မိတ်ဆက်ကုဒ် (Invite Code):</label>
+                    <div class="invite-code-box">
+                        <div>
+                            <small style="color:#555;">အကောင့်သစ်ဖွင့်ရာတွင် ထည့်ရန်:</small><br>
+                            <strong style="font-size:17px; color:#0d47a1;" id="my-invite-code">09xxxxxxxxx</strong>
+                        </div>
+                        <button onclick="copyInviteCode()" style="width:auto; padding:7px 12px; font-size:12px; margin:0;">Copy Code</button>
+                    </div>
+
+                    <button class="btn-success" onclick="shareAppWithFriend()" style="margin-top:8px;">📤 သူငယ်ချင်းထံ App Share မည် (Copy Link)</button>
+                </div>
+
+                <!-- Order Proof & Community Groups Box -->
+                <div class="section-box">
+                    <div class="section-title">📢 ပို့ပြီးသား Data မှတ်တမ်းများ ကြည့်ရှုရန်</div>
+                    <p style="font-size:13px; color:#555; margin-top:0; line-height:1.5;">
+                        ဝယ်ယူထားသော Data / Bill ပို့ဆောင်ပြီးစီးကြောင်း ပြေစာမှတ်တမ်းများနှင့် အထူးပရိုမိုးရှင်းများကို အောက်ပါ Group နှင့် Channel များတွင် ဝင်ရောက်ကြည့်ရှုနိုင်ပါသည်—
+                    </p>
+
+                    <a href="https://m.me/j/JFoQ9H0zgGZgAWT1/?send_source=gc%3Acopy_invite_link_t" target="_blank" class="social-link-btn btn-messenger">
+                        <span>🔵 Messenger Group သို့ ဝင်ရန်</span>
+                        <span>➔</span>
+                    </a>
+
+                    <a href="https://t.me/+wP-xWh_3t3E2M2Zl" target="_blank" class="social-link-btn btn-telegram">
+                        <span>✈️ Telegram Channel သို့ ဝင်ရန်</span>
+                        <span>➔</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ==================== PAGE 5: WALLET ငွေဖြည့်သွင်းရန် (TOP-UP) ==================== -->
             <div id="page-topup" class="hidden">
                 <div class="section-box">
                     <div class="section-title">💳 Wallet ထဲသို့ ငွေဖြည့်သွင်းရန် (Top-up)</div>
@@ -411,7 +476,7 @@
                         </div>
 
                         <label>သွင်းမည့် ငွေပမာဏ (Ks):</label>
-                        <input type="number" id="topup-amount" placeholder="ဥပမာ - 5000">
+                        <input type="number" id="topup-amount" placeholder="ဥပမာ - 10000">
                         
                         <label>ပြေစာမှ လုပ်ငန်းစဉ်အမှတ် (နောက်ဆုံး ၆ လုံး):</label>
                         <input type="number" id="topup-tid" placeholder="ဥပမာ - 123456">
@@ -430,7 +495,7 @@
                 </div>
             </div>
 
-            <!-- ==================== PAGE 5: WALLET ငွေထုတ်ရန် (WITHDRAW) ==================== -->
+            <!-- ==================== PAGE 6: WALLET ငွေထုတ်ရန် (WITHDRAW) ==================== -->
             <div id="page-withdraw" class="hidden">
                 <div class="section-box">
                     <div class="section-title">💸 Wallet ထဲမှ ငွေထုတ်ယူရန် (Withdraw)</div>
@@ -457,7 +522,7 @@
                 </div>
             </div>
 
-            <!-- ==================== PAGE 6: HISTORY မှတ်တမ်း ==================== -->
+            <!-- ==================== PAGE 7: HISTORY မှတ်တမ်း ==================== -->
             <div id="page-history" class="hidden">
                 <div class="section-box">
                     <div class="section-title">📜 ငွေဖြည့် / အသုံးပြုမှု မှတ်တမ်း (History)</div>
@@ -501,7 +566,7 @@
         </div>
     </div>
 
-    <!-- Bottom Navigation Bar (4 Tabs) -->
+    <!-- Bottom Navigation Bar (5 Tabs) -->
     <div id="bottom-nav" class="bottom-nav hidden">
         <button id="nav-shop" class="nav-item active" onclick="switchPage('shop')">
             <span class="icon">🛒</span>
@@ -514,6 +579,10 @@
         <button id="nav-mlbb" class="nav-item" onclick="switchPage('mlbb')">
             <span class="icon">🎮</span>
             <span>MLBB ပွဲရှာ</span>
+        </button>
+        <button id="nav-share" class="nav-item" onclick="switchPage('share')">
+            <span class="icon">🎁</span>
+            <span>Share/GP</span>
         </button>
         <button id="nav-history" class="nav-item" onclick="switchPage('history')">
             <span class="icon">📜</span>
@@ -545,7 +614,7 @@
     let isLoginMode = true;
     let currentUser = null;
     let currentOperator = 'mytel';
-    let currentSubCat = 'mytel_bill';
+    let currentSubCat = 'mytel_normal';
     let selectedExchangeType = 'Wave to KPay';
     let autoRefreshTimer = null;
     let allHistoryItems = [];
@@ -611,7 +680,7 @@
     }
 
     function switchPage(pageName) {
-        ['shop', 'exchange', 'mlbb', 'topup', 'withdraw', 'history'].forEach(p => {
+        ['shop', 'exchange', 'mlbb', 'share', 'topup', 'withdraw', 'history'].forEach(p => {
             document.getElementById(`page-${p}`).classList.add('hidden');
             const navEl = document.getElementById(`nav-${p}`);
             if (navEl) navEl.classList.remove('active');
@@ -621,7 +690,7 @@
         if (activeNav) activeNav.classList.add('active');
 
         if (pageName === 'mlbb') fetchLiveMatches();
-        if (pageName === 'history') syncUserData();
+        if (pageName === 'history' || pageName === 'share') syncUserData();
     }
 
     async function fetchServerPackages() {
@@ -636,7 +705,7 @@
     fetchServerPackages();
 
     function forgotPassword() {
-        alert("🔑 Password မေ့သွားပါသလား?\n\n💬 Telegram: @htet7701\n📞 Viber: 09764088902 ကိုဆက်သွယ်မေးမြန်းပါ");
+        alert("🔑 Password မေ့သွားပါသလား?\n\n💬 Telegram: @htet7701\n📞 Viber: 09764088902");
     }
 
     function toggleAuthMode() {
@@ -644,15 +713,17 @@
         document.getElementById('auth-title').innerText = isLoginMode ? "အကောင့်ဝင်ရန် (Login)" : "အကောင့်အသစ်ဖွင့်ရန် (Register)";
         document.getElementById('auth-btn').innerText = isLoginMode ? "Login ဝင်မည်" : "အကောင့်ဖွင့်မည်";
         document.getElementById('toggle-btn').innerText = isLoginMode ? "အကောင့်အသစ်ဖွင့်ရန်" : "Login ပြန်ဝင်ရန်";
+        document.getElementById('ref-input-box').classList.toggle('hidden', isLoginMode);
     }
 
     async function handleAuth() {
         const phone = document.getElementById('auth-phone').value.trim();
         const pass = document.getElementById('auth-pass').value.trim();
+        const refPhone = document.getElementById('auth-ref').value.trim();
         if (!phone || !pass) return alert("ဖုန်းနံပါတ်နှင့် Password ပြည့်စုံစွာထည့်ပါ။");
 
         if (!isLoginMode && !/^09\d{7,9}$/.test(phone)) {
-            return alert("⚠️ ဖုန်းနံပါတ် မှားယွင်းနေပါသည်။\n09 ဖြင့်စသော ဂဏန်းသီးသန့် (၉ လုံး မှ ၁၁ လုံးအတွင်း) သာ ရိုက်ထည့်ပါ။ စာသားနှင့် Space မထည့်ပါနှင့်။");
+            return alert("⚠️ ဖုန်းနံပါတ် မှားယွင်းနေပါသည်။\n09 ဖြင့်စသော ဂဏန်းသီးသန့် (၉ လုံး မှ ၁၁ လုံးအတွင်း) သာ ရိုက်ထည့်ပါ။");
         }
 
         const btn = document.getElementById('auth-btn');
@@ -662,7 +733,12 @@
             const res = await fetch(`${API_URL}/auth`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ mode: isLoginMode ? "login" : "register", phone: phone, password: pass })
+                body: JSON.stringify({
+                    mode: isLoginMode ? "login" : "register",
+                    phone: phone,
+                    password: pass,
+                    ref_phone: refPhone
+                })
             });
             const data = await res.json();
             if (data.status === "success") {
@@ -671,6 +747,7 @@
                     enterDashboard(data.balance);
                 } else {
                     alert(data.msg);
+                    document.getElementById('auth-ref').value = "";
                     toggleAuthMode();
                 }
             } else {
@@ -687,6 +764,7 @@
         document.getElementById('main-screen').classList.remove('hidden');
         document.getElementById('bottom-nav').classList.remove('hidden');
         document.getElementById('user-display').innerText = "Acc ID: " + currentUser;
+        document.getElementById('my-invite-code').innerText = currentUser;
         document.getElementById('balance-display').innerText = bal.toLocaleString() + " Ks";
         
         switchPage('shop');
@@ -710,9 +788,33 @@
             const res = await fetch(`${API_URL}/user_data/${currentUser}`);
             const data = await res.json();
             document.getElementById('balance-display').innerText = data.balance.toLocaleString() + " Ks";
+            document.getElementById('ref-count-display').innerText = (data.ref_count || 0) + " ဦး";
+            document.getElementById('ref-earned-display').innerText = (data.ref_earned || 0).toLocaleString() + " Ks";
             allHistoryItems = data.history || [];
             renderHistory();
         } catch (e) {}
+    }
+
+    // ==================== SHARE & INVITE FUNCTIONS ====================
+    function copyInviteCode() {
+        if (!currentUser) return;
+        navigator.clipboard.writeText(currentUser);
+        alert("သင့် Invite Code (" + currentUser + ") ကို Copy ကူးပြီးပါပြီ!");
+    }
+
+    function shareAppWithFriend() {
+        if (!currentUser) return;
+        const shareText = `📲 Easy Data & MLBB Arena App\n\n✅ ဖုန်းဘေလ် 1,000 Ks = 980 Ks (24Hr)\n✅ Mytel, Atom, U9 Data ဈေးတန်တန်\n✅ Wave ⇄ KPay ငွေချိန်း & MLBB 1v1 ကြေးပွဲ\n\n👇 App ဒေါင်းလုဒ်ဆွဲရန် လင့်ခ်:\n${API_URL}/download\n\n🎁 အကောင့်သစ်ဖွင့်ရင် မိတ်ဆက်သူနံပါတ်နေရာမှာ (${currentUser}) လို့ ထည့်ပေးပါနော်!`;
+
+        if (navigator.share) {
+            navigator.share({
+                title: 'Easy Data & MLBB App',
+                text: shareText
+            }).catch(() => {});
+        } else {
+            navigator.clipboard.writeText(shareText);
+            alert("✅ App ဒေါင်းလုဒ်လင့်ခ်နှင့် သင့် Invite Code စာသားကို Copy ကူးပြီးပါပြီ! Messenger / Telegram တွင် Paste နှိပ်ပြီး သူငယ်ချင်းထံ ပို့နိုင်ပါပြီ။");
+        }
     }
 
     // ==================== OPERATOR & SUB-CATEGORY SHOP LOGIC ====================
@@ -726,14 +828,14 @@
         const subContainer = document.getElementById('sub-tabs-container');
         if (op === 'mytel') {
             subContainer.innerHTML = `
-                <button id="sub-mytel_normal" class="sub-btn" onclick="loadSubPackages('mytel_normal')">Normal</button>
-                <button id="sub-mytel_plan" class="sub-btn" onclick="loadSubPackages('mytel_plan')">Plann</button>
+                <button id="sub-mytel_normal" class="sub-btn active" onclick="loadSubPackages('mytel_normal')">Normal</button>
                 <button id="sub-mytel_min" class="sub-btn" onclick="loadSubPackages('mytel_min')">Min</button>
+                <button id="sub-mytel_plan" class="sub-btn" onclick="loadSubPackages('mytel_plan')">Plan</button>
             `;
             loadSubPackages('mytel_normal');
         } else if (op === 'atom') {
             subContainer.innerHTML = `
-                <button id="sub-atom_normal" class="sub-btn" onclick="loadSubPackages('atom_normal')">Normal</button>
+                <button id="sub-atom_normal" class="sub-btn active" onclick="loadSubPackages('atom_normal')">Normal</button>
                 <button id="sub-atom_plan" class="sub-btn" onclick="loadSubPackages('atom_plan')">Plan</button>
                 <button id="sub-atom_point" class="sub-btn" onclick="loadSubPackages('atom_point')">Point</button>
                 <button id="sub-atom_otp" class="sub-btn" onclick="loadSubPackages('atom_otp')">OTP Data</button>
@@ -763,15 +865,17 @@
         const noteBox = document.getElementById('shop-note-box');
         let notes = [];
 
-        if (subCat === 'any_bill') {
+        if (subCat.includes('normal') || subCat.includes('plan') || subCat.includes('otp') || subCat.includes('point') || subCat.includes('min')) {
+            notes.push("⏰ <b>အချိန်မှတ်ချက်:</b> 24 နာရီ Order တင်နိုင်ပါသည်။ MB/Data များကို မနက် 7:00 မှ ည 7:00 အတွင်း ထည့်သွင်းပေးပါမည်။");
+        } else if (subCat === 'any_bill') {
             notes.push("📱 <b>Any Bill:</b> Mytel, Atom, Ooredoo, MPT မည်သည့် Operator မဆို 1,000 Ks = 980 Ks ဖြင့် ၂၄ နာရီ ဝယ်ယူနိုင်ပါသည်။");
         }
 
         if (subCat === 'u9_plan') {
-            notes.push("📌 <b>မှတ်ချက်:</b> *140*55# ( Planပါမှ ထည့်ရမယ်)Billချေး/B2B ဖြစ်ပါက Billပဲ ရောက်ပါမယ်🤑");
+            notes.push("📌 <b>မှတ်ချက်:</b> *140*55# (Plan များသာ စစ်ရန်)");
         }
         if (subCat === 'u9_normal') {
-            notes.push("📌 <b>မှတ်ချက်:</b> ဆတိုးရ(👉ပါတဲ့ သတ်တမ်းထည့်မယ်1day-3d-1m👈)❌ ƁƖԼԼချေးမရ / Ɓ2Ɓ မရ❌");
+            notes.push("📌 <b>မှတ်ချက်:</b> ဆတိုးရပါတယ် သက်တမ်းတိုးပါတယ်");
         }
 
         if (currentOperator === 'atom') {
@@ -784,7 +888,7 @@
             notes.push("📌 <b>မှတ်ချက်:</b> တစ်နေ့လျှင် တစ်ကြိမ်သာ ထည့်သွင်း၍ ရပါမည်။");
         }
         if (subCat === 'atom_otp') {
-            notes.push("📌 <b>မှတ်ချက်:</b> တနင်္လာ နှင့် အင်္ဂါ (၂) ရက်သာ ရပါမည်။ OTP တစ်ကြိမ်ယူပါသည် — ဖုန်းဆက်ပေးပါသည် (ဆတိုး အကြိုက်ရ)။");
+            notes.push("📌 <b>မှတ်ချက်:</b> တနင်္လာ နှင့် အင်္ဂါ (၂) ရက်သာ ရပါမည်။ OTP တစ်ကြိမ်ယူပါသည် — ဖုန်းဆက်ပေးပါ (ဆတိုး အကြိုက်ရ)။");
         }
 
         if (notes.length > 0) {
