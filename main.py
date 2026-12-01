@@ -1,6 +1,8 @@
 import os
 import re
 import time
+import random
+import string
 from datetime import datetime, timedelta
 import requests
 from flask import Flask, request, jsonify, send_from_directory
@@ -95,6 +97,31 @@ def get_mm_time():
 def is_valid_mm_phone(phone):
     return bool(re.match(r"^09\d{7,9}$", str(phone).strip()))
 
+def generate_random_invite_code():
+    chars = string.ascii_uppercase + string.digits
+    while True:
+        code = "ED" + "".join(random.choices(chars, k=6))
+        check = requests.get(f"{FIREBASE_URL}/invite_codes/{code}.json").json()
+        if not check:
+            return code
+
+def ensure_user_invite_code(phone, user_obj):
+    code = user_obj.get("invite_code") if isinstance(user_obj, dict) else None
+    if not code:
+        code = generate_random_invite_code()
+        save_user(phone, {"invite_code": code})
+        requests.put(f"{FIREBASE_URL}/invite_codes/{code}.json", json=phone)
+    return code
+
+def get_phone_by_invite_code(code):
+    clean_code = str(code).strip().upper()
+    if not clean_code:
+        return None
+    res = requests.get(f"{FIREBASE_URL}/invite_codes/{clean_code}.json")
+    if res.status_code == 200 and res.json():
+        return str(res.json())
+    return None
+
 def get_user(phone):
     res = requests.get(f"{FIREBASE_URL}/users/{phone}.json")
     if res.status_code == 200 and res.json():
@@ -185,7 +212,7 @@ def format_user_history_for_admin(phone, filter_mode="all"):
 # ================= WEB, DOWNLOAD & OTA UI ROUTES =================
 @app.route('/', methods=['GET'])
 def index():
-    return "Easy Data 24Hr, U9, Any Bill, Referral & Community Server V19 is Running!", 200
+    return "Easy Data 24Hr, U9, Any Bill, Random Invite & Community Server V20 is Running!", 200
 
 @app.route('/app', methods=['GET'])
 def serve_app_ui():
@@ -245,7 +272,7 @@ def auth():
     mode = data.get('mode')
     phone = str(data.get('phone', '')).strip()
     password = str(data.get('password', '')).strip()
-    ref_phone = str(data.get('ref_phone', '')).strip()
+    ref_code = str(data.get('ref_code', '')).strip().upper()
 
     user = get_user(phone)
 
@@ -258,42 +285,55 @@ def auth():
         if user:
             return jsonify({"status": "error", "msg": "⚠️ ဤဖုန်းနံပါတ်ဖြင့် အကောင့်တစ်ကောင့် ဖွင့်ထားပြီးသားဖြစ်ပါသည်။"})
 
-        valid_referrer = ""
-        if ref_phone:
-            if ref_phone == phone:
-                return jsonify({"status": "error", "msg": "⚠️ မိမိဖုန်းနံပါတ်ကို မိတ်ဆက်သူနံပါတ်အဖြစ် ပြန်ထည့်၍ မရပါ။"})
-            ref_user = get_user(ref_phone)
-            if not ref_user:
-                return jsonify({"status": "error", "msg": "⚠️ မိတ်ဆက်သူ ဖုန်းနံပါတ် (Invite Code) မှားယွင်းနေပါသည်။ အကောင့်ရှိပြီးသား ဖုန်းနံပါတ်သာ ထည့်ပါ (မရှိပါက အလွတ်ထားပါ)။"})
-            valid_referrer = ref_phone
+        valid_referrer_phone = ""
+        if ref_code:
+            owner_phone = get_phone_by_invite_code(ref_code)
+            if not owner_phone:
+                return jsonify({"status": "error", "msg": "⚠️ မိတ်ဆက်ကုဒ် (Invite Code) မှားယွင်းနေပါသည်။ မှန်ကန်သော Invite Code ထည့်ပါ (မရှိပါက အလွတ်ထားပါ)။"})
+            if owner_phone == phone:
+                return jsonify({"status": "error", "msg": "⚠️ မိမိ၏ Invite Code ကို ပြန်ထည့်၍ မရပါ။"})
+            valid_referrer_phone = owner_phone
 
+        new_invite_code = generate_random_invite_code()
         save_user(phone, {
             "password": password,
             "balance": 0,
-            "referred_by": valid_referrer,
+            "invite_code": new_invite_code,
+            "referred_by": valid_referrer_phone,
             "ref_bonus_paid": False,
             "ref_count": 0,
             "ref_earned": 0
         })
+        requests.put(f"{FIREBASE_URL}/invite_codes/{new_invite_code}.json", json=phone)
+
         return jsonify({"status": "success", "msg": "✅ အကောင့်သစ်ဖွင့်ခြင်း အောင်မြင်ပါသည်။ Login ပြန်ဝင်ပါ။"})
 
     elif mode == 'login':
         if user and str(user.get("password")) == str(password):
-            return jsonify({"status": "success", "balance": user.get("balance", 0)})
+            inv_code = ensure_user_invite_code(phone, user)
+            return jsonify({
+                "status": "success",
+                "balance": user.get("balance", 0),
+                "invite_code": inv_code
+            })
         return jsonify({"status": "error", "msg": "ဖုန်းနံပါတ် သို့မဟုတ် Password မှားယွင်းနေပါသည်။"})
 
 @app.route('/user_data/<phone>', methods=['GET'])
 def user_data(phone):
     user = get_user(phone)
-    bal = user.get("balance", 0) if user else 0
-    ref_count = user.get("ref_count", 0) if user else 0
-    ref_earned = user.get("ref_earned", 0) if user else 0
+    if not user:
+        return jsonify({"balance": 0, "history": [], "ref_count": 0, "ref_earned": 0, "invite_code": ""})
+    bal = user.get("balance", 0)
+    ref_count = user.get("ref_count", 0)
+    ref_earned = user.get("ref_earned", 0)
+    inv_code = ensure_user_invite_code(phone, user)
     hist = get_history(phone, limit=25)
     return jsonify({
         "balance": bal,
         "history": hist,
         "ref_count": ref_count,
-        "ref_earned": ref_earned
+        "ref_earned": ref_earned,
+        "invite_code": inv_code
     })
 
 # ================= 1. WALLET TOPUP + AUTO 1K REFERRAL BONUS =================
@@ -799,6 +839,9 @@ def handle_data_commands(message):
         if not user:
             data_bot.reply_to(message, f"❌ '{target_key}' အမည်ဖြင့် အကောင့် မတွေ့ပါ။ (/users ရိုက်ပြီး နာမည်အတိအကျ စစ်ကြည့်ပါ)")
             return
+        inv_code = user.get("invite_code")
+        if inv_code:
+            requests.delete(f"{FIREBASE_URL}/invite_codes/{inv_code}.json")
         requests.delete(f"{FIREBASE_URL}/users/{target_key}.json")
         requests.delete(f"{FIREBASE_URL}/history/{target_key}.json")
         data_bot.reply_to(message, f"🗑 အကောင့် <b>{target_key}</b> ကို အပြီးတိုင် ဖျက်လိုက်ပါပြီ!", parse_mode="HTML")
@@ -866,9 +909,11 @@ def handle_data_commands(message):
         if not user:
             data_bot.reply_to(message, "❌ အကောင့်မရှိပါ။")
         else:
+            inv = ensure_user_invite_code(phone, user)
             msg = (
                 f"👤 <code>{phone}</code>\n"
                 f"🔑 Pass: <code>{user.get('password')}</code>\n"
+                f"🎁 Invite Code: <code>{inv}</code>\n"
                 f"💰 Bal: <b>{user.get('balance', 0):,} Ks</b>\n\n"
                 f"📜 မှတ်တမ်းစစ်ရန်: <code>/history {phone}</code>"
             )
@@ -963,7 +1008,7 @@ def handle_data_callbacks(call):
                     ts_now = int(time.time())
                     add_history(ref_phone, f"refbonus_{user_phone}_{ts_now}", {
                         "type": "topup",
-                        "title": f"🎁 မိတ်ဆက်ဆုကြေး ({user_phone} မှ 10k+ ငွေသွင်းမှု)",
+                        "title": f"🎁 မိတ်ဆက်ဆုကြေး (သူငယ်ချင်း 10k+ ငွေသွင်းမှု)",
                         "amount": 1000,
                         "status": "✅ ဆုကြေးဝင်ပြီး",
                         "time": get_mm_time(),
