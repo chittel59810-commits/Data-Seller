@@ -21,6 +21,129 @@
         .btn-danger { background: #dc3545; }
         .hidden { display: none !important; }
 
+        /* Modern Smart Auth Screen (App အပြာ/အဖြူ Theme အတိုင်း) */
+        .auth-wrapper {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 26px 20px 24px 20px;
+            margin-top: 18px;
+            box-shadow: 0 8px 25px rgba(26, 115, 232, 0.12);
+            border-top: 5px solid #1a73e8;
+        }
+        .auth-back-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #1a73e8;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            margin-bottom: 14px;
+            padding: 4px 0;
+        }
+        .auth-header-block {
+            border-left: 4px solid #1a73e8;
+            padding-left: 12px;
+            margin-bottom: 22px;
+        }
+        .auth-header-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: #0d47a1;
+            margin: 0 0 4px 0;
+            text-align: left;
+        }
+        .auth-header-sub {
+            font-size: 13.5px;
+            color: #6c757d;
+            margin: 0;
+            text-align: left;
+        }
+        .smart-input-group {
+            display: flex;
+            align-items: center;
+            background: #f8fbff;
+            border: 1.5px solid #d0e1fd;
+            border-radius: 14px;
+            padding: 4px 12px;
+            margin-bottom: 14px;
+            transition: all 0.2s ease;
+        }
+        .smart-input-group:focus-within {
+            border-color: #1a73e8;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+        }
+        .smart-input-icon {
+            font-size: 18px;
+            margin-right: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .smart-input-group input {
+            border: none;
+            background: transparent;
+            padding: 10px 4px;
+            margin: 0;
+            font-size: 14.5px;
+            color: #222;
+            outline: none;
+            flex: 1;
+            width: 100%;
+        }
+        .eye-toggle-btn {
+            font-size: 18px;
+            cursor: pointer;
+            color: #6c757d;
+            padding: 4px 6px;
+            user-select: none;
+        }
+        .auth-options-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 4px 0 18px 0;
+            font-size: 13.5px;
+        }
+        .remember-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #444;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 0;
+        }
+        .remember-label input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin: 0;
+            accent-color: #1a73e8;
+            cursor: pointer;
+        }
+        .smart-submit-btn {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: #ffffff;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+            margin: 0;
+        }
+        .auth-bottom-switch {
+            text-align: center;
+            margin-top: 18px;
+            font-size: 14px;
+            color: #555;
+        }
+        .auth-bottom-switch span {
+            color: #1a73e8;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
         /* Announcement Popup Overlay (X နှိပ်မှ ပျောက်မည့်စနစ်) */
         .announce-overlay {
             display: none;
@@ -253,7 +376,7 @@
         .nav-item span.icon { font-size: 17px; }
         .nav-item.active { color: #1a73e8; font-weight: bold; }
 
-        .forgot-link { display: block; text-align: center; margin-top: 12px; color: #dc3545; font-size: 14px; text-decoration: underline; cursor: pointer; }
+        .forgot-link { color: #dc3545; font-size: 13px; text-decoration: underline; cursor: pointer; font-weight: bold; }
         label { font-size: 13px; font-weight: bold; color: #444; display: block; margin-top: 6px; }
     </style>
 </head>
@@ -267,17 +390,62 @@
     </div>
 
     <div class="inner-pad">
-        <!-- 1. Login / Register Screen -->
-        <div id="auth-screen" class="section-box" style="margin-top: 20px;">
-            <h2 id="auth-title">အကောင့်ဝင်ရန် (Login)</h2>
-            <input type="tel" id="auth-phone" maxlength="11" inputmode="numeric" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09xxxxxxxxx)">
-            <input type="password" id="auth-pass" placeholder="စကားဝှက် (Password)">
-            <div id="ref-input-box" class="hidden">
-                <input type="text" id="auth-ref" maxlength="10" style="text-transform:uppercase;" placeholder="🎁 မိတ်ဆက်ကုဒ် Invite Code (Optional - မရှိပါက ကျော်ပါ)">
+        <!-- 1. Smart Modern Login / Register Screen -->
+        <div id="auth-screen" class="auth-wrapper">
+            <!-- Register Mode Back Bar -->
+            <div id="auth-back-bar" class="auth-back-bar hidden" onclick="toggleAuthMode()">
+                <span>←</span>
+                <span>အကောင့်ဖွင့်မည်</span>
             </div>
-            <button onclick="handleAuth()" id="auth-btn">Login ဝင်မည်</button>
-            <button class="btn-secondary" onclick="toggleAuthMode()" id="toggle-btn">အကောင့်အသစ်ဖွင့်ရန်</button>
-            <span class="forgot-link" onclick="openForgotModal()">🔑 Password မေ့နေပါသလား?</span>
+
+            <!-- Left Bordered Header -->
+            <div class="auth-header-block">
+                <h2 id="auth-title" class="auth-header-title">ပြန်လာတာ ကြိုဆိုပါတယ်</h2>
+                <p id="auth-subtitle" class="auth-header-sub">ဆက်လက်အသုံးပြုဖို့ အကောင့်ဝင်ပါ</p>
+            </div>
+
+            <!-- Phone Input with Icon -->
+            <div class="smart-input-group">
+                <span class="smart-input-icon">📞</span>
+                <input type="tel" id="auth-phone" maxlength="11" inputmode="numeric" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09xxxxxxxxx)">
+            </div>
+
+            <!-- Password Input with Icon & Eye Toggle -->
+            <div class="smart-input-group">
+                <span class="smart-input-icon">🔒</span>
+                <input type="password" id="auth-pass" placeholder="လျှို့ဝှက်နံပါတ် (Password)">
+                <span class="eye-toggle-btn" onclick="togglePasswordVisibility('auth-pass', this)">👁️</span>
+            </div>
+
+            <!-- Confirm Password Input (Register Only) -->
+            <div id="confirm-pass-box" class="smart-input-group hidden">
+                <span class="smart-input-icon">🔐</span>
+                <input type="password" id="auth-pass-confirm" placeholder="လျှို့ဝှက်နံပါတ် အတည်ပြုပါ">
+                <span class="eye-toggle-btn" onclick="togglePasswordVisibility('auth-pass-confirm', this)">👁️</span>
+            </div>
+
+            <!-- Invite Code Input (Register Only) -->
+            <div id="ref-input-box" class="smart-input-group hidden">
+                <span class="smart-input-icon">🎁</span>
+                <input type="text" id="auth-ref" maxlength="10" style="text-transform:uppercase;" placeholder="မိတ်ဆက်ကုဒ် Invite Code (မရှိပါက ကျော်ပါ)">
+            </div>
+
+            <!-- Remember Me & Forgot Password Row (Login Only) -->
+            <div id="login-options-row" class="auth-options-row">
+                <label class="remember-label">
+                    <input type="checkbox" id="remember-me" checked>
+                    <span>မှတ်ထားမယ်</span>
+                </label>
+                <span class="forgot-link" onclick="openForgotModal()">Password မေ့နေပါသလား?</span>
+            </div>
+
+            <!-- Submit Button -->
+            <button onclick="handleAuth()" id="auth-btn" class="smart-submit-btn">ဝင်မည် (Login)</button>
+
+            <!-- Bottom Switch Text -->
+            <div class="auth-bottom-switch" id="auth-bottom-switch">
+                အကောင့်မရှိသေးဘူးလား? <span onclick="toggleAuthMode()">စာရင်းသွင်းမည်</span>
+            </div>
         </div>
 
         <!-- 2. Main Dashboard -->
@@ -595,7 +763,7 @@
         </div>
     </div>
 
-    <!-- Forgot Password Contact Popup Modal (နှိပ်၍ တိုက်ရိုက်ဆက်သွယ်နိုင်မည်) -->
+    <!-- Forgot Password Contact Popup Modal -->
     <div id="forgotModal" class="announce-overlay">
         <div class="announce-box">
             <button class="announce-close-x" onclick="closeForgotModal()">✖</button>
@@ -614,7 +782,7 @@
         </div>
     </div>
 
-    <!-- Share App Bottom Sheet (Share App များ & Copy ခလုတ် တန်းပေါ်မည့်စနစ်) -->
+    <!-- Share App Bottom Sheet -->
     <div id="shareSheetModal" class="share-sheet-overlay" onclick="if(event.target===this) closeShareSheet()">
         <div class="share-sheet-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
@@ -735,6 +903,29 @@
     let rulesArray = [];
     let selectedMatchId = null;
 
+    // Load Saved Credentials (Remember Me)
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedPhone = localStorage.getItem('easydata_saved_phone');
+        const savedPass = localStorage.getItem('easydata_saved_pass');
+        if (savedPhone && savedPass) {
+            document.getElementById('auth-phone').value = savedPhone;
+            document.getElementById('auth-pass').value = savedPass;
+            document.getElementById('remember-me').checked = true;
+        }
+    });
+
+    // Toggle Password Eye Visibility
+    function togglePasswordVisibility(inputId, iconEl) {
+        const inp = document.getElementById(inputId);
+        if (inp.type === "password") {
+            inp.type = "text";
+            iconEl.innerText = "🙈";
+        } else {
+            inp.type = "password";
+            iconEl.innerText = "👁️";
+        }
+    }
+
     // Forgot Password Modal
     function openForgotModal() {
         document.getElementById('forgotModal').style.display = "flex";
@@ -828,20 +1019,34 @@
 
     function toggleAuthMode() {
         isLoginMode = !isLoginMode;
-        document.getElementById('auth-title').innerText = isLoginMode ? "အကောင့်ဝင်ရန် (Login)" : "အကောင့်အသစ်ဖွင့်ရန် (Register)";
-        document.getElementById('auth-btn').innerText = isLoginMode ? "Login ဝင်မည်" : "အကောင့်ဖွင့်မည်";
-        document.getElementById('toggle-btn').innerText = isLoginMode ? "အကောင့်အသစ်ဖွင့်ရန်" : "Login ပြန်ဝင်ရန်";
+        document.getElementById('auth-back-bar').classList.toggle('hidden', isLoginMode);
+        document.getElementById('auth-title').innerText = isLoginMode ? "ပြန်လာတာ ကြိုဆိုပါတယ်" : "Easy Data နှင့် ပူးပေါင်းမည်";
+        document.getElementById('auth-subtitle').innerText = isLoginMode ? "ဆက်လက်အသုံးပြုဖို့ အကောင့်ဝင်ပါ" : "အသုံးပြုဖို့ အကောင့်အသစ်ဖွင့်ပါ";
+        document.getElementById('auth-btn').innerText = isLoginMode ? "ဝင်မည် (Login)" : "အကောင့်ဖွင့်မည် (Register)";
+        document.getElementById('confirm-pass-box').classList.toggle('hidden', isLoginMode);
         document.getElementById('ref-input-box').classList.toggle('hidden', isLoginMode);
+        document.getElementById('login-options-row').classList.toggle('hidden', !isLoginMode);
+
+        document.getElementById('auth-bottom-switch').innerHTML = isLoginMode
+            ? `အကောင့်မရှိသေးဘူးလား? <span onclick="toggleAuthMode()">စာရင်းသွင်းမည်</span>`
+            : `အကောင့်ရှိပြီးသားလား? <span onclick="toggleAuthMode()">ဝင်မည်</span>`;
     }
 
     async function handleAuth() {
         const phone = document.getElementById('auth-phone').value.trim();
         const pass = document.getElementById('auth-pass').value.trim();
+        const passConfirm = document.getElementById('auth-pass-confirm').value.trim();
         const refCode = document.getElementById('auth-ref').value.trim().toUpperCase();
+
         if (!phone || !pass) return alert("ဖုန်းနံပါတ်နှင့် Password ပြည့်စုံစွာထည့်ပါ။");
 
-        if (!isLoginMode && !/^09\d{7,9}$/.test(phone)) {
-            return alert("⚠️ ဖုန်းနံပါတ် မှားယွင်းနေပါသည်။\n09 ဖြင့်စသော ဂဏန်းသီးသန့် (၉ လုံး မှ ၁၁ လုံးအတွင်း) သာ ရိုက်ထည့်ပါ။");
+        if (!isLoginMode) {
+            if (!/^09\d{7,9}$/.test(phone)) {
+                return alert("⚠️ ဖုန်းနံပါတ် မှားယွင်းနေပါသည်။\n09 ဖြင့်စသော ဂဏန်းသီးသန့် (၉ လုံး မှ ၁၁ လုံးအတွင်း) သာ ရိုက်ထည့်ပါ။");
+            }
+            if (pass !== passConfirm) {
+                return alert("⚠️ လျှို့ဝှက်နံပါတ် (Password) နှစ်ခု တူညီမှု မရှိပါ။ ပြန်လည်စစ်ဆေးပါ။");
+            }
         }
 
         const btn = document.getElementById('auth-btn');
@@ -861,11 +1066,19 @@
             const data = await res.json();
             if (data.status === "success") {
                 if (isLoginMode) {
+                    if (document.getElementById('remember-me').checked) {
+                        localStorage.setItem('easydata_saved_phone', phone);
+                        localStorage.setItem('easydata_saved_pass', pass);
+                    } else {
+                        localStorage.removeItem('easydata_saved_phone');
+                        localStorage.removeItem('easydata_saved_pass');
+                    }
                     currentUser = phone;
                     currentInviteCode = data.invite_code || "";
                     enterDashboard(data.balance);
                 } else {
                     alert(data.msg);
+                    document.getElementById('auth-pass-confirm').value = "";
                     document.getElementById('auth-ref').value = "";
                     toggleAuthMode();
                 }
@@ -875,7 +1088,7 @@
         } catch (err) {
             alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
         }
-        btn.innerText = isLoginMode ? "Login ဝင်မည်" : "အကောင့်ဖွင့်မည်";
+        btn.innerText = isLoginMode ? "ဝင်မည် (Login)" : "အကောင့်ဖွင့်မည် (Register)";
     }
 
     function enterDashboard(bal) {
