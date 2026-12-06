@@ -21,6 +21,9 @@ FIREBASE_URL = "https://dataseller-e4c0e-default-rtdb.firebaseio.com"
 WEB_URL = "https://data-seller-7pfm.onrender.com"
 APK_DIRECT_URL = "https://github.com/chittel59810-commits/Data-Seller/releases/download/v1.0/Easy.Data.apk"
 
+# MacroDroid / SMS Forwarder Secret Key
+SMS_SECRET_KEY = "htet7701_sms"
+
 data_bot = telebot.TeleBot(DATA_BOT_TOKEN, threaded=False)
 mlbb_bot = telebot.TeleBot(MLBB_BOT_TOKEN, threaded=False)
 
@@ -94,6 +97,9 @@ def get_mm_now():
 def get_mm_time():
     return get_mm_now().strftime("%d/%m/%Y %I:%M %p")
 
+def get_mm_today_str():
+    return get_mm_now().strftime("%d/%m/%Y")
+
 def is_valid_mm_phone(phone):
     return bool(re.match(r"^09\d{7,9}$", str(phone).strip()))
 
@@ -164,6 +170,160 @@ def get_history(phone, limit=25):
         return items[:limit]
     return []
 
+def generate_daily_profit_report(target_date_str=None):
+    """နေ့စဉ် ငွေသွင်းစုစုပေါင်း၊ Data/Bill ရောင်းရငွေ၊ ငွေထုတ်ပေးရငွေ နှင့် အသားတင်အမြတ် တွက်ချက်ပေးခြင်း"""
+    if not target_date_str:
+        target_date_str = get_mm_today_str()
+
+    hist_res = requests.get(f"{FIREBASE_URL}/history.json")
+    all_hist = hist_res.json() if (hist_res.status_code == 200 and hist_res.json()) else {}
+
+    total_topup = 0
+    topup_count = 0
+    auto_topup_count = 0
+
+    total_data_sales = 0
+    data_order_count = 0
+
+    total_withdraw = 0
+    withdraw_count = 0
+
+    total_exchange_vol = 0
+    exchange_count = 0
+    exchange_fee_profit = 0
+
+    total_ref_bonus_paid = 0
+    mlbb_commission_profit = 0
+
+    for u_phone, user_records in all_hist.items():
+        if not isinstance(user_records, dict):
+            continue
+        for rec_id, rec in user_records.items():
+            if not isinstance(rec, dict):
+                continue
+            rec_time = str(rec.get("time", ""))
+            if not rec_time.startswith(target_date_str):
+                continue
+
+            amt = int(rec.get("amount", 0))
+            title = str(rec.get("title", ""))
+            status = str(rec.get("status", ""))
+            r_type = str(rec.get("type", ""))
+
+            # 1. Wallet ငွေသွင်း (Top-up) - ပယ်ဖျက်/စစ်ဆေးဆဲ မဟုတ်သော ငွေဝင်ပြီးစာရင်းများ
+            if rec_id.startswith("topup_") or "Wallet ငွေသွင်း" in title:
+                if "ငွေဝင်ပြီး" in status:
+                    total_topup += amt
+                    topup_count += 1
+                    if "Auto" in status:
+                        auto_topup_count += 1
+
+            # 2. Data / Bill / Plan အရောင်း - ပြန်အမ်းပြီး (Refunded) မဟုတ်သော အော်ဒါများ
+            elif rec_id.startswith("ord_") or ("->" in title and "ငွေချိန်း" not in title and "Wave Pass" not in title):
+                if "ပြန်အမ်း" not in status and "Refund" not in status and "ပယ်ဖျက်" not in status:
+                    total_data_sales += amt
+                    data_order_count += 1
+
+            # 3. Wallet ငွေထုတ်ပေးရငွေ (Withdraw) - ပယ်ဖျက်/ပြန်အမ်း မဟုတ်သော စာရင်းများ
+            elif rec_id.startswith("wd_") or "💸 ငွေထုတ်" in title:
+                if "ပယ်ဖျက်" not in status and "ပြန်အမ်း" not in status:
+                    total_withdraw += amt
+                    withdraw_count += 1
+
+            # 4. ငွေချိန်း & Wave Pass ဝန်ဆောင်ခ အမြတ်
+            elif rec_id.startswith("ex_") or "💱" in title:
+                if "ပယ်ဖျက်" not in status:
+                    total_exchange_vol += amt
+                    exchange_count += 1
+                    exchange_fee_profit += 300
+
+            elif rec_id.startswith("wpwd_") or "🔐 Wave Pass" in title:
+                if "ပယ်ဖျက်" not in status:
+                    total_exchange_vol += amt
+                    exchange_count += 1
+                    exchange_fee_profit += 200
+
+            # 5. Referral Bonus ပေးရငွေ
+            elif rec_id.startswith("refbonus_") or "မိတ်ဆက်ဆုကြေး" in title:
+                total_ref_bonus_paid += amt
+
+            # 6. MLBB Custom Match 5% ကော်မရှင် အမြတ်
+            elif rec_id.startswith("mlbb_win_") and "5%" in title:
+                # နိုင်သူရငွေသည် စုစုပေါင်းကြေး၏ 95% ဖြစ်သောကြောင့် 5% ကော်မရှင် = amt * (5 / 95)
+                mlbb_commission_profit += int(round(amt * 5 / 95))
+
+    # အသားတင် ငွေသားအဝင်/အထွက် (Net Cash Flow = ငွေသွင်းစုစုပေါင်း - ငွေထုတ်ပေးရငွေ)
+    net_cash_flow = total_topup - total_withdraw
+
+    # ခန့်မှန်း အသားတင် လုပ်ငန်းအမြတ် (Data အရောင်းအမြတ် ~5% + ငွေချိန်းဝန်ဆောင်ခ + MLBB 5% - Referral Bonus)
+    # မှတ်ချက် - Data Package ပျမ်းမျှအမြတ် 5% ဖြင့် တွက်ချက်ထားပါသည်
+    est_data_margin = int(round(total_data_sales * 0.05))
+    net_estimated_profit = (est_data_margin + exchange_fee_profit + mlbb_commission_profit) - total_ref_bonus_paid
+
+    # လက်ရှိ User အားလုံး၏ Wallet လက်ကျန်ငွေ စုစုပေါင်း
+    users_res = requests.get(f"{FIREBASE_URL}/users.json")
+    users_data = users_res.json() if (users_res.status_code == 200 and users_res.json()) else {}
+    total_user_wallet_liability = sum(
+        int(u.get("balance", 0)) for u in users_data.values() if isinstance(u, dict)
+    )
+
+    profit_icon = "📈" if net_estimated_profit >= 0 else "📉"
+    cash_icon = "🟢" if net_cash_flow >= 0 else "🔴"
+
+    report_text = (
+        f"📊 <b>နေ့စဉ် အရှုံး/အမြတ် စာရင်းချုပ် (Daily Report)</b>
+"
+        f"📅 ရက်စွဲ: <b>{target_date_str}</b>
+"
+        f"━━━━━━━━━━━━━━━━━━━━
+
+"
+        f"💳 <b>၁။ ငွေသွင်းစုစုပေါင်း (Top-up In):</b>
+"
+        f"   💰 ပမာဏ: <b>+{total_topup:,} Ks</b>
+"
+        f"   🧾 အကြိမ်ရေ: {topup_count} ကြိမ် (⚡ Auto: {auto_topup_count} | 👆 Manual: {topup_count - auto_topup_count})
+
+"
+        f"📦 <b>၂။ Data & Bill ရောင်းရငွေ (Sales):</b>
+"
+        f"   💵 ရောင်းရငွေ: <b>{total_data_sales:,} Ks</b> ({data_order_count} ခု)
+"
+        f"   💱 ငွေချိန်း/WavePass ပမာဏ: {total_exchange_vol:,} Ks ({exchange_count} ခု)
+
+"
+        f"💸 <b>၃။ ငွေထုတ်ပေးရငွေ (Withdraw Out):</b>
+"
+        f"   🔻 ထုတ်ပေးငွေ: <b>-{total_withdraw:,} Ks</b> ({withdraw_count} ကြိမ်)
+
+"
+        f"━━━━━━━━━━━━━━━━━━━━
+"
+        f"{cash_icon} <b>အသားတင် ငွေသားလက်ကျန် (ငွေသွင်း - ငွေထုတ်):</b>
+"
+        f"   👉 <b>{net_cash_flow:+,} Ks</b>
+
+"
+        f"{profit_icon} <b>ခန့်မှန်း အသားတင်အမြတ် (Net Profit):</b>
+"
+        f"   • Data အရောင်းအမြတ် (~5%): +{est_data_margin:,} Ks
+"
+        f"   • ငွေချိန်း/WavePass ဝန်ဆောင်ခ: +{exchange_fee_profit:,} Ks
+"
+        f"   • MLBB ပွဲကော်မရှင် (5%): +{mlbb_commission_profit:,} Ks
+"
+        f"   • Referral ဆုကြေးပေးငွေ: -{total_ref_bonus_paid:,} Ks
+"
+        f"   🏆 <b>စုစုပေါင်း အသားတင်အမြတ်: {net_estimated_profit:+,} Ks</b>
+"
+        f"━━━━━━━━━━━━━━━━━━━━
+"
+        f"🏦 <i>User များထံ ရှိနေသော Wallet လက်ကျန်စုစုပေါင်း: {total_user_wallet_liability:,} Ks</i>
+"
+        f"💡 <i>တခြားရက်စစ်ရန်: /report 05/12/2026</i>"
+    )
+    return report_text
+
 def format_user_history_for_admin(phone, filter_mode="all"):
     user = get_user(phone)
     if not user:
@@ -209,10 +369,70 @@ def format_user_history_for_admin(phone, filter_mode="all"):
         result = result[:3950] + "\n... (နောက်ဆုံးမှတ်တမ်းများသာ ပြသထားပါသည်)"
     return result
 
+# ================= AUTO TOP-UP PARSER & REFERRAL HELPER =================
+def parse_mm_payment_sms(text):
+    """KBZPay နှင့် WavePay Noti/SMS စာသားများမှ ငွေပမာဏနှင့် Transaction ID နောက်ဆုံး ၆ လုံးကို ဖြတ်ထုတ်ပေးခြင်း"""
+    clean_text = text.replace(",", "")
+    
+    outgoing_keywords = ["transferred to", "sent to", "paid to", "လွှဲပြောင်းပြီးပါပြီ", "ငွေလွှဲပြီးပါပြီ", "ပေးချေပြီးပါပြီ", "deducted"]
+    if any(k in clean_text.lower() for k in outgoing_keywords) and "received" not in clean_text.lower() and "လက်ခံရရှိ" not in clean_text:
+        return None, None
+
+    amt_match = re.search(
+        r'(?:received|ဝင်ငွေ|လက်ခံရရှိ(?:ပါ)?သည်|Amount[:\s]*|ငွေ)\s*(\d+(?:\.\d+)?)\s*(?:Ks|MMK|ကျပ်)',
+        clean_text,
+        re.IGNORECASE
+    )
+    if not amt_match:
+        amt_match = re.search(r'(\d+(?:\.\d+)?)\s*(?:Ks|MMK|ကျပ်)', clean_text, re.IGNORECASE)
+
+    tid_match = re.search(
+        r'(?:Ref(?:\s*No)?|Trans(?:action)?\s*ID|Txn\s*ID|ID|လုပ်ငန်းစဉ်အမှတ်)[:.\s#-]*(\d{6,25})',
+        clean_text,
+        re.IGNORECASE
+    )
+    if not tid_match:
+        long_nums = re.findall(r'\b\d{10,25}\b', clean_text)
+        full_tid = long_nums[-1] if long_nums else None
+    else:
+        full_tid = tid_match.group(1)
+
+    if amt_match and full_tid:
+        amount = int(float(amt_match.group(1)))
+        last6 = full_tid[-6:]
+        return amount, last6
+    return None, None
+
+def apply_referral_bonus_if_eligible(user_phone, user, amount):
+    """ပထမဆုံး ငွေသွင်း 10,000 Ks နှင့်အထက် ဖြစ်ပါက မိတ်ဆက်သူကို 1,000 Ks Auto ပေးမည်"""
+    bonus_note = ""
+    if user and user.get("referred_by") and not user.get("ref_bonus_paid") and amount >= 10000:
+        ref_phone = user.get("referred_by")
+        ref_user = get_user(ref_phone)
+        if ref_user:
+            save_user(ref_phone, {
+                "balance": ref_user.get("balance", 0) + 1000,
+                "ref_count": ref_user.get("ref_count", 0) + 1,
+                "ref_earned": ref_user.get("ref_earned", 0) + 1000
+            })
+            save_user(user_phone, {"ref_bonus_paid": True})
+
+            ts_now = int(time.time())
+            add_history(ref_phone, f"refbonus_{user_phone}_{ts_now}", {
+                "type": "topup",
+                "title": "🎁 မိတ်ဆက်ဆုကြေး (သူငယ်ချင်း 10k+ ငွေသွင်းမှု)",
+                "amount": 1000,
+                "status": "✅ ဆုကြေးဝင်ပြီး",
+                "time": get_mm_time(),
+                "timestamp": ts_now
+            })
+            bonus_note = f"\n🎁 မိတ်ဆက်သူ <code>{ref_phone}</code> ထံ 1,000 Ks Auto ထည့်ပေးပြီးပါပြီ!"
+    return bonus_note
+
 # ================= WEB, DOWNLOAD & OTA UI ROUTES =================
 @app.route('/', methods=['GET'])
 def index():
-    return "Easy Data 24Hr, U9, Any Bill, Random Invite & Community Server V20 is Running!", 200
+    return "Easy Data 24Hr, U9, Any Bill, Hybrid Auto Top-up & Daily Profit Report Server V22 is Running!", 200
 
 @app.route('/app', methods=['GET'])
 def serve_app_ui():
@@ -336,7 +556,59 @@ def user_data(phone):
         "invite_code": inv_code
     })
 
-# ================= 1. WALLET TOPUP + AUTO 1K REFERRAL BONUS =================
+# ================= 1A. MACRODROID / SMS WEBHOOK (AUTO TOP-UP LISTENER) =================
+@app.route('/sms_webhook', methods=['POST'])
+def sms_webhook():
+    data = request.get_json(silent=True) or request.form or {}
+    secret = str(data.get("secret", "")).strip()
+    if secret != SMS_SECRET_KEY:
+        return jsonify({"status": "error", "msg": "Invalid secret"}), 403
+
+    sender = str(data.get("sender", ""))
+    message = str(data.get("message", ""))
+    amount, last6 = parse_mm_payment_sms(message)
+
+    if not amount or not last6:
+        return jsonify({"status": "ignored", "msg": "Not a valid incoming payment notification"}), 200
+
+    tid_record = requests.get(f"{FIREBASE_URL}/used_tids/{last6}.json").json()
+    if tid_record and isinstance(tid_record, dict):
+        if tid_record.get("status") == "confirmed":
+            return jsonify({"status": "already_confirmed"}), 200
+        if tid_record.get("status") == "pending" and int(tid_record.get("amount", 0)) == amount:
+            user_phone = tid_record.get("user")
+            user = get_user(user_phone)
+            if user:
+                save_user(user_phone, {"balance": user.get("balance", 0) + amount})
+                add_history(user_phone, f"topup_{last6}", {"status": "✅ Auto ငွေဝင်ပြီး"})
+                requests.patch(f"{FIREBASE_URL}/used_tids/{last6}.json", json={
+                    "status": "confirmed",
+                    "confirmed_by": "auto_noti",
+                    "confirmed_at": get_mm_time()
+                })
+                bonus_txt = apply_referral_bonus_if_eligible(user_phone, user, amount)
+                data_bot.send_message(
+                    DATA_ADMIN_ID,
+                    f"⚡ <b>Noti/SMS မှတစ်ဆင့် Auto ငွေထည့်ပေးပြီးပါပြီ!</b>\n\n"
+                    f"👤 အကောင့်: <code>{user_phone}</code>\n"
+                    f"📱 Source: {sender}\n"
+                    f"🔢 ID: <code>{last6}</code>\n"
+                    f"💰 ပမာဏ: <b>{amount:,} Ks</b>\n"
+                    f"🕒 အချိန်: {get_mm_time()}{bonus_txt}",
+                    parse_mode="HTML"
+                )
+                return jsonify({"status": "auto_matched", "user": user_phone, "amount": amount}), 200
+
+    requests.put(f"{FIREBASE_URL}/verified_sms/{last6}.json", json={
+        "amount": amount,
+        "sender": sender,
+        "raw": message,
+        "time": get_mm_time(),
+        "timestamp": int(time.time())
+    })
+    return jsonify({"status": "saved", "amount": amount, "last6": last6}), 200
+
+# ================= 1B. WALLET TOPUP (HYBRID: AUTO MATCH + MANUAL FALLBACK) =================
 @app.route('/upload_receipt', methods=['POST'])
 def upload_receipt():
     user_phone = request.form.get('user_phone')
@@ -348,15 +620,62 @@ def upload_receipt():
     if not tid or len(tid) < 4:
         return jsonify({"status": "error", "msg": "ပြေစာပေါ်မှ လုပ်ငန်းစဉ်အမှတ် (နောက်ဆုံး ၆ လုံး) မှန်ကန်စွာ ထည့်ပါ။"})
 
-    tid_check = requests.get(f"{FIREBASE_URL}/used_tids/{tid}.json").json()
+    clean_tid = tid[-6:] if len(tid) > 6 else tid
+
+    tid_check = requests.get(f"{FIREBASE_URL}/used_tids/{clean_tid}.json").json()
     if tid_check:
         return jsonify({"status": "error", "msg": "⚠️ ဤပြေစာ (လုပ်ငန်းစဉ်အမှတ်) ကို အသုံးပြုပြီးသား ဖြစ်နေပါသည်!"})
 
-    requests.put(f"{FIREBASE_URL}/used_tids/{tid}.json", json={"user": user_phone, "amount": amount, "status": "pending"})
+    user = get_user(user_phone)
 
-    add_history(user_phone, f"topup_{tid}", {
+    verified = requests.get(f"{FIREBASE_URL}/verified_sms/{clean_tid}.json").json()
+    if verified and isinstance(verified, dict) and int(verified.get("amount", 0)) == amount:
+        requests.put(f"{FIREBASE_URL}/used_tids/{clean_tid}.json", json={
+            "user": user_phone,
+            "amount": amount,
+            "status": "confirmed",
+            "confirmed_by": "auto_noti",
+            "confirmed_at": get_mm_time()
+        })
+        requests.delete(f"{FIREBASE_URL}/verified_sms/{clean_tid}.json")
+
+        current_bal = user.get("balance", 0) if user else 0
+        save_user(user_phone, {"balance": current_bal + amount})
+
+        add_history(user_phone, f"topup_{clean_tid}", {
+            "type": "topup",
+            "title": f"Wallet ငွေသွင်း ({method} - #{clean_tid})",
+            "amount": amount,
+            "status": "✅ Auto ငွေဝင်ပြီး",
+            "time": get_mm_time(),
+            "timestamp": int(time.time())
+        })
+
+        bonus_txt = apply_referral_bonus_if_eligible(user_phone, user, amount)
+
+        caption = (
+            f"⚡ <b>Auto Top-up အောင်မြင်သည်! (Confirm နှိပ်ရန်မလို)</b>\n\n"
+            f"👤 အကောင့်: <code>{user_phone}</code>\n"
+            f"💳 Payment: {method}\n"
+            f"🔢 နောက်ဆုံး ၆ လုံး: <code>{clean_tid}</code>\n"
+            f"💰 ပမာဏ: <b>{amount:,} Ks</b>\n"
+            f"🕒 အချိန်: {get_mm_time()}{bonus_txt}"
+        )
+        data_bot.send_photo(DATA_ADMIN_ID, receipt_img, caption=caption, parse_mode="HTML")
+        return jsonify({
+            "status": "success",
+            "msg": f"✅ ငွေလွှဲအတည်ပြုပြီးပါပြီ! သင့်အကောင့်ထဲသို့ {amount:,} Ks ချက်ချင်း ဝင်ရောက်သွားပါပြီ။"
+        })
+
+    requests.put(f"{FIREBASE_URL}/used_tids/{clean_tid}.json", json={
+        "user": user_phone,
+        "amount": amount,
+        "status": "pending"
+    })
+
+    add_history(user_phone, f"topup_{clean_tid}", {
         "type": "topup",
-        "title": f"Wallet ငွေသွင်း ({method} - #{tid})",
+        "title": f"Wallet ငွေသွင်း ({method} - #{clean_tid})",
         "amount": amount,
         "status": "⏳ စစ်ဆေးဆဲ",
         "time": get_mm_time(),
@@ -365,20 +684,19 @@ def upload_receipt():
 
     markup = InlineKeyboardMarkup()
     markup.add(
-        InlineKeyboardButton("✅ အတည်ပြုပါ (Confirm)", callback_data=f"confirm_{user_phone}_{amount}_{tid}"),
-        InlineKeyboardButton("❌ ပယ်ဖျက်မည်", callback_data=f"reject_{user_phone}_{tid}")
+        InlineKeyboardButton("✅ အတည်ပြုပါ (Confirm)", callback_data=f"confirm_{user_phone}_{amount}_{clean_tid}"),
+        InlineKeyboardButton("❌ ပယ်ဖျက်မည်", callback_data=f"reject_{user_phone}_{clean_tid}")
     )
 
-    user = get_user(user_phone)
     ref_note = ""
     if user and user.get("referred_by") and not user.get("ref_bonus_paid") and amount >= 10000:
         ref_note = f"\n🎁 <i>(ပထမဆုံး 10k+ ငွေသွင်းမှုဖြစ်၍ မိတ်ဆက်သူ <code>{user.get('referred_by')}</code> ထံ 1,000 Ks Auto ဝင်ပါမည်)</i>"
 
     caption = (
-        f"🔔 <b>Wallet ငွေဖြည့်သွင်းမှု အသစ်</b>\n\n"
+        f"🔔 <b>Wallet ငွေဖြည့်သွင်းမှု အသစ် (Manual စစ်ရန်)</b>\n\n"
         f"👤 အကောင့်: <code>{user_phone}</code>\n"
         f"💳 Payment: {method}\n"
-        f"🔢 နောက်ဆုံး ၆ လုံး: <code>{tid}</code>\n"
+        f"🔢 နောက်ဆုံး ၆ လုံး: <code>{clean_tid}</code>\n"
         f"💰 ပမာဏ: <b>{amount:,} Ks</b>\n"
         f"🕒 အချိန်: {get_mm_time()}{ref_note}"
     )
@@ -782,7 +1100,9 @@ def handle_data_commands(message):
 
     if cmd in ['/start', '/help']:
         help_text = (
-            "🛠 Data & Exchange Admin Bot\n\n"
+            "🛠 Data & Exchange Admin Bot (Hybrid Auto Top-up)\n\n"
+            "📊 နေ့စဉ် အရှုံး/အမြတ် စာရင်းချုပ်ကြည့်ရန်:\n"
+            "/report (ယနေ့စာရင်း) | /report 05/12/2026\n\n"
             "📢 App အဝင် ကြော်ငြာ Popup ပြင်ရန်:\n"
             "/setpopup ခေါင်းစဉ် | စာသားအပြည့်အစုံ\n"
             "🔕 Popup ဖွင့်/ပိတ်ရန်: /popup on (သို့) /popup off\n\n"
@@ -801,6 +1121,14 @@ def handle_data_commands(message):
             "🗑 Package ဖျက်ရန်: /delpkg ကုဒ်"
         )
         data_bot.reply_to(message, help_text)
+
+    elif cmd == '/report':
+        target_date = parts[1].strip() if len(parts) >= 2 else get_mm_today_str()
+        if not re.match(r"^\d{2}/\d{2}/\d{4}$", target_date):
+            data_bot.reply_to(message, "⚠️ ရက်စွဲပုံစံ မှားနေပါသည်။ ဥပမာ - /report 06/12/2026 (သို့) /report ဟုသာ ရိုက်ပါ။")
+            return
+        report_msg = generate_daily_profit_report(target_date)
+        data_bot.reply_to(message, report_msg, parse_mode="HTML")
 
     elif cmd == '/setpopup':
         raw_text = message.text[len('/setpopup'):].strip()
@@ -984,43 +1312,47 @@ def handle_data_callbacks(call):
         if action == "confirm":
             amount = int(data[2])
             tid = data[3] if len(data) > 3 else "000"
+
+            tid_record = requests.get(f"{FIREBASE_URL}/used_tids/{tid}.json").json()
+            if tid_record and isinstance(tid_record, dict) and tid_record.get("status") == "confirmed":
+                data_bot.answer_callback_query(call.id, "⚠️ ဤပြေစာကို Auto ငွေထည့်ပေးပြီးသား ဖြစ်ပါသည်!", show_alert=True)
+                data_bot.edit_message_caption(
+                    caption=f"{call.message.caption}\n\n⚡ <b>Auto ငွေဝင်ပြီးသား ဖြစ်ပါသည်</b>",
+                    chat_id=call.message.chat.id,
+                    message_id=call.message.message_id,
+                    parse_mode="HTML"
+                )
+                return
+
+            requests.patch(f"{FIREBASE_URL}/used_tids/{tid}.json", json={
+                "status": "confirmed",
+                "confirmed_by": "manual_admin",
+                "confirmed_at": get_mm_time()
+            })
+
             user = get_user(user_phone)
             current_bal = user.get("balance", 0) if user else 0
             save_user(user_phone, {"balance": current_bal + amount})
             add_history(user_phone, f"topup_{tid}", {"status": "✅ ငွေဝင်ပြီး"})
 
-            # Referral Bonus Check: ပထမဆုံး ငွေသွင်း 10,000 Ks နှင့်အထက် ဖြစ်ပါက မိတ်ဆက်သူကို 1,000 Ks Auto ပေးမည်
-            bonus_caption = ""
-            if user and user.get("referred_by") and not user.get("ref_bonus_paid") and amount >= 10000:
-                ref_phone = user.get("referred_by")
-                ref_user = get_user(ref_phone)
-                if ref_user:
-                    ref_bal = ref_user.get("balance", 0)
-                    ref_cnt = ref_user.get("ref_count", 0) + 1
-                    ref_earn = ref_user.get("ref_earned", 0) + 1000
-                    save_user(ref_phone, {
-                        "balance": ref_bal + 1000,
-                        "ref_count": ref_cnt,
-                        "ref_earned": ref_earn
-                    })
-                    save_user(user_phone, {"ref_bonus_paid": True})
-
-                    ts_now = int(time.time())
-                    add_history(ref_phone, f"refbonus_{user_phone}_{ts_now}", {
-                        "type": "topup",
-                        "title": f"🎁 မိတ်ဆက်ဆုကြေး (သူငယ်ချင်း 10k+ ငွေသွင်းမှု)",
-                        "amount": 1000,
-                        "status": "✅ ဆုကြေးဝင်ပြီး",
-                        "time": get_mm_time(),
-                        "timestamp": ts_now
-                    })
-                    bonus_caption = f"\n🎁 မိတ်ဆက်သူ {ref_phone} ထံ 1,000 Ks Auto ထည့်ပေးပြီးပါပြီ!"
+            bonus_caption = apply_referral_bonus_if_eligible(user_phone, user, amount)
 
             data_bot.answer_callback_query(call.id, "✅ ငွေထည့်ပေးပြီးပါပြီ!")
-            data_bot.edit_message_caption(caption=f"{call.message.caption}\n\n✅ အတည်ပြုပြီး ({amount:,} Ks) - {get_mm_time()}{bonus_caption}", chat_id=call.message.chat.id, message_id=call.message.message_id)
+            data_bot.edit_message_caption(
+                caption=f"{call.message.caption}\n\n✅ အတည်ပြုပြီး ({amount:,} Ks) - {get_mm_time()}{bonus_caption}",
+                chat_id=call.message.chat.id,
+                message_id=call.message.message_id,
+                parse_mode="HTML"
+            )
 
         elif action == "reject":
             tid = data[2] if len(data) > 2 else "000"
+            tid_record = requests.get(f"{FIREBASE_URL}/used_tids/{tid}.json").json()
+            if tid_record and isinstance(tid_record, dict) and tid_record.get("status") == "confirmed":
+                data_bot.answer_callback_query(call.id, "⚠️ ဤပြေစာကို Auto အတည်ပြုပြီးသား ဖြစ်နေပါသည်!", show_alert=True)
+                return
+
+            requests.delete(f"{FIREBASE_URL}/used_tids/{tid}.json")
             add_history(user_phone, f"topup_{tid}", {"status": "❌ ပယ်ဖျက်ခံရသည်"})
             data_bot.answer_callback_query(call.id, "❌ ငြင်းပယ်လိုက်ပါပြီ!")
             data_bot.edit_message_caption(caption=f"{call.message.caption}\n\n❌ ငြင်းပယ်လိုက်ပါသည်", chat_id=call.message.chat.id, message_id=call.message.message_id)
@@ -1081,6 +1413,8 @@ def handle_mlbb_commands(message):
     if cmd in ['/start', '/help']:
         help_text = (
             "🎮 MLBB Custom Match & Withdraw Admin Bot\n\n"
+            "📊 နေ့စဉ် အရှုံး/အမြတ် စာရင်းချုပ်ကြည့်ရန်:\n"
+            "/report (ယနေ့စာရင်း) | /report 05/12/2026\n\n"
             "📜 User မှတ်တမ်းအားလုံး စစ်ရန်:\n"
             "/history 09xxxxxxxxx\n"
             "💳 User ငွေသွင်းမှတ်တမ်း သီးသန့်စစ်ရန်:\n"
@@ -1095,6 +1429,14 @@ def handle_mlbb_commands(message):
             "/check 09xxxxxxxxx"
         )
         mlbb_bot.reply_to(message, help_text)
+
+    elif cmd == '/report':
+        target_date = parts[1].strip() if len(parts) >= 2 else get_mm_today_str()
+        if not re.match(r"^\d{2}/\d{2}/\d{4}$", target_date):
+            mlbb_bot.reply_to(message, "⚠️ ရက်စွဲပုံစံ မှားနေပါသည်။ ဥပမာ - /report 06/12/2026 (သို့) /report ဟုသာ ရိုက်ပါ။")
+            return
+        report_msg = generate_daily_profit_report(target_date)
+        mlbb_bot.reply_to(message, report_msg, parse_mode="HTML")
 
     elif cmd in ['/history', '/topups', '/withdraws']:
         if len(parts) < 2:
