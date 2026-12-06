@@ -208,9 +208,8 @@ def generate_daily_profit_report(target_date_str=None):
             amt = int(rec.get("amount", 0))
             title = str(rec.get("title", ""))
             status = str(rec.get("status", ""))
-            r_type = str(rec.get("type", ""))
 
-            # 1. Wallet ငွေသွင်း (Top-up) - ပယ်ဖျက်/စစ်ဆေးဆဲ မဟုတ်သော ငွေဝင်ပြီးစာရင်းများ
+            # 1. Wallet ငွေသွင်း (Top-up)
             if rec_id.startswith("topup_") or "Wallet ငွေသွင်း" in title:
                 if "ငွေဝင်ပြီး" in status:
                     total_topup += amt
@@ -218,13 +217,13 @@ def generate_daily_profit_report(target_date_str=None):
                     if "Auto" in status:
                         auto_topup_count += 1
 
-            # 2. Data / Bill / Plan အရောင်း - ပြန်အမ်းပြီး (Refunded) မဟုတ်သော အော်ဒါများ
+            # 2. Data / Bill / Plan အရောင်း
             elif rec_id.startswith("ord_") or ("->" in title and "ငွေချိန်း" not in title and "Wave Pass" not in title):
                 if "ပြန်အမ်း" not in status and "Refund" not in status and "ပယ်ဖျက်" not in status:
                     total_data_sales += amt
                     data_order_count += 1
 
-            # 3. Wallet ငွေထုတ်ပေးရငွေ (Withdraw) - ပယ်ဖျက်/ပြန်အမ်း မဟုတ်သော စာရင်းများ
+            # 3. Wallet ငွေထုတ်ပေးရငွေ (Withdraw)
             elif rec_id.startswith("wd_") or "💸 ငွေထုတ်" in title:
                 if "ပယ်ဖျက်" not in status and "ပြန်အမ်း" not in status:
                     total_withdraw += amt
@@ -249,18 +248,12 @@ def generate_daily_profit_report(target_date_str=None):
 
             # 6. MLBB Custom Match 5% ကော်မရှင် အမြတ်
             elif rec_id.startswith("mlbb_win_") and "5%" in title:
-                # နိုင်သူရငွေသည် စုစုပေါင်းကြေး၏ 95% ဖြစ်သောကြောင့် 5% ကော်မရှင် = amt * (5 / 95)
                 mlbb_commission_profit += int(round(amt * 5 / 95))
 
-    # အသားတင် ငွေသားအဝင်/အထွက် (Net Cash Flow = ငွေသွင်းစုစုပေါင်း - ငွေထုတ်ပေးရငွေ)
     net_cash_flow = total_topup - total_withdraw
-
-    # ခန့်မှန်း အသားတင် လုပ်ငန်းအမြတ် (Data အရောင်းအမြတ် ~5% + ငွေချိန်းဝန်ဆောင်ခ + MLBB 5% - Referral Bonus)
-    # မှတ်ချက် - Data Package ပျမ်းမျှအမြတ် 5% ဖြင့် တွက်ချက်ထားပါသည်
     est_data_margin = int(round(total_data_sales * 0.05))
     net_estimated_profit = (est_data_margin + exchange_fee_profit + mlbb_commission_profit) - total_ref_bonus_paid
 
-    # လက်ရှိ User အားလုံး၏ Wallet လက်ကျန်ငွေ စုစုပေါင်း
     users_res = requests.get(f"{FIREBASE_URL}/users.json")
     users_data = users_res.json() if (users_res.status_code == 200 and users_res.json()) else {}
     total_user_wallet_liability = sum(
@@ -270,59 +263,37 @@ def generate_daily_profit_report(target_date_str=None):
     profit_icon = "📈" if net_estimated_profit >= 0 else "📉"
     cash_icon = "🟢" if net_cash_flow >= 0 else "🔴"
 
-    report_text = (
-        f"📊 <b>နေ့စဉ် အရှုံး/အမြတ် စာရင်းချုပ် (Daily Report)</b>
-"
-        f"📅 ရက်စွဲ: <b>{target_date_str}</b>
-"
-        f"━━━━━━━━━━━━━━━━━━━━
-
-"
-        f"💳 <b>၁။ ငွေသွင်းစုစုပေါင်း (Top-up In):</b>
-"
-        f"   💰 ပမာဏ: <b>+{total_topup:,} Ks</b>
-"
-        f"   🧾 အကြိမ်ရေ: {topup_count} ကြိမ် (⚡ Auto: {auto_topup_count} | 👆 Manual: {topup_count - auto_topup_count})
-
-"
-        f"📦 <b>၂။ Data & Bill ရောင်းရငွေ (Sales):</b>
-"
-        f"   💵 ရောင်းရငွေ: <b>{total_data_sales:,} Ks</b> ({data_order_count} ခု)
-"
-        f"   💱 ငွေချိန်း/WavePass ပမာဏ: {total_exchange_vol:,} Ks ({exchange_count} ခု)
-
-"
-        f"💸 <b>၃။ ငွေထုတ်ပေးရငွေ (Withdraw Out):</b>
-"
-        f"   🔻 ထုတ်ပေးငွေ: <b>-{total_withdraw:,} Ks</b> ({withdraw_count} ကြိမ်)
-
-"
-        f"━━━━━━━━━━━━━━━━━━━━
-"
-        f"{cash_icon} <b>အသားတင် ငွေသားလက်ကျန် (ငွေသွင်း - ငွေထုတ်):</b>
-"
-        f"   👉 <b>{net_cash_flow:+,} Ks</b>
-
-"
-        f"{profit_icon} <b>ခန့်မှန်း အသားတင်အမြတ် (Net Profit):</b>
-"
-        f"   • Data အရောင်းအမြတ် (~5%): +{est_data_margin:,} Ks
-"
-        f"   • ငွေချိန်း/WavePass ဝန်ဆောင်ခ: +{exchange_fee_profit:,} Ks
-"
-        f"   • MLBB ပွဲကော်မရှင် (5%): +{mlbb_commission_profit:,} Ks
-"
-        f"   • Referral ဆုကြေးပေးငွေ: -{total_ref_bonus_paid:,} Ks
-"
-        f"   🏆 <b>စုစုပေါင်း အသားတင်အမြတ်: {net_estimated_profit:+,} Ks</b>
-"
-        f"━━━━━━━━━━━━━━━━━━━━
-"
-        f"🏦 <i>User များထံ ရှိနေသော Wallet လက်ကျန်စုစုပေါင်း: {total_user_wallet_liability:,} Ks</i>
-"
-        f"💡 <i>တခြားရက်စစ်ရန်: /report 05/12/2026</i>"
-    )
-    return report_text
+    report_lines = [
+        "📊 <b>နေ့စဉ် အရှုံး/အမြတ် စာရင်းချုပ် (Daily Report)</b>",
+        f"📅 ရက်စွဲ: <b>{target_date_str}</b>",
+        "━━━━━━━━━━━━━━━━━━━━",
+        "",
+        "💳 <b>၁။ ငွေသွင်းစုစုပေါင်း (Top-up In):</b>",
+        f"   💰 ပမာဏ: <b>+{total_topup:,} Ks</b>",
+        f"   🧾 အကြိမ်ရေ: {topup_count} ကြိမ် (⚡ Auto: {auto_topup_count} | 👆 Manual: {topup_count - auto_topup_count})",
+        "",
+        "📦 <b>၂။ Data & Bill ရောင်းရငွေ (Sales):</b>",
+        f"   💵 ရောင်းရငွေ: <b>{total_data_sales:,} Ks</b> ({data_order_count} ခု)",
+        f"   💱 ငွေချိန်း/WavePass ပမာဏ: {total_exchange_vol:,} Ks ({exchange_count} ခု)",
+        "",
+        "💸 <b>၃။ ငွေထုတ်ပေးရငွေ (Withdraw Out):</b>",
+        f"   🔻 ထုတ်ပေးငွေ: <b>-{total_withdraw:,} Ks</b> ({withdraw_count} ကြိမ်)",
+        "",
+        "━━━━━━━━━━━━━━━━━━━━",
+        f"{cash_icon} <b>အသားတင် ငွေသားလက်ကျန် (ငွေသွင်း - ငွေထုတ်):</b>",
+        f"   👉 <b>{net_cash_flow:+,} Ks</b>",
+        "",
+        f"{profit_icon} <b>ခန့်မှန်း အသားတင်အမြတ် (Net Profit):</b>",
+        f"   • Data အရောင်းအမြတ် (~5%): +{est_data_margin:,} Ks",
+        f"   • ငွေချိန်း/WavePass ဝန်ဆောင်ခ: +{exchange_fee_profit:,} Ks",
+        f"   • MLBB ပွဲကော်မရှင် (5%): +{mlbb_commission_profit:,} Ks",
+        f"   • Referral ဆုကြေးပေးငွေ: -{total_ref_bonus_paid:,} Ks",
+        f"   🏆 <b>စုစုပေါင်း အသားတင်အမြတ်: {net_estimated_profit:+,} Ks</b>",
+        "━━━━━━━━━━━━━━━━━━━━",
+        f"🏦 <i>User များထံ ရှိနေသော Wallet လက်ကျန်စုစုပေါင်း: {total_user_wallet_liability:,} Ks</i>",
+        "💡 <i>တခြားရက်စစ်ရန်: /report 05/12/2026</i>"
+    ]
+    return "\n".join(report_lines)
 
 def format_user_history_for_admin(phone, filter_mode="all"):
     user = get_user(phone)
@@ -432,7 +403,7 @@ def apply_referral_bonus_if_eligible(user_phone, user, amount):
 # ================= WEB, DOWNLOAD & OTA UI ROUTES =================
 @app.route('/', methods=['GET'])
 def index():
-    return "Easy Data 24Hr, U9, Any Bill, Hybrid Auto Top-up & Daily Profit Report Server V22 is Running!", 200
+    return "Easy Data 24Hr, U9, Any Bill, Hybrid Auto Top-up & Daily Profit Report Server V23 is Running!", 200
 
 @app.route('/app', methods=['GET'])
 def serve_app_ui():
