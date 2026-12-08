@@ -403,7 +403,7 @@ def apply_referral_bonus_if_eligible(user_phone, user, amount):
 # ================= WEB, DOWNLOAD & OTA UI ROUTES =================
 @app.route('/', methods=['GET'])
 def index():
-    return "Easy Data 24Hr, U9, Any Bill, Hybrid Auto Top-up & Daily Profit Report Server V23 is Running!", 200
+    return "Easy Data 24Hr, U9, Any Bill, Hybrid Auto Top-up (Query Params Ready) & Daily Profit Report Server V24 is Running!", 200
 
 @app.route('/app', methods=['GET'])
 def serve_app_ui():
@@ -528,9 +528,18 @@ def user_data(phone):
     })
 
 # ================= 1A. MACRODROID / SMS WEBHOOK (AUTO TOP-UP LISTENER) =================
-@app.route('/sms_webhook', methods=['POST'])
+@app.route('/sms_webhook', methods=['GET', 'POST'])
 def sms_webhook():
-    data = request.get_json(silent=True) or request.form or {}
+    # MacroDroid Query Params (request.args), Form (request.form) နှင့် JSON အားလုံးကို ပေါင်းစပ်ဖတ်ရှုမည်
+    data = {}
+    if request.args:
+        data.update(request.args.to_dict())
+    if request.form:
+        data.update(request.form.to_dict())
+    json_data = request.get_json(silent=True)
+    if isinstance(json_data, dict):
+        data.update(json_data)
+
     secret = str(data.get("secret", "")).strip()
     if secret != SMS_SECRET_KEY:
         return jsonify({"status": "error", "msg": "Invalid secret"}), 403
