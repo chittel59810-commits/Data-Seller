@@ -342,21 +342,31 @@ def format_user_history_for_admin(phone, filter_mode="all"):
 
 # ================= AUTO TOP-UP PARSER & REFERRAL HELPER =================
 def parse_mm_payment_sms(text):
-    """KBZPay နှင့် WavePay Noti/SMS စာသားများမှ ငွေပမာဏနှင့် Transaction ID နောက်ဆုံး ၆ လုံးကို ဖြတ်ထုတ်ပေးခြင်း"""
+    """KBZPay နှင့် WavePay (မြန်မာ/အင်္ဂလိပ်) Noti/SMS စာသားများမှ ငွေပမာဏနှင့် Transaction ID နောက်ဆုံး ၆ လုံးကို ဖြတ်ထုတ်ပေးခြင်း"""
     clean_text = text.replace(",", "")
     
     outgoing_keywords = ["transferred to", "sent to", "paid to", "လွှဲပြောင်းပြီးပါပြီ", "ငွေလွှဲပြီးပါပြီ", "ပေးချေပြီးပါပြီ", "deducted"]
     if any(k in clean_text.lower() for k in outgoing_keywords) and "received" not in clean_text.lower() and "လက်ခံရရှိ" not in clean_text:
         return None, None
 
+    # ၁။ အင်္ဂလိပ်/မြန်မာ ငွေပမာဏ နောက်မှာ Ks/MMK/ကျပ် ပါသောပုံစံ (ဥပမာ: 11,000.00 Ks)
     amt_match = re.search(
         r'(?:received|ဝင်ငွေ|လက်ခံရရှိ(?:ပါ)?သည်|Amount[:\s]*|ငွေ)\s*(\d+(?:\.\d+)?)\s*(?:Ks|MMK|ကျပ်)',
         clean_text,
         re.IGNORECASE
     )
+    # ၂။ မြန်မာလို "ကျပ်" က အရှေ့က ပါသောပုံစံ (ဥပမာ: ကျပ် 11000.00 လက်ခံရရှိပါသည်)
+    if not amt_match:
+        amt_match = re.search(
+            r'(?:ကျပ်|Ks|MMK)\s*(\d+(?:\.\d+)?)',
+            clean_text,
+            re.IGNORECASE
+        )
+    # ၃။ ရိုးရိုး ဂဏန်းနောက်မှာ Ks/MMK/ကျပ် ပါသောပုံစံ
     if not amt_match:
         amt_match = re.search(r'(\d+(?:\.\d+)?)\s*(?:Ks|MMK|ကျပ်)', clean_text, re.IGNORECASE)
 
+    # Transaction ID ဖမ်းယူခြင်း (မြန်မာ/အင်္ဂလိပ် နှစ်မျိုးလုံး)
     tid_match = re.search(
         r'(?:Ref(?:\s*No)?|Trans(?:action)?\s*ID|Txn\s*ID|ID|လုပ်ငန်းစဉ်အမှတ်)[:.\s#-]*(\d{6,25})',
         clean_text,
@@ -447,7 +457,7 @@ def process_incoming_payment_notification(sender, message):
 # ================= WEB, DOWNLOAD & OTA UI ROUTES =================
 @app.route('/', methods=['GET'])
 def index():
-    return "Easy Data 24Hr, U9, Any Bill, Hybrid Auto Top-up (Notification Forwarder Ready) & Daily Profit Report Server V25 is Running!", 200
+    return "Easy Data 24Hr, U9, Any Bill, Hybrid Auto Top-up (MM/EN Noti Ready) & Daily Profit Report Server V26 is Running!", 200
 
 @app.route('/app', methods=['GET'])
 def serve_app_ui():
