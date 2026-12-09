@@ -400,10 +400,54 @@ def apply_referral_bonus_if_eligible(user_phone, user, amount):
             bonus_note = f"\n🎁 မိတ်ဆက်သူ <code>{ref_phone}</code> ထံ 1,000 Ks Auto ထည့်ပေးပြီးပါပြီ!"
     return bonus_note
 
+def process_incoming_payment_notification(sender, message):
+    """SMS/Notification မှ ဝင်လာသော ငွေလွှဲစာသားကို စစ်ဆေးပြီး Auto Top-up သို့မဟုတ် verified_sms ထဲ သိမ်းဆည်းပေးခြင်း"""
+    amount, last6 = parse_mm_payment_sms(message)
+
+    if not amount or not last6:
+        return {"status": "ignored", "msg": "Not a valid incoming payment notification"}, 200
+
+    tid_record = requests.get(f"{FIREBASE_URL}/used_tids/{last6}.json").json()
+    if tid_record and isinstance(tid_record, dict):
+        if tid_record.get("status") == "confirmed":
+            return {"status": "already_confirmed"}, 200
+        if tid_record.get("status") == "pending" and int(tid_record.get("amount", 0)) == amount:
+            user_phone = tid_record.get("user")
+            user = get_user(user_phone)
+            if user:
+                save_user(user_phone, {"balance": user.get("balance", 0) + amount})
+                add_history(user_phone, f"topup_{last6}", {"status": "✅ Auto ငွေဝင်ပြီး"})
+                requests.patch(f"{FIREBASE_URL}/used_tids/{last6}.json", json={
+                    "status": "confirmed",
+                    "confirmed_by": "auto_noti",
+                    "confirmed_at": get_mm_time()
+                })
+                bonus_txt = apply_referral_bonus_if_eligible(user_phone, user, amount)
+                data_bot.send_message(
+                    DATA_ADMIN_ID,
+                    f"⚡ <b>Noti/SMS မှတစ်ဆင့် Auto ငွေထည့်ပေးပြီးပါပြီ!</b>\n\n"
+                    f"👤 အကောင့်: <code>{user_phone}</code>\n"
+                    f"📱 Source: {sender}\n"
+                    f"🔢 ID: <code>{last6}</code>\n"
+                    f"💰 ပမာဏ: <b>{amount:,} Ks</b>\n"
+                    f"🕒 အချိန်: {get_mm_time()}{bonus_txt}",
+                    parse_mode="HTML"
+                )
+                return {"status": "auto_matched", "user": user_phone, "amount": amount}, 200
+
+    requests.put(f"{FIREBASE_URL}/verified_sms/{last6}.json", json={
+        "amount": amount,
+        "sender": sender,
+        "raw": message,
+        "time": get_mm_time(),
+        "timestamp": int(time.time())
+    })
+    return {"status": "saved", "amount": amount, "last6": last6}, 200
+
 # ================= WEB, DOWNLOAD & OTA UI ROUTES =================
 @app.route('/', methods=['GET'])
 def index():
-    return "Easy Data 24Hr, U9, Any Bill, Hybrid Auto Top-up (Query Params Ready) & Daily Profit Report Server V24 is Running!", 200
+    return "Easy Data 24Hr, U9, Any Bill, Hybrid Auto Top-up (Notification Forwarder Ready) & Daily Profit Report Server V25 is Running!", 200
 
 @app.route('/app', methods=['GET'])
 def serve_app_ui():
@@ -527,7 +571,25 @@ def user_data(phone):
         "invite_code": inv_code
     })
 
-# ================= 1A. MACRODROID / SMS WEBHOOK (AUTO TOP-UP LISTENER) =================
+# ================= 1A. NOTIFICATION FORWARDER & MACRODROID WEBHOOK =================
+@app.route('/payment_webhook', methods=['GET', 'POST'])
+def payment_webhook():
+    """Notification Forwarder App မှ ပို့လိုက်သော msg={msg}&time={time} ကို လက်ခံမည့် Route"""
+    data = {}
+    if request.args:
+        data.update(request.args.to_dict())
+    if request.form:
+        data.update(request.form.to_dict())
+    json_data = request.get_json(silent=True)
+    if isinstance(json_data, dict):
+        data.update(json_data)
+
+    sender = str(data.get("sender") or data.get("from") or data.get("title") or "Noti Forwarder")
+    message = str(data.get("msg") or data.get("message") or data.get("text") or "")
+
+    res_body, status_code = process_incoming_payment_notification(sender, message)
+    return jsonify(res_body), status_code
+
 @app.route('/sms_webhook', methods=['GET', 'POST'])
 def sms_webhook():
     # MacroDroid Query Params (request.args), Form (request.form) နှင့် JSON အားလုံးကို ပေါင်းစပ်ဖတ်ရှုမည်
@@ -545,48 +607,10 @@ def sms_webhook():
         return jsonify({"status": "error", "msg": "Invalid secret"}), 403
 
     sender = str(data.get("sender", ""))
-    message = str(data.get("message", ""))
-    amount, last6 = parse_mm_payment_sms(message)
+    message = str(data.get("message") or data.get("msg") or "")
 
-    if not amount or not last6:
-        return jsonify({"status": "ignored", "msg": "Not a valid incoming payment notification"}), 200
-
-    tid_record = requests.get(f"{FIREBASE_URL}/used_tids/{last6}.json").json()
-    if tid_record and isinstance(tid_record, dict):
-        if tid_record.get("status") == "confirmed":
-            return jsonify({"status": "already_confirmed"}), 200
-        if tid_record.get("status") == "pending" and int(tid_record.get("amount", 0)) == amount:
-            user_phone = tid_record.get("user")
-            user = get_user(user_phone)
-            if user:
-                save_user(user_phone, {"balance": user.get("balance", 0) + amount})
-                add_history(user_phone, f"topup_{last6}", {"status": "✅ Auto ငွေဝင်ပြီး"})
-                requests.patch(f"{FIREBASE_URL}/used_tids/{last6}.json", json={
-                    "status": "confirmed",
-                    "confirmed_by": "auto_noti",
-                    "confirmed_at": get_mm_time()
-                })
-                bonus_txt = apply_referral_bonus_if_eligible(user_phone, user, amount)
-                data_bot.send_message(
-                    DATA_ADMIN_ID,
-                    f"⚡ <b>Noti/SMS မှတစ်ဆင့် Auto ငွေထည့်ပေးပြီးပါပြီ!</b>\n\n"
-                    f"👤 အကောင့်: <code>{user_phone}</code>\n"
-                    f"📱 Source: {sender}\n"
-                    f"🔢 ID: <code>{last6}</code>\n"
-                    f"💰 ပမာဏ: <b>{amount:,} Ks</b>\n"
-                    f"🕒 အချိန်: {get_mm_time()}{bonus_txt}",
-                    parse_mode="HTML"
-                )
-                return jsonify({"status": "auto_matched", "user": user_phone, "amount": amount}), 200
-
-    requests.put(f"{FIREBASE_URL}/verified_sms/{last6}.json", json={
-        "amount": amount,
-        "sender": sender,
-        "raw": message,
-        "time": get_mm_time(),
-        "timestamp": int(time.time())
-    })
-    return jsonify({"status": "saved", "amount": amount, "last6": last6}), 200
+    res_body, status_code = process_incoming_payment_notification(sender, message)
+    return jsonify(res_body), status_code
 
 # ================= 1B. WALLET TOPUP (HYBRID: AUTO MATCH + MANUAL FALLBACK) =================
 @app.route('/upload_receipt', methods=['POST'])
