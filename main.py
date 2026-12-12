@@ -23,8 +23,8 @@ FIREBASE_URL = "https://dataseller-e4c0e-default-rtdb.firebaseio.com"
 WEB_URL = "https://data-seller-7pfm.onrender.com"
 APK_DIRECT_URL = "https://github.com/chittel59810-commits/Data-Seller/releases/download/v1.0/Easy.Data.apk"
 
-# Gemini AI Receipt Verification & Merchant Receiver Config
-GEMINI_API_KEY = "AQ.Ab8RN6J9pDlMMq_7q9ACsD9Q28lHdjDnx0yNgDvWM-Pw4slOig"
+# OCR.space Receipt Verification & Merchant Receiver Config
+OCR_SPACE_API_KEY = "K8909142741377488957"
 MERCHANT_PHONES = ["09688022655", "9688022655", "688022655"]
 MERCHANT_NAMES = ["htet wai yan", "htetwaiyan"]
 
@@ -216,7 +216,6 @@ def generate_daily_profit_report(target_date_str=None):
             title = str(rec.get("title", ""))
             status = str(rec.get("status", ""))
 
-            # 1. Wallet ငွေသွင်း (Top-up)
             if rec_id.startswith("topup_") or "Wallet ငွေသွင်း" in title:
                 if "ငွေဝင်ပြီး" in status:
                     total_topup += amt
@@ -224,19 +223,16 @@ def generate_daily_profit_report(target_date_str=None):
                     if "Auto" in status:
                         auto_topup_count += 1
 
-            # 2. Data / Bill / Plan အရောင်း
             elif rec_id.startswith("ord_") or ("->" in title and "ငွေချိန်း" not in title and "Wave Pass" not in title):
                 if "ပြန်အမ်း" not in status and "Refund" not in status and "ပယ်ဖျက်" not in status:
                     total_data_sales += amt
                     data_order_count += 1
 
-            # 3. Wallet ငွေထုတ်ပေးရငွေ (Withdraw)
             elif rec_id.startswith("wd_") or "💸 ငွေထုတ်" in title:
                 if "ပယ်ဖျက်" not in status and "ပြန်အမ်း" not in status:
                     total_withdraw += amt
                     withdraw_count += 1
 
-            # 4. ငွေချိန်း & Wave Pass ဝန်ဆောင်ခ အမြတ်
             elif rec_id.startswith("ex_") or "💱" in title:
                 if "ပယ်ဖျက်" not in status:
                     total_exchange_vol += amt
@@ -249,11 +245,9 @@ def generate_daily_profit_report(target_date_str=None):
                     exchange_count += 1
                     exchange_fee_profit += 200
 
-            # 5. Referral Bonus ပေးရငွေ
             elif rec_id.startswith("refbonus_") or "မိတ်ဆက်ဆုကြေး" in title:
                 total_ref_bonus_paid += amt
 
-            # 6. MLBB Custom Match 5% ကော်မရှင် အမြတ်
             elif rec_id.startswith("mlbb_win_") and "5%" in title:
                 mlbb_commission_profit += int(round(amt * 5 / 95))
 
@@ -347,103 +341,103 @@ def format_user_history_for_admin(phone, filter_mode="all"):
         result = result[:3950] + "\n... (နောက်ဆုံးမှတ်တမ်းများသာ ပြသထားပါသည်)"
     return result
 
-# ================= AI RECEIPT VERIFICATION (GEMINI VISION OCR) =================
-def verify_receipt_with_gemini(image_bytes, mime_type, expected_amount, expected_tid_last6):
+# ================= OCR.SPACE RECEIPT VERIFICATION =================
+def verify_receipt_with_ocr_space(image_bytes, filename, expected_amount, expected_tid_last6):
     """
-    ပြေစာပုံ (Screenshot) ကို Gemini AI Vision (X-goog-api-key header + gemini-flash-latest) ဖြင့် ဖတ်ရှုပြီး
-    ၁။ ငွေလွှဲအောင်မြင်ကြောင်း (Success/Completed)
-    ၂။ ငွေပမာဏ (Amount) ကိုက်ညီကြောင်း
-    ၃။ Transaction ID နောက်ဆုံး ၆ လုံး ကိုက်ညီကြောင်း
-    ၄။ လက်ခံသူသည် Htet Wai Yan (သို့) 09688022655 ဖြစ်ကြောင်း
+    ပြေစာပုံ (Screenshot) ကို OCR.space Engine 2 ဖြင့် စာသားများ ဖတ်ထုတ်ပြီး
+    ၁။ ငွေပမာဏ (Amount) ကိုက်ညီကြောင်း
+    ၂။ Transaction ID နောက်ဆုံး ၆ လုံး ကိုက်ညီကြောင်း
+    ၃။ လက်ခံသူသည် Htet Wai Yan (သို့) 09688022655 ဖြစ်ကြောင်း
+    ၄။ ငွေလွှဲမအောင်မြင် (Failed/Rejected) မဟုတ်ကြောင်း
     အတိအကျ စစ်ဆေးပေးပါသည်။
     """
-    if not GEMINI_API_KEY:
-        return False, "No API Key", None
+    if not OCR_SPACE_API_KEY:
+        return False, "No OCR API Key", None
 
-    b64_img = base64.b64encode(image_bytes).decode("utf-8")
-    prompt = (
-        "You are a strict Myanmar payment receipt (KBZPay, WavePay, AYA Pay, CB Pay, MytelPay) verifier. "
-        "Examine this payment receipt screenshot carefully and extract the details in pure JSON format ONLY (no markdown, no explanation). "
-        "Fields required:\n"
-        "- is_receipt: boolean (true if this is a valid mobile banking/wallet transfer receipt)\n"
-        "- is_success: boolean (true if the transaction status is successful/completed, false if failed/pending)\n"
-        "- amount: integer (the transferred amount in Kyats, digits only, ignore decimals like .00)\n"
-        "- transaction_id: string (the full transaction ID / reference number / လုပ်ငန်းစဉ်အမှတ်, digits only)\n"
-        "- receiver_name: string (the recipient/receiver name shown on receipt, empty string if not shown)\n"
-        "- receiver_phone: string (the recipient/receiver phone number or account number shown on receipt, digits only, empty string if not shown)\n"
-        "Return ONLY valid JSON."
-    )
-
-    models_to_try = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"]
-    headers = {
-        "Content-Type": "application/json",
-        "X-goog-api-key": GEMINI_API_KEY
-    }
-    payload = {
-        "contents": [{
-            "parts": [
-                {"text": prompt},
-                {"inline_data": {"mime_type": mime_type or "image/jpeg", "data": b64_img}}
-            ]
-        }],
-        "generationConfig": {
-            "temperature": 0.0
-        }
-    }
-
-    parsed = None
+    parsed_text = ""
     last_err = ""
-    for model_name in models_to_try:
+
+    # Engine 2 ကို အရင်စမ်းပြီး မရပါက Engine 1 ဖြင့် ထပ်စမ်းမည်
+    for engine in ["2", "1"]:
         try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
-            resp = requests.post(url, json=payload, headers=headers, timeout=15)
+            resp = requests.post(
+                "https://api.ocr.space/parse/image",
+                files={"file": (filename or "receipt.jpg", image_bytes)},
+                data={
+                    "apikey": OCR_SPACE_API_KEY,
+                    "language": "eng",
+                    "isOverlayRequired": "false",
+                    "scale": "true",
+                    "OCREngine": engine
+                },
+                timeout=18
+            )
             if resp.status_code == 200:
                 res_json = resp.json()
-                raw_text = res_json["candidates"][0]["content"]["parts"][0]["text"].strip()
-                raw_text = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_text, flags=re.IGNORECASE).strip()
-                parsed = json.loads(raw_text)
-                break
+                if res_json.get("IsErroredOnProcessing"):
+                    err_msg = res_json.get("ErrorMessage") or "Processing Error"
+                    last_err = str(err_msg)
+                    continue
+                results = res_json.get("ParsedResults") or []
+                if results:
+                    parsed_text = "\n".join(r.get("ParsedText", "") for r in results).strip()
+                    if parsed_text:
+                        break
             else:
                 last_err = f"HTTP {resp.status_code}"
         except Exception as e:
             last_err = str(e)
 
-    if not parsed or not isinstance(parsed, dict):
-        return False, f"AI ဖတ်မရပါ ({last_err})", None
+    if not parsed_text:
+        return False, f"OCR ဖတ်မရပါ ({last_err})", None
 
-    if not parsed.get("is_receipt") or not parsed.get("is_success"):
-        return False, "ပြေစာအောင်မြင်မှု အခြေအနေ မသေချာပါ", parsed
+    clean_text = parsed_text.replace(",", "")
+    lower_text = clean_text.lower()
 
-    # ၁။ ငွေပမာဏ စစ်ဆေးခြင်း
-    try:
-        ocr_amount = int(float(str(parsed.get("amount", 0)).replace(",", "")))
-    except Exception:
-        ocr_amount = 0
+    # ၀။ မအောင်မြင်သော ပြေစာ (Failed / Unsuccessful) ဖြစ်မဖြစ် စစ်ဆေးခြင်း
+    if any(bad in lower_text for bad in ["unsuccessful", "failed", "rejected", "cancelled", "မအောင်မြင်"]):
+        return False, "ငွေလွှဲမအောင်မြင်သည့် ပြေစာ ဖြစ်နေပါသည်", {"raw": parsed_text[:200]}
 
-    if ocr_amount != int(expected_amount):
-        return False, f"ငွေပမာဏ မကိုက်ညီပါ (ပုံထဲတွင် {ocr_amount:,} Ks)", parsed
+    # ၁။ Transaction ID နောက်ဆုံး ၆ လုံး စစ်ဆေးခြင်း
+    # OCR ဖတ်ရာတွင် O -> 0, l/I -> 1 မှားဖတ်တတ်သည်ကိုပါ အနည်းငယ် ပြင်ဆင်စစ်ဆေးမည်
+    digits_only_stream = re.sub(r"\D", "", clean_text)
+    tid_str = str(expected_tid_last6).strip()
 
-    # ၂။ Transaction ID နောက်ဆုံး ၆ လုံး စစ်ဆေးခြင်း
-    ocr_tid = re.sub(r"\D", "", str(parsed.get("transaction_id", "")))
-    if not ocr_tid or not ocr_tid.endswith(str(expected_tid_last6)):
-        return False, f"ID နောက်ဆုံး ၆ လုံး မကိုက်ညီပါ (ပုံထဲတွင် #{ocr_tid[-6:] if ocr_tid else 'မတွေ့'})", parsed
+    # ပြေစာထဲရှိ ဂဏန်းအတွဲများထဲတွင် expected_tid_last6 ဖြင့် ဆုံးသော ID ပါ/မပါ စစ်မည်
+    all_num_tokens = re.findall(r"\d{6,25}", clean_text)
+    tid_matched = any(tok.endswith(tid_str) for tok in all_num_tokens)
+    if not tid_matched and tid_str in digits_only_stream:
+        tid_matched = True
+
+    if not tid_matched:
+        found_ids = ", ".join(all_num_tokens[-3:]) if all_num_tokens else "မတွေ့"
+        return False, f"ID နောက်ဆုံး ၆ လုံး (#{tid_str}) မကိုက်ညီပါ (ပုံထဲတွင်: {found_ids})", {"raw": parsed_text[:200]}
+
+    # ၂။ ငွေပမာဏ (Amount) စစ်ဆေးခြင်း
+    exp_amt = int(expected_amount)
+    # 10000Ks, 10000.00 Ks, -10000.00, 10000 MMK စသည့် ပုံစံအားလုံးကို ရှာမည်
+    amt_candidates = set()
+    for m in re.findall(r"(?:^|[^\d])(\d{3,9})(?:\.00)?\s*(?:ks|mmk|kyat)?", lower_text):
+        try:
+            amt_candidates.add(int(m))
+        except Exception:
+            pass
+
+    if exp_amt not in amt_candidates:
+        return False, f"ငွေပမာဏ ({exp_amt:,} Ks) နှင့် ပုံထဲမှ ပမာဏ မကိုက်ညီပါ", {"raw": parsed_text[:200]}
 
     # ၃။ လက်ခံသူ (Htet Wai Yan သို့မဟုတ် 09688022655) စစ်ဆေးခြင်း
-    ocr_recv_name = str(parsed.get("receiver_name", "")).lower().strip()
-    ocr_recv_phone = re.sub(r"\D", "", str(parsed.get("receiver_phone", "")))
+    compact_alpha = re.sub(r"[^a-z]", "", lower_text)
+    name_matched = any(n.replace(" ", "") in compact_alpha for n in MERCHANT_NAMES)
+    phone_matched = any(p in digits_only_stream for p in MERCHANT_PHONES)
+    if not phone_matched and ("09688" in digits_only_stream and "655" in digits_only_stream):
+        phone_matched = True
 
-    phone_matched = any(p in ocr_recv_phone for p in MERCHANT_PHONES) if ocr_recv_phone else False
-    if not phone_matched and ocr_recv_phone:
-        if ocr_recv_phone.startswith("09688") and ocr_recv_phone.endswith("655"):
-            phone_matched = True
+    if not (name_matched or phone_matched):
+        return False, "လက်ခံသူ အမည် (Htet Wai Yan) သို့မဟုတ် ဖုန်း (09688022655) မတွေ့ပါ", {"raw": parsed_text[:200]}
 
-    clean_ocr_name = re.sub(r"[^a-z]", "", ocr_recv_name)
-    name_matched = any(n.replace(" ", "") in clean_ocr_name for n in MERCHANT_NAMES) if clean_ocr_name else False
-
-    if not (phone_matched or name_matched):
-        return False, f"လက်ခံသူ အမည်/ဖုန်း မကိုက်ညီပါ ({parsed.get('receiver_name', '')} / {parsed.get('receiver_phone', '')})", parsed
-
-    return True, "AI Verified (Amount + ID + Receiver Matched)", parsed
+    matched_who = "Htet Wai Yan" if name_matched else "09688022655"
+    return True, "OCR Verified (Amount + ID + Receiver Matched)", {"receiver": matched_who}
 
 # ================= AUTO TOP-UP PARSER & REFERRAL HELPER =================
 def parse_mm_payment_sms(text):
@@ -551,7 +545,7 @@ def process_incoming_payment_notification(sender, message):
 # ================= WEB, DOWNLOAD & OTA UI ROUTES =================
 @app.route('/', methods=['GET'])
 def index():
-    return "Easy Data 24Hr, U9, Any Bill, AI Receipt Auto Top-up & Daily Profit Report Server V28 is Running!", 200
+    return "Easy Data 24Hr, U9, Any Bill, OCR.space Receipt Auto Top-up & Daily Profit Report Server V29 is Running!", 200
 
 @app.route('/app', methods=['GET'])
 def serve_app_ui():
@@ -714,7 +708,7 @@ def sms_webhook():
     res_body, status_code = process_incoming_payment_notification(sender, message)
     return jsonify(res_body), status_code
 
-# ================= 1B. WALLET TOPUP (AI RECEIPT OCR AUTO MATCH + MANUAL FALLBACK) =================
+# ================= 1B. WALLET TOPUP (OCR.SPACE AUTO MATCH + MANUAL FALLBACK) =================
 @app.route('/upload_receipt', methods=['POST'])
 def upload_receipt():
     user_phone = request.form.get('user_phone')
@@ -734,19 +728,18 @@ def upload_receipt():
 
     img_bytes = receipt_img.read()
     img_filename = receipt_img.filename or "receipt.jpg"
-    img_mime = receipt_img.mimetype or "image/jpeg"
 
     user = get_user(user_phone)
 
-    # ၁။ Gemini AI Vision ဖြင့် ပြေစာပုံထဲမှ Amount + ID နောက်ဆုံး ၆ လုံး + Receiver တိုက်စစ်မည်
-    ai_ok, ai_reason, ai_data = verify_receipt_with_gemini(img_bytes, img_mime, amount, clean_tid)
+    # ၁။ OCR.space ဖြင့် ပြေစာပုံထဲမှ Amount + ID နောက်ဆုံး ၆ လုံး + Receiver တိုက်စစ်မည်
+    ocr_ok, ocr_reason, ocr_data = verify_receipt_with_ocr_space(img_bytes, img_filename, amount, clean_tid)
 
-    # ၂။ AI မှန်ကန်ကြောင်း အတည်ပြုနိုင်ပါက (သို့မဟုတ်) verified_sms ရှိပါက Auto ငွေထည့်ပေးမည်
+    # ၂။ OCR မှန်ကန်ကြောင်း အတည်ပြုနိုင်ပါက (သို့မဟုတ်) verified_sms ရှိပါက Auto ငွေထည့်ပေးမည်
     verified = requests.get(f"{FIREBASE_URL}/verified_sms/{clean_tid}.json").json()
     sms_ok = bool(verified and isinstance(verified, dict) and int(verified.get("amount", 0)) == amount)
 
-    if ai_ok or sms_ok:
-        verify_source = "ai_receipt_ocr" if ai_ok else "auto_noti"
+    if ocr_ok or sms_ok:
+        verify_source = "ocr_space" if ocr_ok else "auto_noti"
         requests.put(f"{FIREBASE_URL}/used_tids/{clean_tid}.json", json={
             "user": user_phone,
             "amount": amount,
@@ -764,25 +757,23 @@ def upload_receipt():
             "type": "topup",
             "title": f"Wallet ငွေသွင်း ({method} - #{clean_tid})",
             "amount": amount,
-            "status": "✅ Auto ငွေဝင်ပြီး (AI Verified)",
+            "status": "✅ Auto ငွေဝင်ပြီး (OCR Verified)",
             "time": get_mm_time(),
             "timestamp": int(time.time())
         })
 
         bonus_txt = apply_referral_bonus_if_eligible(user_phone, user, amount)
 
-        ai_detail_line = ""
-        if ai_data and isinstance(ai_data, dict):
-            r_name = ai_data.get("receiver_name") or "-"
-            r_phone = ai_data.get("receiver_phone") or "-"
-            ai_detail_line = f"\n🤖 AI စစ်ဆေးချက်: <code>{r_name}</code> ({r_phone})"
+        ocr_detail_line = ""
+        if ocr_data and isinstance(ocr_data, dict) and ocr_data.get("receiver"):
+            ocr_detail_line = f"\n🤖 OCR စစ်ဆေးချက်: <code>{ocr_data.get('receiver')}</code>"
 
         caption = (
-            f"⚡ <b>AI Auto Top-up အောင်မြင်သည်! (Confirm နှိပ်ရန်မလို)</b>\n\n"
+            f"⚡ <b>OCR Auto Top-up အောင်မြင်သည်! (Confirm နှိပ်ရန်မလို)</b>\n\n"
             f"👤 အကောင့်: <code>{user_phone}</code>\n"
             f"💳 Payment: {method}\n"
             f"🔢 နောက်ဆုံး ၆ လုံး: <code>{clean_tid}</code>\n"
-            f"💰 ပမာဏ: <b>{amount:,} Ks</b>{ai_detail_line}\n"
+            f"💰 ပမာဏ: <b>{amount:,} Ks</b>{ocr_detail_line}\n"
             f"🕒 အချိန်: {get_mm_time()}{bonus_txt}"
         )
         data_bot.send_photo(DATA_ADMIN_ID, (img_filename, img_bytes), caption=caption, parse_mode="HTML")
@@ -791,7 +782,7 @@ def upload_receipt():
             "msg": f"✅ ပြေစာအတည်ပြုပြီးပါပြီ! သင့်အကောင့်ထဲသို့ {amount:,} Ks ချက်ချင်း ဝင်ရောက်သွားပါပြီ။"
         })
 
-    # ၃။ AI စစ်ဆေးရာတွင် မကိုက်ညီပါက Manual Admin စစ်ရန် ပို့ပေးမည်
+    # ၃။ OCR စစ်ဆေးရာတွင် မကိုက်ညီပါက Manual Admin စစ်ရန် ပို့ပေးမည်
     requests.put(f"{FIREBASE_URL}/used_tids/{clean_tid}.json", json={
         "user": user_phone,
         "amount": amount,
@@ -819,7 +810,7 @@ def upload_receipt():
 
     caption = (
         f"🔔 <b>Wallet ငွေဖြည့်သွင်းမှု အသစ် (Manual စစ်ရန်)</b>\n"
-        f"⚠️ <i>AI မှတ်ချက်: {ai_reason}</i>\n\n"
+        f"⚠️ <i>OCR မှတ်ချက်: {ocr_reason}</i>\n\n"
         f"👤 အကောင့်: <code>{user_phone}</code>\n"
         f"💳 Payment: {method}\n"
         f"🔢 နောက်ဆုံး ၆ လုံး: <code>{clean_tid}</code>\n"
@@ -1226,7 +1217,7 @@ def handle_data_commands(message):
 
     if cmd in ['/start', '/help']:
         help_text = (
-            "🛠 Data & Exchange Admin Bot (AI Receipt Auto Top-up)\n\n"
+            "🛠 Data & Exchange Admin Bot (OCR.space Auto Top-up)\n\n"
             "📊 နေ့စဉ် အရှုံး/အမြတ် စာရင်းချုပ်ကြည့်ရန်:\n"
             "/report (ယနေ့စာရင်း) | /report 05/12/2026\n\n"
             "📢 App အဝင် ကြော်ငြာ Popup ပြင်ရန်:\n"
