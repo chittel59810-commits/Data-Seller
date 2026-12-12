@@ -24,7 +24,7 @@ WEB_URL = "https://data-seller-7pfm.onrender.com"
 APK_DIRECT_URL = "https://github.com/chittel59810-commits/Data-Seller/releases/download/v1.0/Easy.Data.apk"
 
 # Gemini AI Receipt Verification & Merchant Receiver Config
-GEMINI_API_KEY = "AQ.Ab8RN6JnhBVINdFT-8FJX5bSc-hzXX-UFSniyZB3J5pjKMUD1A"
+GEMINI_API_KEY = "AQ.Ab8RN6J9pDlMMq_7q9ACsD9Q28lHdjDnx0yNgDvWM-Pw4slOig"
 MERCHANT_PHONES = ["09688022655", "9688022655", "688022655"]
 MERCHANT_NAMES = ["htet wai yan", "htetwaiyan"]
 
@@ -350,7 +350,7 @@ def format_user_history_for_admin(phone, filter_mode="all"):
 # ================= AI RECEIPT VERIFICATION (GEMINI VISION OCR) =================
 def verify_receipt_with_gemini(image_bytes, mime_type, expected_amount, expected_tid_last6):
     """
-    ပြေစာပုံ (Screenshot) ကို Gemini AI Vision ဖြင့် ဖတ်ရှုပြီး
+    ပြေစာပုံ (Screenshot) ကို Gemini AI Vision (X-goog-api-key header + gemini-flash-latest) ဖြင့် ဖတ်ရှုပြီး
     ၁။ ငွေလွှဲအောင်မြင်ကြောင်း (Success/Completed)
     ၂။ ငွေပမာဏ (Amount) ကိုက်ညီကြောင်း
     ၃။ Transaction ID နောက်ဆုံး ၆ လုံး ကိုက်ညီကြောင်း
@@ -374,7 +374,11 @@ def verify_receipt_with_gemini(image_bytes, mime_type, expected_amount, expected
         "Return ONLY valid JSON."
     )
 
-    models_to_try = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"]
+    models_to_try = ["gemini-flash-latest", "gemini-2.5-flash", "gemini-2.0-flash"]
+    headers = {
+        "Content-Type": "application/json",
+        "X-goog-api-key": GEMINI_API_KEY
+    }
     payload = {
         "contents": [{
             "parts": [
@@ -391,8 +395,8 @@ def verify_receipt_with_gemini(image_bytes, mime_type, expected_amount, expected
     last_err = ""
     for model_name in models_to_try:
         try:
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent?key={GEMINI_API_KEY}"
-            resp = requests.post(url, json=payload, timeout=15)
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_name}:generateContent"
+            resp = requests.post(url, json=payload, headers=headers, timeout=15)
             if resp.status_code == 200:
                 res_json = resp.json()
                 raw_text = res_json["candidates"][0]["content"]["parts"][0]["text"].strip()
@@ -429,7 +433,6 @@ def verify_receipt_with_gemini(image_bytes, mime_type, expected_amount, expected
     ocr_recv_phone = re.sub(r"\D", "", str(parsed.get("receiver_phone", "")))
 
     phone_matched = any(p in ocr_recv_phone for p in MERCHANT_PHONES) if ocr_recv_phone else False
-    # တစ်ခါတလေ WavePay/KBZPay ပြေစာမှာ ဖုန်းနံပါတ်ကို 09688***655 လို့ ဖုံးထားတတ်လို့ အစ/အဆုံးပါ စစ်ပေးမယ်
     if not phone_matched and ocr_recv_phone:
         if ocr_recv_phone.startswith("09688") and ocr_recv_phone.endswith("655"):
             phone_matched = True
@@ -444,7 +447,6 @@ def verify_receipt_with_gemini(image_bytes, mime_type, expected_amount, expected
 
 # ================= AUTO TOP-UP PARSER & REFERRAL HELPER =================
 def parse_mm_payment_sms(text):
-    """KBZPay နှင့် WavePay (မြန်မာ/အင်္ဂလိပ်) Noti/SMS စာသားများမှ ငွေပမာဏနှင့် Transaction ID နောက်ဆုံး ၆ လုံးကို ဖြတ်ထုတ်ပေးခြင်း"""
     clean_text = text.replace(",", "")
     
     outgoing_keywords = ["transferred to", "sent to", "paid to", "လွှဲပြောင်းပြီးပါပြီ", "ငွေလွှဲပြီးပါပြီ", "ပေးချေပြီးပါပြီ", "deducted"]
@@ -549,7 +551,7 @@ def process_incoming_payment_notification(sender, message):
 # ================= WEB, DOWNLOAD & OTA UI ROUTES =================
 @app.route('/', methods=['GET'])
 def index():
-    return "Easy Data 24Hr, U9, Any Bill, AI Receipt Auto Top-up & Daily Profit Report Server V27 is Running!", 200
+    return "Easy Data 24Hr, U9, Any Bill, AI Receipt Auto Top-up & Daily Profit Report Server V28 is Running!", 200
 
 @app.route('/app', methods=['GET'])
 def serve_app_ui():
@@ -730,7 +732,6 @@ def upload_receipt():
     if tid_check:
         return jsonify({"status": "error", "msg": "⚠️ ဤပြေစာ (လုပ်ငန်းစဉ်အမှတ်) ကို အသုံးပြုပြီးသား ဖြစ်နေပါသည်!"})
 
-    # ပုံဖိုင် bytes ကို ဖတ်ထားမည် (AI စစ်ရန် နှင့် Telegram ပို့ရန် နှစ်မျိုးလုံး သုံးနိုင်ရန်)
     img_bytes = receipt_img.read()
     img_filename = receipt_img.filename or "receipt.jpg"
     img_mime = receipt_img.mimetype or "image/jpeg"
@@ -790,7 +791,7 @@ def upload_receipt():
             "msg": f"✅ ပြေစာအတည်ပြုပြီးပါပြီ! သင့်အကောင့်ထဲသို့ {amount:,} Ks ချက်ချင်း ဝင်ရောက်သွားပါပြီ။"
         })
 
-    # ၃။ AI စစ်ဆေးရာတွင် မကိုက်ညီပါက (သို့မဟုတ် ပုံဝါးနေပါက) Manual Admin စစ်ရန် ပို့ပေးမည်
+    # ၃။ AI စစ်ဆေးရာတွင် မကိုက်ညီပါက Manual Admin စစ်ရန် ပို့ပေးမည်
     requests.put(f"{FIREBASE_URL}/used_tids/{clean_tid}.json", json={
         "user": user_phone,
         "amount": amount,
