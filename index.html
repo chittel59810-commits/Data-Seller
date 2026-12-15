@@ -21,7 +21,7 @@
         .btn-danger { background: #dc3545; }
         .hidden { display: none !important; }
 
-        /* Modern Smart Auth Screen (App အပြာ/အဖြူ Theme အတိုင်း) */
+        /* Modern Smart Auth Screen */
         .auth-wrapper {
             background: #ffffff;
             border-radius: 20px;
@@ -144,7 +144,7 @@
             text-decoration: underline;
         }
 
-        /* Announcement Popup Overlay (X နှိပ်မှ ပျောက်မည့်စနစ်) */
+        /* Announcement Popup Overlay */
         .announce-overlay {
             display: none;
             position: fixed;
@@ -284,16 +284,88 @@
         .preview-img { max-width: 100%; max-height: 150px; border-radius: 8px; margin-top: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
 
         /* Wallet Card */
-        .wallet-card { background: linear-gradient(135deg, #1a73e8, #0d47a1); color: white; padding: 15px; border-radius: 14px; margin-bottom: 14px; box-shadow: 0 4px 10px rgba(26, 115, 232, 0.3); }
+        .wallet-card { background: linear-gradient(135deg, #1a73e8, #0d47a1); color: white; padding: 15px; border-radius: 14px; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(26, 115, 232, 0.3); }
         .wallet-top { display: flex; justify-content: space-between; align-items: center; }
+        .wallet-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .w-badge { background: rgba(255,255,255,0.18); padding: 4px 9px; border-radius: 20px; font-size: 11.5px; font-weight: bold; }
         .wallet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
         .wallet-actions button { margin: 0; padding: 8px; font-size: 13px; }
+
+        /* In-App Latest Alert Banner */
+        .inapp-alert {
+            background: #e8f5e9;
+            color: #1b5e20;
+            border: 1px solid #a5d6a7;
+            border-left: 5px solid #2e7d32;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Quick Rewards Bar (Check-in & Spin Wheel) */
+        .rewards-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .reward-card-btn {
+            background: #ffffff;
+            border: 1.5px solid #d0e1fd;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: left;
+            color: #222;
+            margin: 0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        .reward-card-btn.spin-highlight {
+            background: linear-gradient(135deg, #fff8e1, #ffecb3);
+            border-color: #ffb300;
+        }
+
+        /* Saved Numbers Chips */
+        .saved-nums-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 6px 0 8px 0;
+        }
+        .saved-chip {
+            background: #eef6ff;
+            color: #0d47a1;
+            border: 1px solid #b8daff;
+            border-radius: 16px;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            width: auto;
+            margin: 0;
+        }
+
+        /* Free 1GB Voucher Banner in Shop */
+        .voucher-use-box {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border: 1.5px solid #2e7d32;
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-top: 10px;
+            font-size: 12.5px;
+            color: #1b5e20;
+        }
 
         /* Section Box */
         .section-box { background: #ffffff; padding: 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 14px; }
         .section-title { font-size: 15px; font-weight: bold; color: #0d47a1; border-bottom: 2px solid #eef6ff; padding-bottom: 8px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
 
-        /* Operator Switcher (Mytel / Atom / U9 / Any Bill) */
+        /* Operator Switcher */
         .op-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
         .op-btn { padding: 10px 2px; font-size: 12px; background: #f1f3f5; color: #495057; border: 2px solid transparent; margin: 0; }
         .op-btn.active-mytel { background: #fff0e6; color: #ff6b00; border-color: #ff6b00; }
@@ -331,6 +403,103 @@
         .social-link-btn { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 14px; margin-bottom: 10px; color: white; box-shadow: 0 3px 8px rgba(0,0,0,0.12); }
         .btn-messenger { background: linear-gradient(90deg, #0084ff, #0066cc); }
         .btn-telegram { background: linear-gradient(90deg, #2aabee, #229ed9); }
+
+        /* Daily 7-Day Check-in Grid */
+        .checkin-days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin: 10px 0;
+        }
+        .day-pill {
+            background: #f1f3f5;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 8px 2px;
+            text-align: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: #666;
+        }
+        .day-pill.done {
+            background: #d4edda;
+            border-color: #28a745;
+            color: #155724;
+        }
+        .day-pill.day7 {
+            background: #fff3cd;
+            border-color: #ffc107;
+            color: #856404;
+        }
+
+        /* Spin Wheel Visual */
+        .wheel-wrapper {
+            position: relative;
+            width: 260px;
+            height: 260px;
+            margin: 14px auto;
+        }
+        .wheel-pointer {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 26px;
+            z-index: 10;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+        }
+        .wheel-disc {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 6px solid #0d47a1;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+            transition: transform 3.8s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+            background: conic-gradient(
+                #42a5f5 0deg 36deg,
+                #66bb6a 36deg 72deg,
+                #ffa726 72deg 108deg,
+                #ab47bc 108deg 144deg,
+                #ef5350 144deg 180deg,
+                #ffd54f 180deg 216deg,
+                #26a69a 216deg 252deg,
+                #bdbdbd 252deg 288deg,
+                #90a4ae 288deg 324deg,
+                #b0bec5 324deg 360deg
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .wheel-center-btn {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #0d47a1;
+            border: 4px solid #ff6b00;
+            font-size: 13px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+            z-index: 5;
+        }
+        .spin-legend-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            font-size: 11.5px;
+            margin-top: 8px;
+        }
+        .spin-legend-item {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 5px 8px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
 
         /* MLBB Custom Styles */
         .mode-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
@@ -385,52 +554,45 @@
 <div class="container">
     <div class="notice-bar">
         <marquee behavior="scroll" direction="left" scrollamount="5">
-            📢 24 နာရီ (24Hr) အချိန်မရွေး Order တင်နိုင်ပါပြီ! 🎁 App ကို သူငယ်ချင်းထံ Share ပြီး ပထမဆုံး 10,000 Ks ငွေသွင်းပါက 1,000 Ks Auto ဆုကြေးရရှိပါမည်။ 📱 Any Bill 1,000 Ks = 980 Ks ဖြင့် ဝယ်ယူနိုင်ပါပြီ။
+            📢 24 နာရီ (24Hr) အချိန်မရွေး Order တင်နိုင်ပါပြီ! 📅 နေ့စဉ် 7 ရက်ဝင်နှိပ်ရုံဖြင့် 100 Points (500 Points ပြည့် Auto 500 Ks) 🎡 ငွေသွင်း 50,000 Ks မှစ၍ Spin Ticket များရယူပြီး ငွေသားနှင့် ကြိုက်နှစ်သက်ရာ 1GB လက်ဆောင် ကံစမ်းနိုင်ပါပြီ!
         </marquee>
     </div>
 
     <div class="inner-pad">
         <!-- 1. Smart Modern Login / Register Screen -->
         <div id="auth-screen" class="auth-wrapper">
-            <!-- Register Mode Back Bar -->
             <div id="auth-back-bar" class="auth-back-bar hidden" onclick="toggleAuthMode()">
                 <span>←</span>
                 <span>အကောင့်ဖွင့်မည်</span>
             </div>
 
-            <!-- Left Bordered Header -->
             <div class="auth-header-block">
-                <h2 id="auth-title" class="auth-header-title"> Welcome To Easy Data 🤝</h2>
+                <h2 id="auth-title" class="auth-header-title">Welcome To Easy Data 🤝</h2>
                 <p id="auth-subtitle" class="auth-header-sub">ဆက်လက်အသုံးပြုဖို့ အကောင့်ဝင်ပါ</p>
             </div>
 
-            <!-- Phone Input with Icon -->
             <div class="smart-input-group">
                 <span class="smart-input-icon">📞</span>
                 <input type="tel" id="auth-phone" maxlength="11" inputmode="numeric" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09xxxxxxxxx)">
             </div>
 
-            <!-- Password Input with Icon & Eye Toggle -->
             <div class="smart-input-group">
                 <span class="smart-input-icon">🔒</span>
                 <input type="password" id="auth-pass" placeholder="လျှို့ဝှက်နံပါတ် (Password)">
                 <span class="eye-toggle-btn" onclick="togglePasswordVisibility('auth-pass', this)">👁️</span>
             </div>
 
-            <!-- Confirm Password Input (Register Only) -->
             <div id="confirm-pass-box" class="smart-input-group hidden">
                 <span class="smart-input-icon">🔐</span>
                 <input type="password" id="auth-pass-confirm" placeholder="လျှို့ဝှက်နံပါတ် အတည်ပြုပါ">
                 <span class="eye-toggle-btn" onclick="togglePasswordVisibility('auth-pass-confirm', this)">👁️</span>
             </div>
 
-            <!-- Invite Code Input (Register Only) -->
             <div id="ref-input-box" class="smart-input-group hidden">
                 <span class="smart-input-icon">🎁</span>
                 <input type="text" id="auth-ref" maxlength="10" style="text-transform:uppercase;" placeholder="မိတ်ဆက်ကုဒ် Invite Code (မရှိပါက ကျော်ပါ)">
             </div>
 
-            <!-- Remember Me & Forgot Password Row (Login Only) -->
             <div id="login-options-row" class="auth-options-row">
                 <label class="remember-label">
                     <input type="checkbox" id="remember-me" checked>
@@ -439,10 +601,8 @@
                 <span class="forgot-link" onclick="openForgotModal()">Password မေ့နေပါသလား?</span>
             </div>
 
-            <!-- Submit Button -->
             <button onclick="handleAuth()" id="auth-btn" class="smart-submit-btn">ဝင်မည် (Login)</button>
 
-            <!-- Bottom Switch Text -->
             <div class="auth-bottom-switch" id="auth-bottom-switch">
                 အကောင့်မရှိသေးဘူးလား? <span onclick="toggleAuthMode()">စာရင်းသွင်းမည်</span>
             </div>
@@ -460,10 +620,33 @@
                     </div>
                     <span style="font-size:24px;">💳</span>
                 </div>
+                <div class="wallet-badges">
+                    <span class="w-badge">⭐ <span id="badge-points">0</span>/500 Pts</span>
+                    <span class="w-badge">🎟 <span id="badge-tickets">0</span> Tickets</span>
+                    <span class="w-badge">🎁 <span id="badge-1gb">0</span> Free 1GB</span>
+                </div>
                 <div class="wallet-actions">
                     <button style="background: #ffc107; color: #000;" onclick="switchPage('topup')">+ ငွေဖြည့်မည်</button>
                     <button style="background: #28a745; color: #fff;" onclick="switchPage('withdraw')">💸 ငွေထုတ်မည်</button>
                 </div>
+            </div>
+
+            <!-- In-App Latest Status Alert Banner -->
+            <div id="inapp-alert-box" class="inapp-alert hidden">
+                <span id="inapp-alert-text"></span>
+                <span style="cursor:pointer; font-size:14px;" onclick="dismissInAppAlert()">✖</span>
+            </div>
+
+            <!-- Daily Check-in & Spin Wheel Quick Bar -->
+            <div class="rewards-bar">
+                <button class="reward-card-btn" onclick="switchPage('rewards')">
+                    <strong style="font-size:13px; color:#0d47a1;">📅 7-Day Check-in</strong><br>
+                    <small style="color:#555;" id="quick-checkin-sub">Day 0/7 (500 Pts = 500 Ks)</small>
+                </button>
+                <button class="reward-card-btn spin-highlight" onclick="switchPage('rewards')">
+                    <strong style="font-size:13px; color:#b84400;">🎡 Lucky Spin Wheel</strong><br>
+                    <small style="color:#795548;" id="quick-spin-sub">Tickets: 0 ကဒ် (ကံစမ်းမည်)</small>
+                </button>
             </div>
 
             <!-- ==================== PAGE 1: DATA / U9 / ANY BILL ဝယ်ယူရန် ==================== -->
@@ -473,6 +656,23 @@
                     <label>ထည့်သွင်းမည့် ဖုန်းနံပါတ် ရိုက်ထည့်ပါ:</label>
                     <input type="tel" id="target-phone" maxlength="11" inputmode="numeric" placeholder="ဥပမာ - 09xxxxxxxxx">
 
+                    <!-- Saved Numbers Chips -->
+                    <div id="saved-numbers-wrapper" class="hidden">
+                        <small style="color:#666; font-size:11.5px;">📌 ဝယ်ဖူးသော နံပါတ်များ (နှိပ်၍ ရွေးပါ):</small>
+                        <div id="saved-numbers-list" class="saved-nums-row"></div>
+                    </div>
+
+                    <!-- Free 1GB Voucher Banner -->
+                    <div id="voucher-use-banner" class="voucher-use-box hidden">
+                        <div style="display:flex; justify-content:space-between; align-items:center;">
+                            <span>🎁 သင့်ထံတွင် <b>ကြိုက်နှစ်သက်ရာ 1GB လက်ဆောင် (<span id="voucher-count-shop">0</span> စောင်)</b> ရှိပါသည်။</span>
+                        </div>
+                        <label style="display:flex; align-items:center; gap:8px; margin-top:6px; color:#1b5e20; cursor:pointer;">
+                            <input type="checkbox" id="use-free-1gb-checkbox" style="width:17px; height:17px; margin:0; accent-color:#2e7d32;">
+                            <span>1GB Data ဝယ်ယူရာတွင် 0 Ks (အခမဲ့) ဖြင့် အသုံးပြုမည်</span>
+                        </label>
+                    </div>
+
                     <label>အမျိုးအစား ရွေးချယ်ပါ:</label>
                     <div class="op-grid">
                         <button id="op-mytel" class="op-btn active-mytel" onclick="selectOperator('mytel')">🟠 Mytel</button>
@@ -481,10 +681,7 @@
                         <button id="op-any" class="op-btn" onclick="selectOperator('any')">📱 Any Bill</button>
                     </div>
 
-                    <!-- Sub-tabs Container -->
                     <div id="sub-tabs-container" class="sub-tabs"></div>
-
-                    <!-- Dynamic Notes Box -->
                     <div id="shop-note-box" class="hidden note-box"></div>
                 </div>
                 <div id="package-list"></div>
@@ -624,8 +821,29 @@
                 </div>
             </div>
 
-            <!-- ==================== PAGE 4: SHARE & COMMUNITY GROUPS ==================== -->
+            <!-- ==================== PAGE 4: SHARE, COMMUNITY & REWARDS ==================== -->
             <div id="page-share" class="hidden">
+                <!-- Quick Button to Check-in & Spin Wheel -->
+                <div class="section-box" style="background:linear-gradient(135deg, #eef6ff, #ffffff); border:1.5px solid #1a73e8;">
+                    <div class="section-title">🎡 Daily Check-in နှင့် Spin Wheel ကံစမ်းရန်</div>
+                    <p style="font-size:13px; color:#444; margin:0 0 10px 0;">
+                        နေ့စဉ် ၇ ရက်ပြည့် Check-in ဆုကြေး (500 Points = 500 Ks Auto) နှင့် ငွေသွင်း Ticket များဖြင့် Spin Wheel လှည့်ရန် အောက်ပါခလုတ်ကို နှိပ်ပါ—
+                    </p>
+                    <button class="btn-success" onclick="switchPage('rewards')">🎡 Check-in နှင့် Spin Wheel စာမျက်နှာသို့ သွားမည်</button>
+                </div>
+
+                <!-- Late Invite Code Binding (Within 24 Hours) -->
+                <div id="late-invite-box" class="section-box hidden" style="border:1.5px dashed #ff6b00;">
+                    <div class="section-title" style="color:#ff6b00;">🎁 မိတ်ဆက်ကုဒ် ဖြည့်သွင်းရန် (၂၄ နာရီအတွင်း)</div>
+                    <p style="font-size:12.5px; color:#555; margin:0 0 8px 0;">
+                        အကောင့်ဖွင့်စဉ်က Invite Code မထည့်မိခဲ့ပါက အကောင့်ဖွင့်ပြီး ၂၄ နာရီအတွင်း ဤနေရာတွင် ပြန်လည်ဖြည့်သွင်းနိုင်ပါသည်။
+                    </p>
+                    <div class="input-group">
+                        <input type="text" id="late-invite-input" maxlength="10" style="text-transform:uppercase;" placeholder="Invite Code ထည့်ပါ">
+                        <button onclick="submitLateInvite()" style="width:110px; background:#ff6b00;">ချိတ်ဆက်မည်</button>
+                    </div>
+                </div>
+
                 <!-- Referral Program Box -->
                 <div class="section-box">
                     <div class="ref-banner">
@@ -681,7 +899,80 @@
                 </div>
             </div>
 
-            <!-- ==================== PAGE 5: WALLET ငွေဖြည့်သွင်းရန် (TOP-UP) ==================== -->
+            <!-- ==================== PAGE 5: DAILY 7-DAY CHECK-IN & SPIN WHEEL ==================== -->
+            <div id="page-rewards" class="hidden">
+                <!-- Daily 7-Day Check-in Section -->
+                <div class="section-box">
+                    <div class="section-title">📅 နေ့စဉ် 7-Day Check-in ဆုကြေး</div>
+                    <p style="font-size:13px; color:#555; margin:0 0 8px 0; line-height:1.5;">
+                        နေ့စဉ် ဝင်ရောက်နှိပ်ပြီး <b>၇ ရက်ပြည့်တိုင်း 100 Points</b> ရရှိပါမည်။<br>
+                        စုစုပေါင်း <b>500 Points ပြည့်သည်နှင့် Main Wallet ထဲသို့ 500 Ks အလိုအလျောက် (Auto) ဝင်ရောက်ပါမည်။</b>
+                    </p>
+
+                    <div class="ref-stats">
+                        <div class="ref-stat-box">
+                            <small style="color:#666;">လက်ရှိ စုဆောင်းမိသော Points</small><br>
+                            <strong style="font-size:18px; color:#1a73e8;"><span id="ci-points-display">0</span> / 500 Pts</strong>
+                        </div>
+                        <div class="ref-stat-box">
+                            <small style="color:#666;">လက်ရှိ ရက်ဆက်တိုက် (Streak)</small><br>
+                            <strong style="font-size:18px; color:#28a745;">Day <span id="ci-streak-display">0</span> / 7</strong>
+                        </div>
+                    </div>
+
+                    <div class="checkin-days-grid" id="checkin-days-grid">
+                        <div class="day-pill" id="day-pill-1">Day 1</div>
+                        <div class="day-pill" id="day-pill-2">Day 2</div>
+                        <div class="day-pill" id="day-pill-3">Day 3</div>
+                        <div class="day-pill" id="day-pill-4">Day 4</div>
+                        <div class="day-pill" id="day-pill-5">Day 5</div>
+                        <div class="day-pill" id="day-pill-6">Day 6</div>
+                        <div class="day-pill day7" id="day-pill-7">Day 7<br>+100P</div>
+                    </div>
+
+                    <button id="checkin-btn" class="btn-success" onclick="submitDailyCheckin()">✅ ယနေ့ Check-in ဝင်မည်</button>
+                </div>
+
+                <!-- Spin Wheel Section -->
+                <div class="section-box">
+                    <div class="section-title">🎡 Lucky Spin Wheel ကံစမ်းမဲ</div>
+                    <div class="note-box" style="margin-top:0; margin-bottom:10px;">
+                        🎟 <b>Spin Ticket ရယူနည်း (တစ်ကြိမ်တည်း ငွေသွင်းမှု):</b><br>
+                        • <b>50,000 Ks</b> သွင်းလျှင် ➔ Ticket <b>1 ကဒ်</b><br>
+                        • <b>100,000 Ks</b> သွင်းလျှင် ➔ Ticket <b>2 ကဒ်</b><br>
+                        • <b>200,000 Ks</b> နှင့်အထက် ➔ Ticket <b>5 ကဒ်</b> Auto ရရှိပါမည်။
+                    </div>
+
+                    <div class="ref-stats">
+                        <div class="ref-stat-box">
+                            <small style="color:#666;">လက်ရှိ Spin Tickets</small><br>
+                            <strong style="font-size:18px; color:#ff6b00;"><span id="spin-tickets-display">0</span> ကဒ်</strong>
+                        </div>
+                        <div class="ref-stat-box">
+                            <small style="color:#666;">1GB လက်ဆောင် Vouchers</small><br>
+                            <strong style="font-size:18px; color:#2e7d32;"><span id="free-1gb-display">0</span> စောင်</strong>
+                        </div>
+                    </div>
+
+                    <div class="wheel-wrapper">
+                        <div class="wheel-pointer">🔻</div>
+                        <div id="spin-wheel-disc" class="wheel-disc">
+                            <button id="spin-now-btn" class="wheel-center-btn" onclick="triggerSpinWheel()">SPIN</button>
+                        </div>
+                    </div>
+
+                    <div id="spin-result-banner" class="note-box hidden" style="text-align:center; font-weight:bold; font-size:13.5px;"></div>
+
+                    <div class="spin-legend-grid">
+                        <div class="spin-legend-item">💵 50 Ks / 100 Ks / 150 Ks</div>
+                        <div class="spin-legend-item">💰 300 Ks / 500 Ks / 1,000 Ks</div>
+                        <div class="spin-legend-item" style="background:#e8f5e9; color:#1b5e20;">🎁 ကြိုက်နှစ်သက်ရာ 1GB လက်ဆောင်</div>
+                        <div class="spin-legend-item" style="color:#666;">😊 ကျေးဇူးတင်ပါသည် (x3)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== PAGE 6: WALLET ငွေဖြည့်သွင်းရန် (TOP-UP WITH AUTO OCR FILL) ==================== -->
             <div id="page-topup" class="hidden">
                 <div class="section-box">
                     <div class="section-title">💳 Wallet ထဲသို့ ငွေဖြည့်သွင်းရန် (Top-up)</div>
@@ -699,27 +990,27 @@
                             <p style="margin:4px 0;"><strong>Acc Name:</strong> Htet Wai Yan</p>
                         </div>
 
-                        <label>သွင်းမည့် ငွေပမာဏ (Ks):</label>
-                        <input type="number" id="topup-amount" placeholder="ဥပမာ - 10000">
-                        
-                        <label>ပြေစာမှ လုပ်ငန်းစဉ်အမှတ် (နောက်ဆုံး ၆ လုံး):</label>
-                        <input type="number" id="topup-tid" placeholder="ဥပမာ - 123456">
-                        
-                        <label>ငွေလွှဲပြေစာ (Screenshot) ထည့်ရန်:</label>
-                        <input type="file" id="receipt-file" accept="image/*" class="hidden" onchange="previewReceipt(this, 'topup-zone', 'topup-preview', 'topup-fname')">
+                        <label>ငွေလွှဲပြေစာ (Screenshot) ထည့်ရန် (ပုံရွေးတာနဲ့ Amount & ID Auto ဖြည့်ပေးပါမည်):</label>
+                        <input type="file" id="receipt-file" accept="image/*" class="hidden" onchange="handleTopupReceiptSelect(this)">
                         <div id="topup-zone" class="upload-zone" onclick="document.getElementById('receipt-file').click()">
                             <span class="upload-icon">📸</span>
                             <span class="upload-title" id="topup-fname">ပြေစာပုံ (Screenshot) ရွေးချယ်ရန် နှိပ်ပါ</span>
-                            <span class="upload-sub">JPG, PNG ပြေစာပုံ တိုက်ရိုက်ထည့်သွင်းနိုင်ပါသည်</span>
+                            <span class="upload-sub" id="topup-ocr-status">ပုံရွေးလိုက်သည်နှင့် ငွေပမာဏနှင့် ID ကို Auto ဖတ်ပေးပါမည်</span>
                             <img id="topup-preview" class="preview-img hidden" alt="Receipt Preview">
                         </div>
+
+                        <label>သွင်းမည့် ငွေပမာဏ (Ks):</label>
+                        <input type="number" id="topup-amount" placeholder="ဥပမာ - 10000">
+                        
+                        <label>ပြေစာမှ လုပ်ငန်းစဉ်အမှတ် (နောက်ဆုံး ၆ လုံး - Auto ဖတ်ပေးပါမည်):</label>
+                        <input type="number" id="topup-tid" placeholder="Auto ဖြည့်ပေးပါမည် (သို့) ၆ လုံး ရိုက်ထည့်ပါ">
                         
                         <button class="btn-success" id="upload-btn" onclick="submitReceipt()">✅ ပြေစာပို့မည် (Upload)</button>
                     </div>
                 </div>
             </div>
 
-            <!-- ==================== PAGE 6: WALLET ငွေထုတ်ရန် (WITHDRAW) ==================== -->
+            <!-- ==================== PAGE 7: WALLET ငွေထုတ်ရန် (WITHDRAW) ==================== -->
             <div id="page-withdraw" class="hidden">
                 <div class="section-box">
                     <div class="section-title">💸 Wallet ထဲမှ ငွေထုတ်ယူရန် (Withdraw)</div>
@@ -746,7 +1037,7 @@
                 </div>
             </div>
 
-            <!-- ==================== PAGE 7: HISTORY မှတ်တမ်း ==================== -->
+            <!-- ==================== PAGE 8: HISTORY မှတ်တမ်း ==================== -->
             <div id="page-history" class="hidden">
                 <div class="section-box">
                     <div class="section-title">📜 ငွေဖြည့် / အသုံးပြုမှု မှတ်တမ်း (History)</div>
@@ -798,7 +1089,7 @@
                     <span class="share-app-icon">✈️</span>
                     <span>Telegram</span>
                 </a>
-                <a id="share-vb-btn" href="#" class="share-app-item">
+                <a id="share-vb-btn" href="#" target="_blank" class="share-app-item">
                     <span class="share-app-icon">📞</span>
                     <span>Viber</span>
                 </a>
@@ -816,7 +1107,7 @@
         </div>
     </div>
 
-    <!-- Announcement / Notice Popup Modal (X နှိပ်မှ ပျောက်မည်) -->
+    <!-- Announcement / Notice Popup Modal -->
     <div id="announceModal" class="announce-overlay">
         <div class="announce-box">
             <button class="announce-close-x" onclick="closeAnnouncement()">✖</button>
@@ -870,6 +1161,7 @@
 
 <script>
     const API_URL = "https://data-seller-7pfm.onrender.com";
+    const CLIENT_OCR_KEY = "K8909142741377488957";
 
     let packages = {};
     const heroes = [
@@ -897,13 +1189,15 @@
     let autoRefreshTimer = null;
     let allHistoryItems = [];
     let historyFilter = 'all';
+    let wheelRotationDeg = 0;
+    let isSpinning = false;
+    let dismissedAlertText = "";
 
     // MLBB Variables
     let currentMode = "1v1";
     let rulesArray = [];
     let selectedMatchId = null;
 
-    // Load Saved Credentials (Remember Me)
     window.addEventListener('DOMContentLoaded', () => {
         const savedPhone = localStorage.getItem('easydata_saved_phone');
         const savedPass = localStorage.getItem('easydata_saved_pass');
@@ -914,7 +1208,6 @@
         }
     });
 
-    // Toggle Password Eye Visibility
     function togglePasswordVisibility(inputId, iconEl) {
         const inp = document.getElementById(inputId);
         if (inp.type === "password") {
@@ -926,7 +1219,6 @@
         }
     }
 
-    // Forgot Password Modal
     function openForgotModal() {
         document.getElementById('forgotModal').style.display = "flex";
     }
@@ -938,7 +1230,6 @@
         alert("Viber နံပါတ် 09764088902 ကို Copy ကူးပြီးပါပြီ!");
     }
 
-    // Show Announcement Popup on Login
     async function showLoginAnnouncement() {
         try {
             const res = await fetch(`${API_URL}/popup_config`);
@@ -955,6 +1246,11 @@
 
     function closeAnnouncement() {
         document.getElementById('announceModal').style.display = "none";
+    }
+
+    function dismissInAppAlert() {
+        dismissedAlertText = document.getElementById('inapp-alert-text').innerText;
+        document.getElementById('inapp-alert-box').classList.add('hidden');
     }
 
     // Smart Upload Preview Function
@@ -980,6 +1276,69 @@
         }
     }
 
+    // Top-up Receipt Auto-Fill Amount & TID via OCR
+    async function handleTopupReceiptSelect(input) {
+        previewReceipt(input, 'topup-zone', 'topup-preview', 'topup-fname');
+        const statusEl = document.getElementById('topup-ocr-status');
+        if (!input.files || !input.files[0]) {
+            statusEl.innerText = "ပုံရွေးလိုက်သည်နှင့် ငွေပမာဏနှင့် ID ကို Auto ဖတ်ပေးပါမည်";
+            return;
+        }
+
+        statusEl.innerText = "⏳ ပြေစာထဲမှ ငွေပမာဏနှင့် ID ကို Auto ဖတ်နေပါသည်...";
+        statusEl.style.color = "#1a73e8";
+
+        try {
+            const fd = new FormData();
+            fd.append("file", input.files[0]);
+            fd.append("apikey", CLIENT_OCR_KEY);
+            fd.append("language", "eng");
+            fd.append("isOverlayRequired", "false");
+            fd.append("scale", "true");
+            fd.append("OCREngine", "2");
+
+            const res = await fetch("https://api.ocr.space/parse/image", { method: "POST", body: fd });
+            const data = await res.json();
+            const parsedResults = data.ParsedResults || [];
+            const rawText = parsedResults.map(r => r.ParsedText || "").join("
+");
+
+            if (rawText) {
+                const cleanText = rawText.replace(/,/g, "");
+                const lowerText = cleanText.toLowerCase();
+
+                // Extract Transaction ID (last 6 digits, ignoring 09xxxxxxxxx phone numbers)
+                const labeledTid = lowerText.match(/(?:transaction\s*id|trans\s*id|txn\s*id|ref(?:erence)?\s*(?:no|id)?|လုပ်ငန်းစဉ်အမှတ်)[:.\s#-]*(\d{6,25})/);
+                const allNums = cleanText.match(/\d{6,25}/g) || [];
+                const nonPhones = allNums.filter(t => !(t.startsWith("09") && t.length >= 9 && t.length <= 11));
+
+                let fullTid = "";
+                if (labeledTid) fullTid = labeledTid[1];
+                else if (nonPhones.length > 0) fullTid = nonPhones.reduce((a, b) => a.length >= b.length ? a : b);
+                else if (allNums.length > 0) fullTid = allNums[allNums.length - 1];
+
+                if (fullTid && fullTid.length >= 6) {
+                    document.getElementById('topup-tid').value = fullTid.slice(-6);
+                }
+
+                // Extract Amount
+                const amtMatch = lowerText.match(/(?:amount|ပမာဏ|transferred)?[:\s-]*(\d{3,9})(?:\.00)?\s*(?:ks|mmk|kyat|ကျပ်)/);
+                if (amtMatch && amtMatch[1]) {
+                    document.getElementById('topup-amount').value = parseInt(amtMatch[1], 10);
+                }
+
+                statusEl.innerText = "✅ ပြေစာမှ ငွေပမာဏနှင့် ID ကို Auto ဖြည့်ပြီးပါပြီ (မှန်/မမှန် စစ်ဆေးပါ)";
+                statusEl.style.color = "#155724";
+            } else {
+                statusEl.innerText = "⚠️ ပုံထဲမှ စာသားဖတ်မရပါ (ကိုယ်တိုင် ရိုက်ထည့်နိုင်ပါသည်)";
+                statusEl.style.color = "#856404";
+            }
+        } catch (e) {
+            statusEl.innerText = "⚠️ လိုင်းနှေးနေပါသဖြင့် ငွေပမာဏ ရိုက်ထည့်ပြီး တိုက်ရိုက်တင်နိုင်ပါသည်";
+            statusEl.style.color = "#856404";
+        }
+    }
+
     function resetUploadZone(zoneId, previewId, textId) {
         const zone = document.getElementById(zoneId);
         const preview = document.getElementById(previewId);
@@ -993,8 +1352,9 @@
     }
 
     function switchPage(pageName) {
-        ['shop', 'exchange', 'mlbb', 'share', 'topup', 'withdraw', 'history'].forEach(p => {
-            document.getElementById(`page-${p}`).classList.add('hidden');
+        ['shop', 'exchange', 'mlbb', 'share', 'rewards', 'topup', 'withdraw', 'history'].forEach(p => {
+            const el = document.getElementById(`page-${p}`);
+            if (el) el.classList.add('hidden');
             const navEl = document.getElementById(`nav-${p}`);
             if (navEl) navEl.classList.remove('active');
         });
@@ -1003,7 +1363,7 @@
         if (activeNav) activeNav.classList.add('active');
 
         if (pageName === 'mlbb') fetchLiveMatches();
-        if (pageName === 'history' || pageName === 'share') syncUserData();
+        if (pageName === 'history' || pageName === 'share' || pageName === 'rewards') syncUserData();
     }
 
     async function fetchServerPackages() {
@@ -1020,7 +1380,7 @@
     function toggleAuthMode() {
         isLoginMode = !isLoginMode;
         document.getElementById('auth-back-bar').classList.toggle('hidden', isLoginMode);
-        document.getElementById('auth-title').innerText = isLoginMode ? "ပြန်လာတာ ကြိုဆိုပါတယ်" : "Easy Data နှင့် ပူးပေါင်းမည်";
+        document.getElementById('auth-title').innerText = isLoginMode ? "Welcome To Easy Data 🤝" : "Easy Data နှင့် ပူးပေါင်းမည်";
         document.getElementById('auth-subtitle').innerText = isLoginMode ? "ဆက်လက်အသုံးပြုဖို့ အကောင့်ဝင်ပါ" : "အသုံးပြုဖို့ အကောင့်အသစ်ဖွင့်ပါ";
         document.getElementById('auth-btn').innerText = isLoginMode ? "ဝင်မည် (Login)" : "အကောင့်ဖွင့်မည် (Register)";
         document.getElementById('confirm-pass-box').classList.toggle('hidden', isLoginMode);
@@ -1042,7 +1402,8 @@
 
         if (!isLoginMode) {
             if (!/^09\d{7,9}$/.test(phone)) {
-                return alert("⚠️ ဖုန်းနံပါတ် မှားယွင်းနေပါသည်။\n09 ဖြင့်စသော ဂဏန်းသီးသန့် (၉ လုံး မှ ၁၁ လုံးအတွင်း) သာ ရိုက်ထည့်ပါ။");
+                return alert("⚠️ ဖုန်းနံပါတ် မှားယွင်းနေပါသည်။
+09 ဖြင့်စသော ဂဏန်းသီးသန့် (၉ လုံး မှ ၁၁ လုံးအတွင်း) သာ ရိုက်ထည့်ပါ။");
             }
             if (pass !== passConfirm) {
                 return alert("⚠️ လျှို့ဝှက်နံပါတ် (Password) နှစ်ခု တူညီမှု မရှိပါ။ ပြန်လည်စစ်ဆေးပါ။");
@@ -1122,6 +1483,72 @@
             document.getElementById('balance-display').innerText = data.balance.toLocaleString() + " Ks";
             document.getElementById('ref-count-display').innerText = (data.ref_count || 0) + " ဦး";
             document.getElementById('ref-earned-display').innerText = (data.ref_earned || 0).toLocaleString() + " Ks";
+
+            const pts = data.points || 0;
+            const streak = data.checkin_streak || 0;
+            const tickets = data.spin_tickets || 0;
+            const free1gb = data.free_1gb_vouchers || 0;
+
+            document.getElementById('badge-points').innerText = pts;
+            document.getElementById('badge-tickets').innerText = tickets;
+            document.getElementById('badge-1gb').innerText = free1gb;
+
+            document.getElementById('quick-checkin-sub').innerText = `Day ${streak}/7 (${pts}/500 Pts)`;
+            document.getElementById('quick-spin-sub').innerText = `Tickets: ${tickets} ကဒ် (${tickets > 0 ? 'ယခုလှည့်မည်!' : '50k+ သွင်းရန်'})`;
+
+            // Update Rewards Page UI
+            document.getElementById('ci-points-display').innerText = pts;
+            document.getElementById('ci-streak-display').innerText = streak;
+            document.getElementById('spin-tickets-display').innerText = tickets;
+            document.getElementById('free-1gb-display').innerText = free1gb;
+
+            for (let d = 1; d <= 7; d++) {
+                const pill = document.getElementById(`day-pill-${d}`);
+                if (pill) {
+                    if (d <= streak) pill.classList.add('done');
+                    else pill.classList.remove('done');
+                }
+            }
+
+            const ciBtn = document.getElementById('checkin-btn');
+            if (data.checked_in_today) {
+                ciBtn.innerText = "✅ ယနေ့ Check-in ဝင်ပြီးပါပြီ (မနက်ဖြန်မှ ထပ်ဝင်ပါ)";
+                ciBtn.style.background = "#6c757d";
+            } else {
+                ciBtn.innerText = "✅ ယနေ့ Check-in ဝင်မည်";
+                ciBtn.style.background = "#28a745";
+            }
+
+            // Free 1GB Voucher Banner in Shop
+            const vBox = document.getElementById('voucher-use-banner');
+            if (free1gb > 0) {
+                vBox.classList.remove('hidden');
+                document.getElementById('voucher-count-shop').innerText = free1gb;
+            } else {
+                vBox.classList.add('hidden');
+                document.getElementById('use-free-1gb-checkbox').checked = false;
+            }
+
+            // Saved Numbers Chips
+            const savedNums = data.saved_numbers || [];
+            const savedWrap = document.getElementById('saved-numbers-wrapper');
+            const savedList = document.getElementById('saved-numbers-list');
+            if (savedNums.length > 0) {
+                savedWrap.classList.remove('hidden');
+                savedList.innerHTML = savedNums.map(num => `<button type="button" class="saved-chip" onclick="pickSavedNumber('${num}')">📞 ${num}</button>`).join('');
+            } else {
+                savedWrap.classList.add('hidden');
+            }
+
+            // Late Invite Code Box (within 24h)
+            document.getElementById('late-invite-box').classList.toggle('hidden', !data.can_bind_invite);
+
+            // In-App Latest Alert
+            if (data.latest_alert && data.latest_alert !== dismissedAlertText) {
+                document.getElementById('inapp-alert-text').innerText = data.latest_alert;
+                document.getElementById('inapp-alert-box').classList.remove('hidden');
+            }
+
             if (data.invite_code) {
                 currentInviteCode = data.invite_code;
                 document.getElementById('my-invite-code').innerText = currentInviteCode;
@@ -1131,9 +1558,110 @@
         } catch (e) {}
     }
 
+    function pickSavedNumber(num) {
+        document.getElementById('target-phone').value = num;
+        if (num.startsWith('096')) selectOperator('mytel');
+        else if (num.startsWith('097')) selectOperator('atom');
+        else if (num.startsWith('099')) selectOperator('u9');
+    }
+
+    // ==================== DAILY CHECK-IN & SPIN WHEEL ====================
+    async function submitDailyCheckin() {
+        const btn = document.getElementById('checkin-btn');
+        btn.innerText = "လုပ်ဆောင်နေပါသည်...";
+        try {
+            const res = await fetch(`${API_URL}/daily_checkin`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ user_phone: currentUser })
+            });
+            const data = await res.json();
+            alert(data.msg);
+            syncUserData();
+        } catch (e) {
+            alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
+        }
+    }
+
+    async function triggerSpinWheel() {
+        if (isSpinning) return;
+        const tickets = parseInt(document.getElementById('spin-tickets-display').innerText || "0", 10);
+        if (tickets <= 0) {
+            return alert("⚠️ Spin Ticket မရှိသေးပါ။ တစ်ကြိမ်တည်း 50,000 Ks နှင့်အထက် ငွေသွင်းပြီး Ticket ရယူပါ။");
+        }
+
+        isSpinning = true;
+        const resBanner = document.getElementById('spin-result-banner');
+        resBanner.classList.add('hidden');
+
+        try {
+            const res = await fetch(`${API_URL}/spin_wheel`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ user_phone: currentUser })
+            });
+            const data = await res.json();
+            if (data.status !== "success") {
+                isSpinning = false;
+                return alert(data.msg);
+            }
+
+            // Calculate landing angle for slot_id (0..9, each 36 deg)
+            const slotId = data.slot_id || 0;
+            const targetAngle = 360 - (slotId * 36 + 18);
+            const currentMod = wheelRotationDeg % 360;
+            const delta = (targetAngle - currentMod + 360) % 360;
+            wheelRotationDeg += (1800 + delta);
+
+            const disc = document.getElementById('spin-wheel-disc');
+            disc.style.transform = `rotate(${wheelRotationDeg}deg)`;
+
+            setTimeout(() => {
+                isSpinning = false;
+                resBanner.innerText = data.msg;
+                resBanner.classList.remove('hidden');
+                alert(data.msg);
+                syncUserData();
+            }, 4000);
+        } catch (e) {
+            isSpinning = false;
+            alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
+        }
+    }
+
+    // ==================== LATE INVITE BINDING ====================
+    async function submitLateInvite() {
+        const code = document.getElementById('late-invite-input').value.trim().toUpperCase();
+        if (!code) return alert("မိတ်ဆက်ကုဒ် (Invite Code) ရိုက်ထည့်ပါ။");
+        try {
+            const res = await fetch(`${API_URL}/bind_invite`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ user_phone: currentUser, ref_code: code })
+            });
+            const data = await res.json();
+            alert(data.msg);
+            if (data.status === "success") {
+                document.getElementById('late-invite-input').value = "";
+                syncUserData();
+            }
+        } catch (e) {
+            alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
+        }
+    }
+
     // ==================== SHARE SHEET & INVITE FUNCTIONS ====================
     function getShareText() {
-        return `📲 Easy Data & MLBB Arena App\n\n✅ ဖုန်းဘေလ် 1,000 Ks = 980 Ks (24Hr)\n✅ Mytel, Atom, U9 Data ဈေးတန်တန်\n✅ Wave ⇄ KPay ငွေချိန်း & MLBB 1v1 ကြေးပွဲ\n\n👇 App ဒေါင်းလုဒ်ဆွဲရန် လင့်ခ်:\n${API_URL}/download\n\n🎁 အကောင့်သစ်ဖွင့်ရင် Invite Code နေရာမှာ (${currentInviteCode}) လို့ ထည့်ပေးပါနော်!`;
+        return `📲 Easy Data & MLBB Arena App
+
+✅ ဖုန်းဘေလ် 1,000 Ks = 980 Ks (24Hr)
+✅ Mytel, Atom, U9 Data ဈေးတန်တန်
+✅ Wave ⇄ KPay ငွေချိန်း & MLBB 1v1 ကြေးပွဲ
+
+👇 App ဒေါင်းလုဒ်ဆွဲရန် လင့်ခ်:
+${API_URL}/download
+
+🎁 အကောင့်သစ်ဖွင့်ရင် Invite Code နေရာမှာ (${currentInviteCode}) လို့ ထည့်ပေးပါနော်!`;
     }
 
     function copyInviteCode() {
@@ -1225,14 +1753,14 @@
         if (subCat === 'any_bill') {
             notes.push("📱 <b>Any Bill:</b> Mytel, Atom, Ooredoo, MPT မည်သည့် Operator မဆို 1,000 Ks = 980 Ks ဖြင့် ၂၄ နာရီ ဝယ်ယူနိုင်ပါသည်။");
         }
-
         if (subCat === 'u9_normal') {
-            notes.push("👉ပါတဲ့ သတ်တမ်းထည့်မယ်1day-3d-1m👈\n❌ ƁƖԼԼချေးမရ / Ɓ2Ɓ မရ❌");
+            notes.push("👉ပါတဲ့ သတ်တမ်းထည့်မယ်1day-3d-1m👈
+❌ ƁƖԼԼချေးမရ / Ɓ2Ɓ မရ❌");
         }
         if (subCat === 'u9_plan') {
-            notes.push("*140*55# ( Planပါမှ ထည့်ရမယ်)\nBillချေး/B2B ဖြစ်ပါက Billပဲ ရောက်ပါမယ်🤑");
+            notes.push("*140*55# ( Planပါမှ ထည့်ရမယ်)
+Billချေး/B2B ဖြစ်ပါက Billပဲ ရောက်ပါမယ်🤑");
         }
-
         if (currentOperator === 'atom') {
             notes.push("⚠️ <b>Atom သတိပြုရန်:</b> ဘေလ်ချေးထားသော (ကြိုသုံးယူထားသော) ဆင်းမ်ကတ်များ ထည့်သွင်း၍ မရပါ။");
         }
@@ -1277,17 +1805,32 @@
         if (currentOperator === 'atom' && !targetPhone.startsWith("097")) return alert("⚠️ Atom အတွက် 097 ဖြင့်စသော ဖုန်းနံပါတ်ကိုသာ ထည့်သွင်းပါ။");
         if (currentOperator === 'u9' && !targetPhone.startsWith("099")) return alert("⚠️ U9 အတွက် 099 ဖြင့်စသော ဖုန်းနံပါတ်ကိုသာ ထည့်သွင်းပါ။");
 
-        if (!confirm(`ဖုန်းနံပါတ်: ${targetPhone}\nအမျိုးအစား: ${pkgName}\nကျသင့်ငွေ: ${price.toLocaleString()} Ks\n\nသေချာပါသလား?`)) return;
+        const useFree1GB = document.getElementById('use-free-1gb-checkbox').checked;
+        const displayPrice = useFree1GB ? "0 Ks (🎁 1GB လက်ဆောင် Voucher အသုံးပြုမည်)" : `${price.toLocaleString()} Ks`;
+
+        if (!confirm(`ဖုန်းနံပါတ်: ${targetPhone}
+အမျိုးအစား: ${pkgName}
+ကျသင့်ငွေ: ${displayPrice}
+
+သေချာပါသလား?`)) return;
 
         try {
             const res = await fetch(`${API_URL}/buy_package`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ user_phone: currentUser, target_phone: targetPhone, pkg_name: pkgName, price: price, provider: provider })
+                body: JSON.stringify({
+                    user_phone: currentUser,
+                    target_phone: targetPhone,
+                    pkg_name: pkgName,
+                    price: price,
+                    provider: provider,
+                    use_free_1gb: useFree1GB
+                })
             });
             const data = await res.json();
             alert(data.msg);
             if (data.status === "success") {
+                document.getElementById('use-free-1gb-checkbox').checked = false;
                 syncUserData();
                 switchPage('history');
             }
@@ -1373,7 +1916,12 @@
         }
 
         const netReceive = amount - 200;
-        if (!confirm(`Wave ID: ${waveId}\nထုတ်ယူငွေ: ${amount.toLocaleString()} Ks\nဝန်ဆောင်ခ: 200 Ks ဖြတ်ပါမည်\nပြန်လက်ခံရရှိမည့်ငွေ: ${netReceive.toLocaleString()} Ks (${recvMethod} - ${recvPhone})\n\nသေချာပါသလား?`)) return;
+        if (!confirm(`Wave ID: ${waveId}
+ထုတ်ယူငွေ: ${amount.toLocaleString()} Ks
+ဝန်ဆောင်ခ: 200 Ks ဖြတ်ပါမည်
+ပြန်လက်ခံရရှိမည့်ငွေ: ${netReceive.toLocaleString()} Ks (${recvMethod} - ${recvPhone})
+
+သေချာပါသလား?`)) return;
 
         const btn = document.getElementById('wp-submit-btn');
         btn.innerText = "ပို့နေပါသည်...";
@@ -1419,7 +1967,11 @@
         if (!amount || !recvPhone || !recvName) return alert("အချက်အလက် ပြည့်စုံစွာ ဖြည့်သွင်းပါ။");
         if (amount < 5000) return alert("⚠️ အနည်းဆုံး ၅,၀၀၀ ကျပ် (5,000 Ks) မှသာ ငွေထုတ်ယူနိုင်ပါသည်။");
 
-        if (!confirm(`ငွေထုတ်နည်းလမ်း: ${method}\nထုတ်ယူငွေ: ${amount.toLocaleString()} Ks\nဖုန်းနံပါတ်: ${recvPhone} (${recvName})\n\nသေချာပါသလား?`)) return;
+        if (!confirm(`ငွေထုတ်နည်းလမ်း: ${method}
+ထုတ်ယူငွေ: ${amount.toLocaleString()} Ks
+ဖုန်းနံပါတ်: ${recvPhone} (${recvName})
+
+သေချာပါသလား?`)) return;
 
         const btn = document.getElementById('wd-submit-btn');
         btn.innerText = "လုပ်ဆောင်နေပါသည်...";
@@ -1538,7 +2090,8 @@
                         <div>
                             <strong style="font-size:15px;">⚔️ ${m.heroes} <span style="font-size:12px; color:#1a73e8;">(${m.mode})</span></strong><br>
                             <span style="color:#28a745; font-weight:bold; font-size:14px;">💰 ${m.bet.toLocaleString()} Ks</span><br>
-                            <small style="color:#666; font-size:11px;">📜 ${m.rules.replace(/\n/g, ', ')}</small>
+                            <small style="color:#666; font-size:11px;">📜 ${m.rules.replace(/
+/g, ', ')}</small>
                         </div>
                         ${btnHtml}
                     </div>
@@ -1566,9 +2119,14 @@
         }
 
         const heroText = currentMode === '5v5' ? "5v5 Full Team" : selectedHeroes.join(' & ');
-        const rulesText = rulesArray.length > 0 ? rulesArray.join('\n- ') : "စည်းကမ်း မသတ်မှတ်ထားပါ";
+        const rulesText = rulesArray.length > 0 ? rulesArray.join('
+- ') : "စည်းကမ်း မသတ်မှတ်ထားပါ";
 
-        if (!confirm(`Mode: ${currentMode}\nHero: ${heroText}\nကြေးပမာဏ: ${bet.toLocaleString()} Ks\n\nသင့် Wallet ထဲမှ ${bet.toLocaleString()} Ks ဖြတ်တောက်ပြီး ပွဲတင်ပါမည်။ သေချာပါသလား?`)) return;
+        if (!confirm(`Mode: ${currentMode}
+Hero: ${heroText}
+ကြေးပမာဏ: ${bet.toLocaleString()} Ks
+
+သင့် Wallet ထဲမှ ${bet.toLocaleString()} Ks ဖြတ်တောက်ပြီး ပွဲတင်ပါမည်။ သေချာပါသလား?`)) return;
 
         const btn = document.getElementById("mlbb-submit-btn");
         btn.innerText = "ပွဲတင်နေပါသည်...";
@@ -1652,10 +2210,10 @@
         const fileInput = document.getElementById('receipt-file');
         const method = document.getElementById('pay-method-name').innerText;
 
-        if (!amount || !tid || fileInput.files.length === 0) return alert("အချက်အလက် ပြည့်စုံစွာ ထည့်သွင်းပါ။");
+        if (!amount || fileInput.files.length === 0) return alert("သွင်းမည့် ငွေပမာဏနှင့် ပြေစာပုံကို ထည့်သွင်းပါ။");
 
         const btn = document.getElementById('upload-btn');
-        btn.innerText = "ပို့နေပါသည်...";
+        btn.innerText = "စစ်ဆေးနေပါသည်...";
 
         const formData = new FormData();
         formData.append("user_phone", currentUser);
@@ -1673,8 +2231,13 @@
                 document.getElementById('topup-tid').value = "";
                 fileInput.value = "";
                 resetUploadZone('topup-zone', 'topup-preview', 'topup-fname');
+                document.getElementById('topup-ocr-status').innerText = "ပုံရွေးလိုက်သည်နှင့် ငွေပမာဏနှင့် ID ကို Auto ဖတ်ပေးပါမည်";
                 syncUserData();
-                switchPage('history');
+                if (data.earned_tickets && data.earned_tickets > 0) {
+                    switchPage('rewards');
+                } else {
+                    switchPage('history');
+                }
             }
         } catch (err) {
             alert("ပြေစာပို့ရာတွင် အမှားအယွင်းရှိနေပါသည်။");
