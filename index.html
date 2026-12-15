@@ -1300,8 +1300,7 @@
             const res = await fetch("https://api.ocr.space/parse/image", { method: "POST", body: fd });
             const data = await res.json();
             const parsedResults = data.ParsedResults || [];
-            const rawText = parsedResults.map(r => r.ParsedText || "").join("
-");
+            const rawText = parsedResults.map(r => r.ParsedText || "").join("\n");
 
             if (rawText) {
                 const cleanText = rawText.replace(/,/g, "");
@@ -1402,8 +1401,7 @@
 
         if (!isLoginMode) {
             if (!/^09\d{7,9}$/.test(phone)) {
-                return alert("⚠️ ဖုန်းနံပါတ် မှားယွင်းနေပါသည်။
-09 ဖြင့်စသော ဂဏန်းသီးသန့် (၉ လုံး မှ ၁၁ လုံးအတွင်း) သာ ရိုက်ထည့်ပါ။");
+                return alert("⚠️ ဖုန်းနံပါတ် မှားယွင်းနေပါသည်။\n09 ဖြင့်စသော ဂဏန်းသီးသန့် (၉ လုံး မှ ၁၁ လုံးအတွင်း) သာ ရိုက်ထည့်ပါ။");
             }
             if (pass !== passConfirm) {
                 return alert("⚠️ လျှို့ဝှက်နံပါတ် (Password) နှစ်ခု တူညီမှု မရှိပါ။ ပြန်လည်စစ်ဆေးပါ။");
@@ -1652,16 +1650,7 @@
 
     // ==================== SHARE SHEET & INVITE FUNCTIONS ====================
     function getShareText() {
-        return `📲 Easy Data & MLBB Arena App
-
-✅ ဖုန်းဘေလ် 1,000 Ks = 980 Ks (24Hr)
-✅ Mytel, Atom, U9 Data ဈေးတန်တန်
-✅ Wave ⇄ KPay ငွေချိန်း & MLBB 1v1 ကြေးပွဲ
-
-👇 App ဒေါင်းလုဒ်ဆွဲရန် လင့်ခ်:
-${API_URL}/download
-
-🎁 အကောင့်သစ်ဖွင့်ရင် Invite Code နေရာမှာ (${currentInviteCode}) လို့ ထည့်ပေးပါနော်!`;
+        return `📲 Easy Data & MLBB Arena App\n\n✅ ဖုန်းဘေလ် 1,000 Ks = 980 Ks (24Hr)\n✅ Mytel, Atom, U9 Data ဈေးတန်တန်\n✅ Wave ⇄ KPay ငွေချိန်း & MLBB 1v1 ကြေးပွဲ\n\n👇 App ဒေါင်းလုဒ်ဆွဲရန် လင့်ခ်:\n${API_URL}/download\n\n🎁 အကောင့်သစ်ဖွင့်ရင် Invite Code နေရာမှာ (${currentInviteCode}) လို့ ထည့်ပေးပါနော်!`;
     }
 
     function copyInviteCode() {
@@ -1754,12 +1743,10 @@ ${API_URL}/download
             notes.push("📱 <b>Any Bill:</b> Mytel, Atom, Ooredoo, MPT မည်သည့် Operator မဆို 1,000 Ks = 980 Ks ဖြင့် ၂၄ နာရီ ဝယ်ယူနိုင်ပါသည်။");
         }
         if (subCat === 'u9_normal') {
-            notes.push("👉ပါတဲ့ သတ်တမ်းထည့်မယ်1day-3d-1m👈
-❌ ƁƖԼԼချေးမရ / Ɓ2Ɓ မရ❌");
+            notes.push("👉ပါတဲ့ သတ်တမ်းထည့်မယ်1day-3d-1m👈\n❌ ƁƖԼԼချေးမရ / Ɓ2Ɓ မရ❌");
         }
         if (subCat === 'u9_plan') {
-            notes.push("*140*55# ( Planပါမှ ထည့်ရမယ်)
-Billချေး/B2B ဖြစ်ပါက Billပဲ ရောက်ပါမယ်🤑");
+            notes.push("*140*55# ( Planပါမှ ထည့်ရမယ်)\nBillချေး/B2B ဖြစ်ပါက Billပဲ ရောက်ပါမယ်🤑");
         }
         if (currentOperator === 'atom') {
             notes.push("⚠️ <b>Atom သတိပြုရန်:</b> ဘေလ်ချေးထားသော (ကြိုသုံးယူထားသော) ဆင်းမ်ကတ်များ ထည့်သွင်း၍ မရပါ။");
@@ -1808,11 +1795,7 @@ Billချေး/B2B ဖြစ်ပါက Billပဲ ရောက်ပါမ�
         const useFree1GB = document.getElementById('use-free-1gb-checkbox').checked;
         const displayPrice = useFree1GB ? "0 Ks (🎁 1GB လက်ဆောင် Voucher အသုံးပြုမည်)" : `${price.toLocaleString()} Ks`;
 
-        if (!confirm(`ဖုန်းနံပါတ်: ${targetPhone}
-အမျိုးအစား: ${pkgName}
-ကျသင့်ငွေ: ${displayPrice}
-
-သေချာပါသလား?`)) return;
+        if (!confirm(`ဖုန်းနံပါတ်: ${targetPhone}\nအမျိုးအစား: ${pkgName}\nကျသင့်ငွေ: ${displayPrice}\n\nသေချာပါသလား?`)) return;
 
         try {
             const res = await fetch(`${API_URL}/buy_package`, {
@@ -1916,12 +1899,7 @@ Billချေး/B2B ဖြစ်ပါက Billပဲ ရောက်ပါမ�
         }
 
         const netReceive = amount - 200;
-        if (!confirm(`Wave ID: ${waveId}
-ထုတ်ယူငွေ: ${amount.toLocaleString()} Ks
-ဝန်ဆောင်ခ: 200 Ks ဖြတ်ပါမည်
-ပြန်လက်ခံရရှိမည့်ငွေ: ${netReceive.toLocaleString()} Ks (${recvMethod} - ${recvPhone})
-
-သေချာပါသလား?`)) return;
+        if (!confirm(`Wave ID: ${waveId}\nထုတ်ယူငွေ: ${amount.toLocaleString()} Ks\nဝန်ဆောင်ခ: 200 Ks ဖြတ်ပါမည်\nပြန်လက်ခံရရှိမည့်ငွေ: ${netReceive.toLocaleString()} Ks (${recvMethod} - ${recvPhone})\n\nသေချာပါသလား?`)) return;
 
         const btn = document.getElementById('wp-submit-btn');
         btn.innerText = "ပို့နေပါသည်...";
@@ -1967,11 +1945,7 @@ Billချေး/B2B ဖြစ်ပါက Billပဲ ရောက်ပါမ�
         if (!amount || !recvPhone || !recvName) return alert("အချက်အလက် ပြည့်စုံစွာ ဖြည့်သွင်းပါ။");
         if (amount < 5000) return alert("⚠️ အနည်းဆုံး ၅,၀၀၀ ကျပ် (5,000 Ks) မှသာ ငွေထုတ်ယူနိုင်ပါသည်။");
 
-        if (!confirm(`ငွေထုတ်နည်းလမ်း: ${method}
-ထုတ်ယူငွေ: ${amount.toLocaleString()} Ks
-ဖုန်းနံပါတ်: ${recvPhone} (${recvName})
-
-သေချာပါသလား?`)) return;
+        if (!confirm(`ငွေထုတ်နည်းလမ်း: ${method}\nထုတ်ယူငွေ: ${amount.toLocaleString()} Ks\nဖုန်းနံပါတ်: ${recvPhone} (${recvName})\n\nသေချာပါသလား?`)) return;
 
         const btn = document.getElementById('wd-submit-btn');
         btn.innerText = "လုပ်ဆောင်နေပါသည်...";
@@ -2090,8 +2064,7 @@ Billချေး/B2B ဖြစ်ပါက Billပဲ ရောက်ပါမ�
                         <div>
                             <strong style="font-size:15px;">⚔️ ${m.heroes} <span style="font-size:12px; color:#1a73e8;">(${m.mode})</span></strong><br>
                             <span style="color:#28a745; font-weight:bold; font-size:14px;">💰 ${m.bet.toLocaleString()} Ks</span><br>
-                            <small style="color:#666; font-size:11px;">📜 ${m.rules.replace(/
-/g, ', ')}</small>
+                            <small style="color:#666; font-size:11px;">📜 ${m.rules.replace(/\n/g, ', ')}</small>
                         </div>
                         ${btnHtml}
                     </div>
@@ -2119,14 +2092,9 @@ Billချေး/B2B ဖြစ်ပါက Billပဲ ရောက်ပါမ�
         }
 
         const heroText = currentMode === '5v5' ? "5v5 Full Team" : selectedHeroes.join(' & ');
-        const rulesText = rulesArray.length > 0 ? rulesArray.join('
-- ') : "စည်းကမ်း မသတ်မှတ်ထားပါ";
+        const rulesText = rulesArray.length > 0 ? rulesArray.join('\n- ') : "စည်းကမ်း မသတ်မှတ်ထားပါ";
 
-        if (!confirm(`Mode: ${currentMode}
-Hero: ${heroText}
-ကြေးပမာဏ: ${bet.toLocaleString()} Ks
-
-သင့် Wallet ထဲမှ ${bet.toLocaleString()} Ks ဖြတ်တောက်ပြီး ပွဲတင်ပါမည်။ သေချာပါသလား?`)) return;
+        if (!confirm(`Mode: ${currentMode}\nHero: ${heroText}\nကြေးပမာဏ: ${bet.toLocaleString()} Ks\n\nသင့် Wallet ထဲမှ ${bet.toLocaleString()} Ks ဖြတ်တောက်ပြီး ပွဲတင်ပါမည်။ သေချာပါသလား?`)) return;
 
         const btn = document.getElementById("mlbb-submit-btn");
         btn.innerText = "ပွဲတင်နေပါသည်...";
