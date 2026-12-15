@@ -432,50 +432,39 @@
             color: #856404;
         }
 
-        /* Spin Wheel Visual */
+        /* Canvas Spin Wheel Visual */
         .wheel-wrapper {
             position: relative;
-            width: 260px;
-            height: 260px;
+            width: 310px;
+            height: 310px;
             margin: 14px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .wheel-pointer {
             position: absolute;
             top: -12px;
             left: 50%;
             transform: translateX(-50%);
-            font-size: 26px;
+            font-size: 28px;
             z-index: 10;
-            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.4));
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45));
         }
-        .wheel-disc {
-            width: 100%;
-            height: 100%;
+        #spin-wheel-canvas {
+            width: 310px;
+            height: 310px;
             border-radius: 50%;
             border: 6px solid #0d47a1;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.2);
-            transition: transform 3.8s cubic-bezier(0.17, 0.67, 0.12, 0.99);
-            background: conic-gradient(
-                #42a5f5 0deg 36deg,
-                #66bb6a 36deg 72deg,
-                #ffa726 72deg 108deg,
-                #ab47bc 108deg 144deg,
-                #ef5350 144deg 180deg,
-                #ffd54f 180deg 216deg,
-                #26a69a 216deg 252deg,
-                #bdbdbd 252deg 288deg,
-                #90a4ae 288deg 324deg,
-                #b0bec5 324deg 360deg
-            );
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.22);
+            display: block;
         }
         .wheel-center-btn {
-            width: 68px;
-            height: 68px;
+            position: absolute;
+            width: 66px;
+            height: 66px;
             border-radius: 50%;
-            background: #ffffff;
+            background: linear-gradient(135deg, #ffffff, #f8f9fa);
             color: #0d47a1;
             border: 4px solid #ff6b00;
             font-size: 13px;
@@ -483,22 +472,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.25);
-            z-index: 5;
-        }
-        .spin-legend-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 5px;
-            font-size: 11.5px;
-            margin-top: 8px;
-        }
-        .spin-legend-item {
-            background: #f8f9fa;
-            border: 1px solid #e9ecef;
-            padding: 5px 8px;
-            border-radius: 6px;
-            font-weight: bold;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.3);
+            z-index: 6;
+            margin: 0;
+            padding: 0;
         }
 
         /* MLBB Custom Styles */
@@ -554,7 +531,7 @@
 <div class="container">
     <div class="notice-bar">
         <marquee behavior="scroll" direction="left" scrollamount="5">
-            📢 24 နာရီ (24Hr) အချိန်မရွေး Order တင်နိုင်ပါပြီ! 📅 နေ့စဉ် 7 ရက်ဝင်နှိပ်ရုံဖြင့် 100 Points (500 Points ပြည့် Auto 500 Ks) 🎡 ငွေသွင်း 50,000 Ks မှစ၍ Spin Ticket များရယူပြီး ငွေသားနှင့် ကြိုက်နှစ်သက်ရာ 1GB လက်ဆောင် ကံစမ်းနိုင်ပါပြီ!
+            📢 24 နာရီ (24Hr) အချိန်မရွေး Order တင်နိုင်ပါပြီ! 📅 နေ့စဉ် 7 ရက်ဝင်နှိပ်ရုံဖြင့် 100 Points (500 Points ပြည့် Auto 500 Ks) 🎡 ငွေသွင်း 50,000 Ks မှစ၍ Spin Ticket များရယူပြီး ငွေသားနှင့် ကြိုက်နှစ်သက်ရာ 1G လက်ဆောင် ကံစမ်းနိုင်ပါပြီ!
         </marquee>
     </div>
 
@@ -623,7 +600,7 @@
                 <div class="wallet-badges">
                     <span class="w-badge">⭐ <span id="badge-points">0</span>/500 Pts</span>
                     <span class="w-badge">🎟 <span id="badge-tickets">0</span> Tickets</span>
-                    <span class="w-badge">🎁 <span id="badge-1gb">0</span> Free 1GB</span>
+                    <span class="w-badge">🎁 <span id="badge-1gb">0</span> Free 1G</span>
                 </div>
                 <div class="wallet-actions">
                     <button style="background: #ffc107; color: #000;" onclick="switchPage('topup')">+ ငွေဖြည့်မည်</button>
@@ -662,10 +639,10 @@
                         <div id="saved-numbers-list" class="saved-nums-row"></div>
                     </div>
 
-                    <!-- Free 1GB Voucher Banner -->
+                    <!-- Free 1G Voucher Banner -->
                     <div id="voucher-use-banner" class="voucher-use-box hidden">
                         <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span>🎁 သင့်ထံတွင် <b>ကြိုက်နှစ်သက်ရာ 1GB လက်ဆောင် (<span id="voucher-count-shop">0</span> စောင်)</b> ရှိပါသည်။</span>
+                            <span>🎁 သင့်ထံတွင် <b>ကြိုက်နှစ်သက်ရာ 1Gလက်ဆောင် (<span id="voucher-count-shop">0</span> စောင်)</b> ရှိပါသည်။</span>
                         </div>
                         <label style="display:flex; align-items:center; gap:8px; margin-top:6px; color:#1b5e20; cursor:pointer;">
                             <input type="checkbox" id="use-free-1gb-checkbox" style="width:17px; height:17px; margin:0; accent-color:#2e7d32;">
@@ -949,26 +926,18 @@
                             <strong style="font-size:18px; color:#ff6b00;"><span id="spin-tickets-display">0</span> ကဒ်</strong>
                         </div>
                         <div class="ref-stat-box">
-                            <small style="color:#666;">1GB လက်ဆောင် Vouchers</small><br>
+                            <small style="color:#666;">1G လက်ဆောင် Vouchers</small><br>
                             <strong style="font-size:18px; color:#2e7d32;"><span id="free-1gb-display">0</span> စောင်</strong>
                         </div>
                     </div>
 
                     <div class="wheel-wrapper">
                         <div class="wheel-pointer">🔻</div>
-                        <div id="spin-wheel-disc" class="wheel-disc">
-                            <button id="spin-now-btn" class="wheel-center-btn" onclick="triggerSpinWheel()">SPIN</button>
-                        </div>
+                        <canvas id="spin-wheel-canvas" width="620" height="620"></canvas>
+                        <button id="spin-now-btn" class="wheel-center-btn" onclick="triggerSpinWheel()">SPIN</button>
                     </div>
 
                     <div id="spin-result-banner" class="note-box hidden" style="text-align:center; font-weight:bold; font-size:13.5px;"></div>
-
-                    <div class="spin-legend-grid">
-                        <div class="spin-legend-item">💵 50 Ks / 100 Ks / 150 Ks</div>
-                        <div class="spin-legend-item">💰 300 Ks / 500 Ks / 1,000 Ks</div>
-                        <div class="spin-legend-item" style="background:#e8f5e9; color:#1b5e20;">🎁 ကြိုက်နှစ်သက်ရာ 1GB လက်ဆောင်</div>
-                        <div class="spin-legend-item" style="color:#666;">😊 ကျေးဇူးတင်ပါသည် (x3)</div>
-                    </div>
                 </div>
             </div>
 
@@ -1163,6 +1132,21 @@
     const API_URL = "https://data-seller-7pfm.onrender.com";
     const CLIENT_OCR_KEY = "K8909142741377488957";
 
+    // Spin Wheel (10 Slots) အတိအကျ:
+    // 100ks / 300ks / Thank U 😄 / 50ks / ကြိုက်နှစ်သက်ရာ 1Gလက်ဆောင် / Thank U😃 / 500ks / 150ks / 500ks / Thank U😃
+    const WHEEL_SLOTS = [
+        { id: 0, label: "100ks", color: "#1e88e5", textColor: "#ffffff" },
+        { id: 1, label: "300ks", color: "#fb8c00", textColor: "#ffffff" },
+        { id: 2, label: "Thank U 😄", color: "#78909c", textColor: "#ffffff" },
+        { id: 3, label: "50ks", color: "#43a047", textColor: "#ffffff" },
+        { id: 4, label: "ကြိုက်နှစ်သက်ရာ\n1Gလက်ဆောင်", color: "#8e24aa", textColor: "#ffffff" },
+        { id: 5, label: "Thank U😃", color: "#90a4ae", textColor: "#ffffff" },
+        { id: 6, label: "500ks", color: "#e53935", textColor: "#ffffff" },
+        { id: 7, label: "150ks", color: "#00897b", textColor: "#ffffff" },
+        { id: 8, label: "500ks", color: "#d81b60", textColor: "#ffffff" },
+        { id: 9, label: "Thank U😃", color: "#607d8b", textColor: "#ffffff" }
+    ];
+
     let packages = {};
     const heroes = [
         "Aamon", "Akai", "Aldous", "Alice", "Alpha", "Alucard", "Angela", "Argus", "Arlott", "Atlas", 
@@ -1189,7 +1173,7 @@
     let autoRefreshTimer = null;
     let allHistoryItems = [];
     let historyFilter = 'all';
-    let wheelRotationDeg = 0;
+    let wheelAngleRad = 0;
     let isSpinning = false;
     let dismissedAlertText = "";
 
@@ -1206,7 +1190,55 @@
             document.getElementById('auth-pass').value = savedPass;
             document.getElementById('remember-me').checked = true;
         }
+        drawSpinWheel(0);
     });
+
+    function drawSpinWheel(rotationRad) {
+        const canvas = document.getElementById('spin-wheel-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const radius = cx - 8;
+        const numSlots = WHEEL_SLOTS.length;
+        const arc = (2 * Math.PI) / numSlots;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < numSlots; i++) {
+            const slot = WHEEL_SLOTS[i];
+            const startAngle = rotationRad + i * arc - Math.PI / 2;
+            const endAngle = startAngle + arc;
+
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, radius, startAngle, endAngle);
+            ctx.closePath();
+            ctx.fillStyle = slot.color;
+            ctx.fill();
+
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = "#ffffff";
+            ctx.stroke();
+
+            ctx.save();
+            ctx.translate(cx, cy);
+            ctx.rotate(startAngle + arc / 2);
+            ctx.textAlign = "right";
+            ctx.fillStyle = slot.textColor;
+
+            const lines = slot.label.split("\n");
+            if (lines.length > 1) {
+                ctx.font = "bold 20px sans-serif";
+                ctx.fillText(lines[0], radius - 22, -6);
+                ctx.fillText(lines[1], radius - 22, 18);
+            } else {
+                ctx.font = "bold 24px sans-serif";
+                ctx.fillText(slot.label, radius - 24, 8);
+            }
+            ctx.restore();
+        }
+    }
 
     function togglePasswordVisibility(inputId, iconEl) {
         const inp = document.getElementById(inputId);
@@ -1306,7 +1338,6 @@
                 const cleanText = rawText.replace(/,/g, "");
                 const lowerText = cleanText.toLowerCase();
 
-                // Extract Transaction ID (last 6 digits, ignoring 09xxxxxxxxx phone numbers)
                 const labeledTid = lowerText.match(/(?:transaction\s*id|trans\s*id|txn\s*id|ref(?:erence)?\s*(?:no|id)?|လုပ်ငန်းစဉ်အမှတ်)[:.\s#-]*(\d{6,25})/);
                 const allNums = cleanText.match(/\d{6,25}/g) || [];
                 const nonPhones = allNums.filter(t => !(t.startsWith("09") && t.length >= 9 && t.length <= 11));
@@ -1320,7 +1351,6 @@
                     document.getElementById('topup-tid').value = fullTid.slice(-6);
                 }
 
-                // Extract Amount
                 const amtMatch = lowerText.match(/(?:amount|ပမာဏ|transferred)?[:\s-]*(\d{3,9})(?:\.00)?\s*(?:ks|mmk|kyat|ကျပ်)/);
                 if (amtMatch && amtMatch[1]) {
                     document.getElementById('topup-amount').value = parseInt(amtMatch[1], 10);
@@ -1361,6 +1391,7 @@
         const activeNav = document.getElementById(`nav-${pageName}`);
         if (activeNav) activeNav.classList.add('active');
 
+        if (pageName === 'rewards') drawSpinWheel(wheelAngleRad);
         if (pageName === 'mlbb') fetchLiveMatches();
         if (pageName === 'history' || pageName === 'share' || pageName === 'rewards') syncUserData();
     }
@@ -1494,7 +1525,6 @@
             document.getElementById('quick-checkin-sub').innerText = `Day ${streak}/7 (${pts}/500 Pts)`;
             document.getElementById('quick-spin-sub').innerText = `Tickets: ${tickets} ကဒ် (${tickets > 0 ? 'ယခုလှည့်မည်!' : '50k+ သွင်းရန်'})`;
 
-            // Update Rewards Page UI
             document.getElementById('ci-points-display').innerText = pts;
             document.getElementById('ci-streak-display').innerText = streak;
             document.getElementById('spin-tickets-display').innerText = tickets;
@@ -1517,7 +1547,6 @@
                 ciBtn.style.background = "#28a745";
             }
 
-            // Free 1GB Voucher Banner in Shop
             const vBox = document.getElementById('voucher-use-banner');
             if (free1gb > 0) {
                 vBox.classList.remove('hidden');
@@ -1527,7 +1556,6 @@
                 document.getElementById('use-free-1gb-checkbox').checked = false;
             }
 
-            // Saved Numbers Chips
             const savedNums = data.saved_numbers || [];
             const savedWrap = document.getElementById('saved-numbers-wrapper');
             const savedList = document.getElementById('saved-numbers-list');
@@ -1538,10 +1566,8 @@
                 savedWrap.classList.add('hidden');
             }
 
-            // Late Invite Code Box (within 24h)
             document.getElementById('late-invite-box').classList.toggle('hidden', !data.can_bind_invite);
 
-            // In-App Latest Alert
             if (data.latest_alert && data.latest_alert !== dismissedAlertText) {
                 document.getElementById('inapp-alert-text').innerText = data.latest_alert;
                 document.getElementById('inapp-alert-box').classList.remove('hidden');
@@ -1563,7 +1589,7 @@
         else if (num.startsWith('099')) selectOperator('u9');
     }
 
-    // ==================== DAILY CHECK-IN & SPIN WHEEL ====================
+    // ==================== DAILY CHECK-IN & 2.0s MULTI-STAGE SPIN WHEEL ====================
     async function submitDailyCheckin() {
         const btn = document.getElementById('checkin-btn');
         btn.innerText = "လုပ်ဆောင်နေပါသည်...";
@@ -1579,6 +1605,35 @@
         } catch (e) {
             alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
         }
+    }
+
+    // 2.0 sec Multi-Stage Deceleration:
+    // 0.0s - 0.8s: Fast (1.0x)
+    // 0.8s - 1.6s: Gradual slow down (1.0x -> 0.3x)
+    // 1.6s - 1.8s: 0.3x speed
+    // 1.8s - 2.0s: 0.2x speed until exact stop
+    function getSpinProgressAtTime(tMs) {
+        if (tMs <= 0) return 0;
+        if (tMs >= 2000) return 1;
+
+        const d1 = 0.80; // 0.0s - 0.8s at 1.0x
+        const d2 = 0.52; // 0.8s - 1.6s avg 0.65x
+        const d3 = 0.06; // 1.6s - 1.8s at 0.3x
+        const d4 = 0.04; // 1.8s - 2.0s at 0.2x
+        const totalD = d1 + d2 + d3 + d4; // 1.42
+
+        let raw = 0;
+        if (tMs <= 800) {
+            raw = (tMs / 1000) * 1.0;
+        } else if (tMs <= 1600) {
+            const u = (tMs - 800) / 800;
+            raw = d1 + (0.8 * (1.0 * u - 0.35 * u * u));
+        } else if (tMs <= 1800) {
+            raw = d1 + d2 + ((tMs - 1600) / 1000) * 0.3;
+        } else {
+            raw = d1 + d2 + d3 + ((tMs - 1800) / 1000) * 0.2;
+        }
+        return Math.min(1, raw / totalD);
     }
 
     async function triggerSpinWheel() {
@@ -1604,23 +1659,42 @@
                 return alert(data.msg);
             }
 
-            // Calculate landing angle for slot_id (0..9, each 36 deg)
             const slotId = data.slot_id || 0;
-            const targetAngle = 360 - (slotId * 36 + 18);
-            const currentMod = wheelRotationDeg % 360;
-            const delta = (targetAngle - currentMod + 360) % 360;
-            wheelRotationDeg += (1800 + delta);
+            const numSlots = WHEEL_SLOTS.length;
+            const arc = (2 * Math.PI) / numSlots;
 
-            const disc = document.getElementById('spin-wheel-disc');
-            disc.style.transform = `rotate(${wheelRotationDeg}deg)`;
+            // ကျပန်း နေရာကွဲပြားစေရန် အကွက်အတွင်း ကျပန်း Offset နှင့် ကျပန်း အပတ်ရေ (3 မှ 5 ပတ်) ထည့်မည်
+            const randomJitter = (Math.random() * 0.5 - 0.25) * arc;
+            const targetMod = ((2 * Math.PI) - (slotId + 0.5) * arc + randomJitter + 4 * Math.PI) % (2 * Math.PI);
+            const currentMod = ((wheelAngleRad % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+            const deltaMod = (targetMod - currentMod + 2 * Math.PI) % (2 * Math.PI);
 
-            setTimeout(() => {
-                isSpinning = false;
-                resBanner.innerText = data.msg;
-                resBanner.classList.remove('hidden');
-                alert(data.msg);
-                syncUserData();
-            }, 4000);
+            const extraSpins = (3 + Math.floor(Math.random() * 3)) * 2 * Math.PI;
+            const startRad = wheelAngleRad;
+            const totalDeltaRad = extraSpins + deltaMod;
+            const startTime = performance.now();
+            const durationMs = 2000;
+
+            function animateFrame(now) {
+                const elapsed = now - startTime;
+                const progress = getSpinProgressAtTime(elapsed);
+                wheelAngleRad = startRad + totalDeltaRad * progress;
+                drawSpinWheel(wheelAngleRad);
+
+                if (elapsed < durationMs) {
+                    requestAnimationFrame(animateFrame);
+                } else {
+                    wheelAngleRad = startRad + totalDeltaRad;
+                    drawSpinWheel(wheelAngleRad);
+                    isSpinning = false;
+                    resBanner.innerText = data.msg;
+                    resBanner.classList.remove('hidden');
+                    alert(data.msg);
+                    syncUserData();
+                }
+            }
+
+            requestAnimationFrame(animateFrame);
         } catch (e) {
             isSpinning = false;
             alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
@@ -1793,7 +1867,7 @@
         if (currentOperator === 'u9' && !targetPhone.startsWith("099")) return alert("⚠️ U9 အတွက် 099 ဖြင့်စသော ဖုန်းနံပါတ်ကိုသာ ထည့်သွင်းပါ။");
 
         const useFree1GB = document.getElementById('use-free-1gb-checkbox').checked;
-        const displayPrice = useFree1GB ? "0 Ks (🎁 1GB လက်ဆောင် Voucher အသုံးပြုမည်)" : `${price.toLocaleString()} Ks`;
+        const displayPrice = useFree1GB ? "0 Ks (🎁 1Gလက်ဆောင် Voucher အသုံးပြုမည်)" : `${price.toLocaleString()} Ks`;
 
         if (!confirm(`ဖုန်းနံပါတ်: ${targetPhone}\nအမျိုးအစား: ${pkgName}\nကျသင့်ငွေ: ${displayPrice}\n\nသေချာပါသလား?`)) return;
 
