@@ -37,6 +37,8 @@ mlbb_bot = telebot.TeleBot(MLBB_BOT_TOKEN, threaded=False)
 app = Flask(__name__)
 CORS(app)
 
+sys_random = random.SystemRandom()
+
 DEFAULT_PACKAGES = {
     # Any Bill Package (1K = 980 Ks)
     "anyb1": {"cat": "any_bill", "name": "1,000 Ks ဖုန်းဘေလ် (All Operators)", "price": 980, "provider": "Any Bill", "order": 0},
@@ -95,21 +97,22 @@ APP_MAP = {
 DEFAULT_POPUP = {
     "enabled": True,
     "title": "📢 အသိပေး ကြော်ငြာချက်",
-    "body": "Easy Data & MLBB Arena မှ ကြိုဆိုပါတယ်!\n\n✅ 24 နာရီ Data, U9 & Any Bill (1K = 980 Ks) ဝယ်ယူနိုင်ပါပြီ။\n✅ နေ့စဉ် 7 ရက်ဝင်နှိပ်ရုံဖြင့် 100 Points ရရှိပြီး 500 Points ပြည့်ပါက Wallet ထဲ 500 Ks Auto ဝင်ပါမည်။\n✅ ငွေသွင်း 50,000 Ks မှစ၍ Spin Ticket များရရှိပြီး ငွေသားဆုမဲနှင့် ကြိုက်နှစ်သက်ရာ 1GB လက်ဆောင်များ ကံစမ်းနိုင်ပါပြီ။"
+    "body": "Easy Data & MLBB Arena မှ ကြိုဆိုပါတယ်!\n\n✅ 24 နာရီ Data, U9 & Any Bill (1K = 980 Ks) ဝယ်ယူနိုင်ပါပြီ။\n✅ နေ့စဉ် 7 ရက်ဝင်နှိပ်ရုံဖြင့် 100 Points ရရှိပြီး 500 Points ပြည့်ပါက Wallet ထဲ 500 Ks Auto ဝင်ပါမည်။\n✅ ငွေသွင်း 50,000 Ks မှစ၍ Spin Ticket များရရှိပြီး ငွေသားဆုမဲနှင့် ကြိုက်နှစ်သက်ရာ 1G လက်ဆောင်များ ကံစမ်းနိုင်ပါပြီ။"
 }
 
-# Spin Wheel (10 Slots): 50, 100, 150, 300, 500, 1000 Ks + ကြိုက်နှစ်သက်ရာ 1GB လက်ဆောင် + ကျေးဇူးတင်ပါသည် (၃ ခါ)
+# Spin Wheel (10 Slots) အတိအကျ:
+# 100ks / 300ks / Thank U 😄 / 50ks / ကြိုက်နှစ်သက်ရာ 1Gလက်ဆောင် / Thank U😃 / 500ks / 150ks / 500ks / Thank U😃
 SPIN_SLOTS = [
-    {"id": 0, "type": "cash", "value": 50, "label": "50 Ks", "weight": 20},
-    {"id": 1, "type": "cash", "value": 100, "label": "100 Ks", "weight": 15},
-    {"id": 2, "type": "cash", "value": 150, "label": "150 Ks", "weight": 10},
-    {"id": 3, "type": "cash", "value": 300, "label": "300 Ks", "weight": 6},
-    {"id": 4, "type": "cash", "value": 500, "label": "500 Ks", "weight": 3},
-    {"id": 5, "type": "cash", "value": 1000, "label": "1,000 Ks", "weight": 1},
-    {"id": 6, "type": "free_1gb", "value": 1, "label": "ကြိုက်နှစ်သက်ရာ 1GB လက်ဆောင်", "weight": 2},
-    {"id": 7, "type": "thanks", "value": 0, "label": "ကျေးဇူးတင်ပါသည်", "weight": 15},
-    {"id": 8, "type": "thanks", "value": 0, "label": "ကျေးဇူးတင်ပါသည်", "weight": 14},
-    {"id": 9, "type": "thanks", "value": 0, "label": "ကျေးဇူးတင်ပါသည်", "weight": 14},
+    {"id": 0, "type": "cash", "value": 100, "label": "100ks", "weight": 15},
+    {"id": 1, "type": "cash", "value": 300, "label": "300ks", "weight": 7},
+    {"id": 2, "type": "thanks", "value": 0, "label": "Thank U 😄", "weight": 16},
+    {"id": 3, "type": "cash", "value": 50, "label": "50ks", "weight": 20},
+    {"id": 4, "type": "free_1gb", "value": 1, "label": "ကြိုက်နှစ်သက်ရာ 1Gလက်ဆောင်", "weight": 3},
+    {"id": 5, "type": "thanks", "value": 0, "label": "Thank U😃", "weight": 14},
+    {"id": 6, "type": "cash", "value": 500, "label": "500ks", "weight": 2},
+    {"id": 7, "type": "cash", "value": 150, "label": "150ks", "weight": 10},
+    {"id": 8, "type": "cash", "value": 500, "label": "500ks", "weight": 2},
+    {"id": 9, "type": "thanks", "value": 0, "label": "Thank U😃", "weight": 11},
 ]
 
 def get_mm_now():
@@ -141,7 +144,7 @@ def calculate_spin_tickets_for_topup(amount):
 def generate_random_invite_code():
     chars = string.ascii_uppercase + string.digits
     while True:
-        code = "ED" + "".join(random.choices(chars, k=6))
+        code = "ED" + "".join(sys_random.choices(chars, k=6))
         check = requests.get(f"{FIREBASE_URL}/invite_codes/{code}.json").json()
         if not check:
             return code
@@ -388,12 +391,6 @@ def format_user_history_for_admin(phone, filter_mode="all"):
 
 # ================= OCR.SPACE RECEIPT VERIFICATION (WITH AUTO-FILL TID) =================
 def verify_receipt_with_ocr_space(image_bytes, filename, expected_amount, expected_tid_last6=""):
-    """
-    ပြေစာပုံ (Screenshot) ကို OCR.space Engine 2 ဖြင့် စာသားများ ဖတ်ထုတ်ပြီး
-    - expected_tid_last6 ပါလာပါက ၎င်းနှင့် တိုက်စစ်မည်
-    - အလွတ်ထားခဲ့ပါက ပြေစာပုံထဲမှ Transaction ID နောက်ဆုံး ၆ လုံးကို Auto ဆွဲထုတ်ပေးမည်
-    Return: (is_ok, reason_msg, extracted_last6, info_dict)
-    """
     if not OCR_SPACE_API_KEY:
         return False, "No OCR API Key", expected_tid_last6, None
 
@@ -441,7 +438,6 @@ def verify_receipt_with_ocr_space(image_bytes, filename, expected_amount, expect
 
     digits_only_stream = re.sub(r"\D", "", clean_text)
 
-    # Transaction ID ရှာဖွေခြင်း (ဖုန်းနံပါတ် 09xxxxxxxxx များကို ဖယ်ထုတ်ပြီး ID အမှန်ကို ဦးစားပေးရှာမည်)
     labeled_tid = re.search(
         r"(?:transaction\s*id|trans\s*id|txn\s*id|ref(?:erence)?\s*(?:no|id)?|လုပ်ငန်းစဉ်အမှတ်)[:.\s#-]*(\d{6,25})",
         lower_text
@@ -453,7 +449,6 @@ def verify_receipt_with_ocr_space(image_bytes, filename, expected_amount, expect
     if labeled_tid:
         detected_full_tid = labeled_tid.group(1)
     elif non_phone_tokens:
-        # အရှည်ဆုံး ID ဂဏန်းတွဲကို ရွေးမည်
         detected_full_tid = max(non_phone_tokens, key=len)
     elif all_num_tokens:
         detected_full_tid = all_num_tokens[-1]
@@ -462,19 +457,16 @@ def verify_receipt_with_ocr_space(image_bytes, filename, expected_amount, expect
 
     tid_str = str(expected_tid_last6 or "").strip()
     if tid_str:
-        # User က ID ရိုက်ထည့်ထားလျှင် တိုက်စစ်မည်
         tid_matched = any(tok.endswith(tid_str) for tok in all_num_tokens) or (tid_str in digits_only_stream)
         if not tid_matched:
             found_ids = ", ".join(non_phone_tokens[-3:]) if non_phone_tokens else "မတွေ့"
             return False, f"ID နောက်ဆုံး ၆ လုံး (#{tid_str}) မကိုက်ညီပါ (ပုံထဲတွင်: {found_ids})", tid_str, {"raw": parsed_text[:200]}
         final_last6 = tid_str
     else:
-        # User က ID မရိုက်ထည့်ခဲ့လျှင် Auto ဆွဲထုတ်ပေးမည်
         if not detected_last6 or len(detected_last6) < 6:
             return False, "ပြေစာပုံထဲမှ Transaction ID ကို Auto ဖတ်မရပါ (ID ၆ လုံး ရိုက်ထည့်၍ ထပ်တင်ပါ)", "", {"raw": parsed_text[:200]}
         final_last6 = detected_last6
 
-    # ငွေပမာဏ စစ်ဆေးခြင်း
     exp_amt = int(expected_amount)
     amt_candidates = set()
     for m in re.findall(r"(?:^|[^\d])(\d{3,9})(?:\.00)?\s*(?:ks|mmk|kyat)?", lower_text):
@@ -486,7 +478,6 @@ def verify_receipt_with_ocr_space(image_bytes, filename, expected_amount, expect
     if exp_amt not in amt_candidates:
         return False, f"ငွေပမာဏ ({exp_amt:,} Ks) နှင့် ပုံထဲမှ ပမာဏ မကိုက်ညီပါ", final_last6, {"raw": parsed_text[:200]}
 
-    # လက်ခံသူ (Htet Wai Yan သို့မဟုတ် 09688022655) စစ်ဆေးခြင်း
     compact_alpha = re.sub(r"[^a-z]", "", lower_text)
     name_matched = any(n.replace(" ", "") in compact_alpha for n in MERCHANT_NAMES)
     phone_matched = any(p in digits_only_stream for p in MERCHANT_PHONES)
@@ -535,7 +526,6 @@ def parse_mm_payment_sms(text):
     return None, None
 
 def apply_referral_bonus_if_eligible(user_phone, user, amount):
-    """ပထမဆုံး ငွေသွင်း 10,000 Ks နှင့်အထက် ဖြစ်ပါက မိတ်ဆက်သူကို 1,000 Ks Auto ပေးမည်"""
     bonus_note = ""
     if user and user.get("referred_by") and not user.get("ref_bonus_paid") and amount >= 10000:
         ref_phone = user.get("referred_by")
@@ -562,7 +552,6 @@ def apply_referral_bonus_if_eligible(user_phone, user, amount):
     return bonus_note
 
 def grant_topup_tickets_if_eligible(user_phone, user, amount):
-    """50,000 -> 1 ကဒ် | 100,000 -> 2 ကဒ် | 200,000+ -> 5 ကဒ်"""
     earned_tickets = calculate_spin_tickets_for_topup(amount)
     if earned_tickets > 0 and user:
         cur_tickets = int(user.get("spin_tickets", 0))
@@ -617,7 +606,7 @@ def process_incoming_payment_notification(sender, message):
 # ================= WEB, DOWNLOAD & OTA UI ROUTES =================
 @app.route('/', methods=['GET'])
 def index():
-    return "Easy Data 24Hr, U9, Any Bill, OCR Auto-TID, 7-Day Check-in & 10-Slot Spin Wheel Server V30 is Running!", 200
+    return "Easy Data 24Hr, U9, Any Bill, OCR Auto-TID, 7-Day Check-in & Custom 10-Slot Spin Wheel Server V32 is Running!", 200
 
 @app.route('/app', methods=['GET'])
 def serve_app_ui():
@@ -831,7 +820,6 @@ def daily_checkin():
         return jsonify({"status": "error", "msg": "⚠️ ယနေ့အတွက် Daily Check-in ဝင်ရောက်ပြီးသား ဖြစ်ပါသည်။ မနက်ဖြန်မှ ထပ်မံဝင်ရောက်ပါ။"})
 
     prev_streak = int(user.get("checkin_streak", 0))
-    # ရက်ဆက်တိုက် ဝင်ပါက streak တိုးမည်၊ ရက်ပြတ်သွားပါက Day 1 ပြန်စမည်
     if last_ci == yesterday_iso:
         new_streak = prev_streak + 1
     else:
@@ -848,7 +836,7 @@ def daily_checkin():
     if new_streak >= 7:
         earned_pts = 100
         cur_points += 100
-        new_streak = 0  # ၇ ရက်ပြည့်ပြီး နောက်တစ်ပတ်အတွက် ပြန်စမည်
+        new_streak = 0
         msg = f"🎉 ၇ ရက်ဆက်တိုက် Check-in ပြည့်မြောက်၍ 100 Points ရရှိပါပြီ! (လက်ရှိ Points: {cur_points})"
 
         if cur_points >= 500:
@@ -883,7 +871,7 @@ def daily_checkin():
         "converted_ks": converted_ks
     })
 
-# ================= SPIN WHEEL (10 SLOTS: CASH + ကြိုက်နှစ်သက်ရာ 1GB လက်ဆောင် + ကျေးဇူးတင်ပါသည် x3) =================
+# ================= SPIN WHEEL (TRUE RANDOM SELECTION USING SYSTEM ENTROPY) =================
 @app.route('/spin_wheel', methods=['POST'])
 def spin_wheel():
     data = request.json or {}
@@ -896,8 +884,16 @@ def spin_wheel():
     if tickets <= 0:
         return jsonify({"status": "error", "msg": "⚠️ Spin Ticket မရှိသေးပါ။ တစ်ကြိမ်တည်း 50,000 Ks နှင့်အထက် ငွေသွင်းပြီး Ticket ရယူပါ။"})
 
-    weights = [s["weight"] for s in SPIN_SLOTS]
-    chosen = random.choices(SPIN_SLOTS, weights=weights, k=1)[0]
+    # os.urandom (SystemRandom) ဖြင့် အချိန်မရွေး ကျပန်း (True Random) ရွေးချယ်မည်
+    total_weight = sum(s["weight"] for s in SPIN_SLOTS)
+    r = sys_random.uniform(0, total_weight)
+    upto = 0
+    chosen = SPIN_SLOTS[0]
+    for s in SPIN_SLOTS:
+        if upto + s["weight"] >= r:
+            chosen = s
+            break
+        upto += s["weight"]
 
     new_tickets = tickets - 1
     cur_bal = int(user.get("balance", 0))
@@ -922,17 +918,17 @@ def spin_wheel():
         cur_vouchers += 1
         add_history(phone, f"spin_1gb_{ts}", {
             "type": "topup",
-            "title": "🎁 Spin Wheel ဆုမဲ (ကြိုက်နှစ်သက်ရာ 1GB လက်ဆောင်)",
+            "title": "🎁 Spin Wheel ဆုမဲ (ကြိုက်နှစ်သက်ရာ 1Gလက်ဆောင်)",
             "amount": 0,
-            "status": "✅ 1GB Voucher ရရှိပြီး",
+            "status": "✅ 1G Voucher ရရှိပြီး",
             "time": get_mm_time(),
             "timestamp": ts
         })
-        set_user_alert(phone, "🎁 Spin Wheel မှ 'ကြိုက်နှစ်သက်ရာ 1GB လက်ဆောင်' ဆုမဲပေါက်ပါပြီ! 1GB Data ဝယ်ယူရာတွင် အခမဲ့ အသုံးပြုနိုင်ပါသည်။")
-        result_msg = "🎁 ဂုဏ်ယူပါတယ်! 'ကြိုက်နှစ်သက်ရာ 1GB လက်ဆောင်' ဆုမဲပေါက်ပါပြီ! 1GB Data ဝယ်ယူရာတွင် အခမဲ့ (0 Ks) ဖြင့် အသုံးပြုနိုင်ပါပြီ။"
+        set_user_alert(phone, "🎁 Spin Wheel မှ 'ကြိုက်နှစ်သက်ရာ 1Gလက်ဆောင်' ဆုမဲပေါက်ပါပြီ! 1GB Data ဝယ်ယူရာတွင် အခမဲ့ အသုံးပြုနိုင်ပါသည်။")
+        result_msg = "🎁 ဂုဏ်ယူပါတယ်! 'ကြိုက်နှစ်သက်ရာ 1Gလက်ဆောင်' ဆုမဲပေါက်ပါပြီ! 1GB Data ဝယ်ယူရာတွင် အခမဲ့ (0 Ks) ဖြင့် အသုံးပြုနိုင်ပါပြီ။"
 
     else:
-        result_msg = "😊 ကျေးဇူးတင်ပါသည်! နောက်တစ်ကြိမ် ထပ်မံကံစမ်းကြည့်ပါဗျ။"
+        result_msg = f"😊 {chosen['label']}! နောက်တစ်ကြိမ် ထပ်မံကံစမ်းကြည့်ပါဗျ။"
 
     save_user(phone, {
         "spin_tickets": new_tickets,
@@ -1010,7 +1006,6 @@ def upload_receipt():
 
     user = get_user(user_phone)
 
-    # ၁။ OCR.space ဖြင့် စစ်ဆေးခြင်း (ID မထည့်ထားပါက Auto ဆွဲထုတ်ပေးမည်)
     ocr_ok, ocr_reason, resolved_last6, ocr_data = verify_receipt_with_ocr_space(img_bytes, img_filename, amount, input_last6)
 
     clean_tid = resolved_last6 or input_last6 or f"m{int(time.time()) % 1000000:06d}"
@@ -1019,7 +1014,6 @@ def upload_receipt():
     if tid_check:
         return jsonify({"status": "error", "msg": f"⚠️ ဤပြေစာ (#{clean_tid}) ကို အသုံးပြုပြီးသား ဖြစ်နေပါသည်!"})
 
-    # ၂။ OCR မှန်ကန်ကြောင်း အတည်ပြုနိုင်ပါက (သို့မဟုတ်) verified_sms ရှိပါက Auto ငွေထည့်ပေးမည်
     verified = requests.get(f"{FIREBASE_URL}/verified_sms/{clean_tid}.json").json()
     sms_ok = bool(verified and isinstance(verified, dict) and int(verified.get("amount", 0)) == amount)
 
@@ -1081,7 +1075,6 @@ def upload_receipt():
             "auto_verified": True
         })
 
-    # ၃။ OCR စစ်ဆေးရာတွင် မကိုက်ညီပါက Manual Admin စစ်ရန် ပို့ပေးမည်
     requests.put(f"{FIREBASE_URL}/used_tids/{clean_tid}.json", json={
         "user": user_phone,
         "amount": amount,
@@ -1287,7 +1280,7 @@ def withdraw_money():
 
     return jsonify({"status": "success", "msg": "✅ ငွေထုတ်ယူရန် တင်ပြီးပါပြီ! Admin မှ မကြာမီ လွှဲပေးပါမည်။"})
 
-# ================= 4. DATA / U9 / PLAN / ANY BILL ဝယ်ယူခြင်း (SUPPORTS FREE 1GB VOUCHER) =================
+# ================= 4. DATA / U9 / PLAN / ANY BILL ဝယ်ယူခြင်း (SUPPORTS FREE 1G VOUCHER) =================
 @app.route('/buy_package', methods=['POST'])
 def buy_package():
     data = request.json
@@ -1314,22 +1307,20 @@ def buy_package():
     voucher_used_note = ""
 
     if use_free_1gb:
-        # 1GB / 870MB Data Package များတွင်သာ အခမဲ့ Voucher သုံးခွင့်ပြုမည်
         is_1gb_pkg = any(k in pkg_name.lower() for k in ["1gb", "1g", "870mb"]) and "ဖုန်းဘေလ်" not in pkg_name and "min" not in pkg_name.lower() and "15gb" not in pkg_name.lower() and "120gb" not in pkg_name.lower() and "135gb" not in pkg_name.lower()
         if cur_vouchers <= 0:
-            return jsonify({"status": "error", "msg": "⚠️ 1GB လက်ဆောင် Voucher မရှိပါ။"})
+            return jsonify({"status": "error", "msg": "⚠️ 1G လက်ဆောင် Voucher မရှိပါ။"})
         if not is_1gb_pkg:
-            return jsonify({"status": "error", "msg": "⚠️ 1GB လက်ဆောင် Voucher ကို 1GB Data Package များတွင်သာ အသုံးပြုနိုင်ပါသည်။"})
+            return jsonify({"status": "error", "msg": "⚠️ 1G လက်ဆောင် Voucher ကို 1GB Data Package များတွင်သာ အသုံးပြုနိုင်ပါသည်။"})
 
         charged_price = 0
         save_user(user_phone, {"free_1gb_vouchers": cur_vouchers - 1})
-        voucher_used_note = "🎁 [1GB လက်ဆောင် Voucher] "
+        voucher_used_note = "🎁 [1G လက်ဆောင် Voucher] "
     else:
         if current_bal < price:
             return jsonify({"status": "error", "type": "low_balance", "msg": "သင့်အကောင့်ထဲတွင် လက်ကျန်ငွေ မလုံလောက်ပါ။"})
         save_user(user_phone, {"balance": current_bal - price})
 
-    # မကြာခဏ ဝယ်ယူသော ဖုန်းနံပါတ်ကို မှတ်သားထားမည်
     remember_saved_number(user_phone, get_user(user_phone), target_phone)
 
     ts = int(time.time())
@@ -1540,7 +1531,7 @@ def handle_data_commands(message):
 
     if cmd in ['/start', '/help']:
         help_text = (
-            "🛠 Data & Exchange Admin Bot (V30 - OCR Auto-TID + Spin & Check-in)\n\n"
+            "🛠 Data & Exchange Admin Bot (V32 - Custom 10-Slot True Random Spin)\n\n"
             "📊 နေ့စဉ် အရှုံး/အမြတ် စာရင်းချုပ်ကြည့်ရန်:\n"
             "/report (ယနေ့စာရင်း) | /report 05/12/2026\n\n"
             "📢 App အဝင် ကြော်ငြာ Popup ပြင်ရန်:\n"
@@ -1703,7 +1694,7 @@ def handle_data_commands(message):
                 f"🎁 Invite Code: <code>{inv}</code>\n"
                 f"💰 Bal: <b>{user.get('balance', 0):,} Ks</b>\n"
                 f"⭐ Points: <b>{user.get('points', 0)}</b> (Day {user.get('checkin_streak', 0)}/7)\n"
-                f"🎟 Spin Tickets: <b>{user.get('spin_tickets', 0)}</b> | 🎁 1GB Vouchers: <b>{user.get('free_1gb_vouchers', 0)}</b>\n\n"
+                f"🎟 Spin Tickets: <b>{user.get('spin_tickets', 0)}</b> | 🎁 1G Vouchers: <b>{user.get('free_1gb_vouchers', 0)}</b>\n\n"
                 f"📜 မှတ်တမ်းစစ်ရန်: <code>/history {phone}</code>"
             )
             data_bot.reply_to(message, msg, parse_mode="HTML")
