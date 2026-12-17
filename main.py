@@ -21,7 +21,7 @@ MLBB_BOT_TOKEN = os.environ.get("MLBB_BOT_TOKEN", "")
 MLBB_ADMIN_ID = os.environ.get("MLBB_ADMIN_ID", "7102568821")
 
 FIREBASE_URL = "https://dataseller-e4c0e-default-rtdb.firebaseio.com"
-WEB_URL = os.environ.get("WEB_URL", "https://data-seller-1.onrender.com")
+WEB_URL = os.environ.get("WEB_URL", "https://data-seller-7pfm.onrender.com")
 APK_DIRECT_URL = "https://github.com/chittel59810-commits/Data-Seller/releases/download/v1.0/Easy.Data.apk"
 
 # OCR.space Receipt Verification & Merchant Receiver Config
