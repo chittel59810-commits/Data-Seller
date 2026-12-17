@@ -5,525 +5,183 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Easy Data, Exchange & MLBB Arena</title>
     <style>
-        * { box-sizing: border-box; font-family: sans-serif; }
-        body { margin: 0; background: #e9ecef; color: #333; }
-        .container { max-width: 420px; margin: 0 auto; background: #f4f6f9; min-height: 100vh; padding-bottom: 85px; box-shadow: 0 0 15px rgba(0,0,0,0.1); position: relative; }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { margin: 0; background: #e9ecef; color: #212529; }
+        .container { max-width: 420px; margin: 0 auto; background: #f5f7fa; min-height: 100vh; padding-bottom: 80px; box-shadow: 0 0 18px rgba(0,0,0,0.08); position: relative; }
         
-        .notice-bar { background: linear-gradient(90deg, #ff6b00, #e63946); color: #ffffff; padding: 9px 0; font-size: 13px; font-weight: bold; overflow: hidden; white-space: nowrap; }
-        .inner-pad { padding: 14px; }
-        h2, h3, h4 { text-align: center; color: #1a73e8; margin: 8px 0; }
+        .notice-bar { background: linear-gradient(90deg, #ff6b00, #e63946); color: #fff; padding: 7px 0; font-size: 12.5px; font-weight: bold; overflow: hidden; white-space: nowrap; }
+        .inner-pad { padding: 12px; }
+        h2, h3, h4 { margin: 6px 0; }
         
-        input, select, button { width: 100%; padding: 11px; margin: 5px 0; border-radius: 10px; border: 1px solid #ced4da; font-size: 14px; }
-        button { background: #1a73e8; color: white; border: none; font-weight: bold; cursor: pointer; transition: 0.2s; }
-        button:active { transform: scale(0.98); opacity: 0.9; }
+        input, select, button { width: 100%; padding: 11px 12px; margin: 4px 0; border-radius: 10px; border: 1px solid #d0d7de; font-size: 14px; outline: none; }
+        input:focus, select:focus { border-color: #1a73e8; box-shadow: 0 0 0 2px rgba(26,115,232,0.12); }
+        button { background: #1a73e8; color: #fff; border: none; font-weight: bold; cursor: pointer; transition: 0.15s; }
+        button:active { transform: scale(0.98); opacity: 0.92; }
         .btn-secondary { background: #6c757d; }
-        .btn-success { background: #28a745; }
+        .btn-success { background: #198754; }
         .btn-danger { background: #dc3545; }
         .hidden { display: none !important; }
 
-        /* Modern Smart Auth Screen */
-        .auth-wrapper {
-            background: #ffffff;
-            border-radius: 20px;
-            padding: 26px 20px 24px 20px;
-            margin-top: 18px;
-            box-shadow: 0 8px 25px rgba(26, 115, 232, 0.12);
-            border-top: 5px solid #1a73e8;
-        }
-        .auth-back-bar {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #1a73e8;
-            font-weight: bold;
-            font-size: 15px;
-            cursor: pointer;
-            margin-bottom: 14px;
-            padding: 4px 0;
-        }
-        .auth-header-block {
-            border-left: 4px solid #1a73e8;
-            padding-left: 12px;
-            margin-bottom: 22px;
-        }
-        .auth-header-title {
-            font-size: 22px;
-            font-weight: bold;
-            color: #0d47a1;
-            margin: 0 0 4px 0;
-            text-align: left;
-        }
-        .auth-header-sub {
-            font-size: 13.5px;
-            color: #6c757d;
-            margin: 0;
-            text-align: left;
-        }
-        .smart-input-group {
-            display: flex;
-            align-items: center;
-            background: #f8fbff;
-            border: 1.5px solid #d0e1fd;
-            border-radius: 14px;
-            padding: 4px 12px;
-            margin-bottom: 14px;
-            transition: all 0.2s ease;
-        }
-        .smart-input-group:focus-within {
-            border-color: #1a73e8;
-            background: #ffffff;
-            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
-        }
-        .smart-input-icon {
-            font-size: 18px;
-            margin-right: 10px;
-            display: flex;
-            align-items: center;
-        }
-        .smart-input-group input {
-            border: none;
-            background: transparent;
-            padding: 10px 4px;
-            margin: 0;
-            font-size: 14.5px;
-            color: #222;
-            outline: none;
-            flex: 1;
-            width: 100%;
-        }
-        .eye-toggle-btn {
-            font-size: 18px;
-            cursor: pointer;
-            color: #6c757d;
-            padding: 4px 6px;
-            user-select: none;
-        }
-        .auth-options-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin: 4px 0 18px 0;
-            font-size: 13.5px;
-        }
-        .remember-label {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #444;
-            font-weight: bold;
-            cursor: pointer;
-            margin: 0;
-        }
-        .remember-label input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            margin: 0;
-            accent-color: #1a73e8;
-            cursor: pointer;
-        }
-        .smart-submit-btn {
-            background: linear-gradient(135deg, #1a73e8, #0d47a1);
-            color: #ffffff;
-            padding: 14px;
-            border-radius: 14px;
-            font-size: 16px;
-            font-weight: bold;
-            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
-            margin: 0;
-        }
-        .auth-bottom-switch {
-            text-align: center;
-            margin-top: 18px;
-            font-size: 14px;
-            color: #555;
-        }
-        .auth-bottom-switch span {
-            color: #1a73e8;
-            font-weight: bold;
-            cursor: pointer;
-            text-decoration: underline;
-        }
+        /* Auth Screen */
+        .auth-wrapper { background: #fff; border-radius: 18px; padding: 24px 18px; margin-top: 20px; box-shadow: 0 6px 22px rgba(26,115,232,0.1); border-top: 5px solid #1a73e8; }
+        .auth-back-bar { display: flex; align-items: center; gap: 6px; color: #1a73e8; font-weight: bold; font-size: 14px; cursor: pointer; margin-bottom: 12px; }
+        .auth-header-block { border-left: 4px solid #1a73e8; padding-left: 12px; margin-bottom: 20px; }
+        .auth-header-title { font-size: 21px; font-weight: bold; color: #0d47a1; margin: 0 0 3px 0; }
+        .auth-header-sub { font-size: 13px; color: #6c757d; margin: 0; }
+        .smart-input-group { display: flex; align-items: center; background: #f8fbff; border: 1.5px solid #d0e1fd; border-radius: 12px; padding: 2px 10px; margin-bottom: 12px; }
+        .smart-input-group:focus-within { border-color: #1a73e8; background: #fff; }
+        .smart-input-icon { font-size: 17px; margin-right: 8px; }
+        .smart-input-group input { border: none; background: transparent; padding: 10px 4px; margin: 0; flex: 1; }
+        .eye-toggle-btn { font-size: 17px; cursor: pointer; color: #6c757d; padding: 4px; user-select: none; }
+        .auth-options-row { display: flex; justify-content: space-between; align-items: center; margin: 4px 0 16px 0; font-size: 13px; }
+        .remember-label { display: flex; align-items: center; gap: 6px; color: #444; font-weight: 600; cursor: pointer; margin: 0; }
+        .remember-label input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: #1a73e8; }
+        .smart-submit-btn { background: linear-gradient(135deg, #1a73e8, #0d47a1); padding: 13px; border-radius: 12px; font-size: 15.5px; box-shadow: 0 4px 12px rgba(26,115,232,0.28); }
+        .auth-bottom-switch { text-align: center; margin-top: 16px; font-size: 13.5px; color: #555; }
+        .auth-bottom-switch span { color: #1a73e8; font-weight: bold; cursor: pointer; text-decoration: underline; }
+        .forgot-link { color: #dc3545; font-size: 12.5px; text-decoration: underline; cursor: pointer; font-weight: 600; }
 
-        /* Announcement Popup Overlay */
-        .announce-overlay {
-            display: none;
-            position: fixed;
-            z-index: 3000;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.65);
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-        .announce-box {
-            background: #ffffff;
-            width: 100%;
-            max-width: 360px;
-            border-radius: 16px;
-            padding: 20px 18px 18px 18px;
-            position: relative;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
-            border-top: 5px solid #1a73e8;
-            animation: popIn 0.25s ease-out;
-        }
-        @keyframes popIn {
-            from { transform: scale(0.9); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
-        .announce-close-x {
-            position: absolute;
-            top: 10px;
-            right: 12px;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: #f8d7da;
-            color: #dc3545;
-            font-size: 16px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0;
-            margin: 0;
-            border: 1px solid #f5c6cb;
-            cursor: pointer;
-        }
-        .announce-title {
-            color: #0d47a1;
-            font-size: 16.5px;
-            font-weight: bold;
-            margin: 0 32px 10px 0;
-            text-align: left;
-        }
-        .announce-body {
-            font-size: 13.5px;
-            color: #333;
-            line-height: 1.6;
-            white-space: pre-line;
-            background: #f8fbff;
-            padding: 12px;
-            border-radius: 10px;
-            border: 1px solid #e1ecf9;
-            max-height: 280px;
-            overflow-y: auto;
-        }
-
-        /* Bottom Share Sheet Popup */
-        .share-sheet-overlay {
-            display: none;
-            position: fixed;
-            z-index: 3100;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.6);
-            justify-content: center;
-            align-items: flex-end;
-        }
-        .share-sheet-box {
-            background: #ffffff;
-            width: 100%;
-            max-width: 420px;
-            border-radius: 20px 20px 0 0;
-            padding: 18px 16px 24px 16px;
-            box-shadow: 0 -4px 20px rgba(0,0,0,0.2);
-            animation: slideUp 0.25s ease-out;
-        }
-        @keyframes slideUp {
-            from { transform: translateY(100%); }
-            to { transform: translateY(0); }
-        }
-        .share-apps-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            margin: 14px 0;
-        }
-        .share-app-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: #f8f9fa;
-            border: 1px solid #e9ecef;
-            border-radius: 12px;
-            padding: 10px 4px;
-            text-decoration: none;
-            color: #333;
-            font-size: 11.5px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .share-app-icon {
-            font-size: 24px;
-            margin-bottom: 4px;
-        }
-
-        /* Smart Custom Receipt Upload Box */
-        .upload-zone {
-            border: 2px dashed #1a73e8;
-            background: #f8fbff;
-            border-radius: 12px;
-            padding: 16px 12px;
-            text-align: center;
-            cursor: pointer;
-            margin: 8px 0 12px 0;
-            transition: all 0.2s ease;
-            position: relative;
-        }
-        .upload-zone:active { transform: scale(0.99); background: #eef6ff; }
-        .upload-zone.has-file { border-color: #28a745; background: #f2fbf5; }
-        .upload-icon { font-size: 28px; display: block; margin-bottom: 4px; }
-        .upload-title { font-size: 13.5px; font-weight: bold; color: #0d47a1; display: block; }
-        .upload-sub { font-size: 11.5px; color: #6c757d; display: block; margin-top: 2px; }
-        .preview-img { max-width: 100%; max-height: 150px; border-radius: 8px; margin-top: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
-
-        /* Wallet Card */
-        .wallet-card { background: linear-gradient(135deg, #1a73e8, #0d47a1); color: white; padding: 15px; border-radius: 14px; margin-bottom: 10px; box-shadow: 0 4px 10px rgba(26, 115, 232, 0.3); }
-        .wallet-top { display: flex; justify-content: space-between; align-items: center; }
-        .wallet-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-        .w-badge { background: rgba(255,255,255,0.18); padding: 4px 9px; border-radius: 20px; font-size: 11.5px; font-weight: bold; }
+        /* Clean Compact Wallet Card */
+        .wallet-card { background: linear-gradient(135deg, #1a73e8, #0d47a1); color: #fff; padding: 14px; border-radius: 16px; margin-bottom: 10px; box-shadow: 0 4px 14px rgba(26,115,232,0.28); }
+        .wallet-top { display: flex; justify-content: space-between; align-items: flex-start; }
+        .wallet-bal { font-size: 24px; font-weight: 800; margin: 2px 0 0 0; letter-spacing: 0.3px; }
+        .wallet-mini-stats { display: flex; gap: 6px; margin-top: 10px; }
+        .w-pill { flex: 1; background: rgba(255,255,255,0.16); padding: 5px 6px; border-radius: 8px; font-size: 11px; font-weight: 700; text-align: center; white-space: nowrap; }
         .wallet-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-        .wallet-actions button { margin: 0; padding: 8px; font-size: 13px; }
+        .wallet-actions button { margin: 0; padding: 9px; font-size: 13px; border-radius: 10px; }
 
-        /* In-App Latest Alert Banner */
-        .inapp-alert {
-            background: #e8f5e9;
-            color: #1b5e20;
-            border: 1px solid #a5d6a7;
-            border-left: 5px solid #2e7d32;
-            padding: 9px 12px;
-            border-radius: 10px;
-            font-size: 12.5px;
-            font-weight: bold;
-            margin-bottom: 12px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-        }
+        /* Slim In-App Alert */
+        .inapp-alert { background: #e8f5e9; color: #1b5e20; border: 1px solid #a5d6a7; border-left: 4px solid #2e7d32; padding: 8px 10px; border-radius: 10px; font-size: 12px; font-weight: 600; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
-        /* Quick Rewards Bar (Check-in & Spin Wheel) */
-        .rewards-bar {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-        .reward-card-btn {
-            background: #ffffff;
-            border: 1.5px solid #d0e1fd;
-            border-radius: 12px;
-            padding: 10px;
-            text-align: left;
-            color: #222;
-            margin: 0;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-        }
-        .reward-card-btn.spin-highlight {
-            background: linear-gradient(135deg, #fff8e1, #ffecb3);
-            border-color: #ffb300;
-        }
+        /* Section Card */
+        .section-box { background: #fff; padding: 14px; border-radius: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); margin-bottom: 12px; border: 1px solid #edf0f5; }
+        .section-title { font-size: 14.5px; font-weight: 700; color: #0d47a1; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; border-bottom: 1.5px solid #f1f5f9; padding-bottom: 7px; }
 
         /* Saved Numbers Chips */
-        .saved-nums-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin: 6px 0 8px 0;
-        }
-        .saved-chip {
-            background: #eef6ff;
-            color: #0d47a1;
-            border: 1px solid #b8daff;
-            border-radius: 16px;
-            padding: 4px 10px;
-            font-size: 12px;
-            font-weight: bold;
-            cursor: pointer;
-            width: auto;
-            margin: 0;
-        }
+        .saved-nums-row { display: flex; flex-wrap: wrap; gap: 5px; margin: 5px 0 6px 0; }
+        .saved-chip { background: #f0f6ff; color: #0d47a1; border: 1px solid #cfe2ff; border-radius: 16px; padding: 4px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer; width: auto; margin: 0; }
 
-        /* Free 1GB Voucher Banner in Shop */
-        .voucher-use-box {
-            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
-            border: 1.5px solid #2e7d32;
-            border-radius: 10px;
-            padding: 10px 12px;
-            margin-top: 10px;
-            font-size: 12.5px;
-            color: #1b5e20;
-        }
-
-        /* Section Box */
-        .section-box { background: #ffffff; padding: 14px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); margin-bottom: 14px; }
-        .section-title { font-size: 15px; font-weight: bold; color: #0d47a1; border-bottom: 2px solid #eef6ff; padding-bottom: 8px; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+        /* Free 1G Voucher Compact Toggle */
+        .voucher-use-box { background: #e8f5e9; border: 1px solid #81c784; border-radius: 10px; padding: 8px 10px; margin: 8px 0; font-size: 12px; color: #1b5e20; }
 
         /* Operator Switcher */
-        .op-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-top: 8px; }
-        .op-btn { padding: 10px 2px; font-size: 12px; background: #f1f3f5; color: #495057; border: 2px solid transparent; margin: 0; }
-        .op-btn.active-mytel { background: #fff0e6; color: #ff6b00; border-color: #ff6b00; }
-        .op-btn.active-atom { background: #e6f2ff; color: #0056b3; border-color: #0056b3; }
-        .op-btn.active-u9 { background: #f3e8ff; color: #6f42c1; border-color: #6f42c1; }
+        .op-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+        .op-btn { padding: 9px 2px; font-size: 11.5px; background: #f1f3f5; color: #495057; border: 1.5px solid transparent; margin: 0; border-radius: 10px; }
+        .op-btn.active-mytel { background: #fff3e6; color: #e65100; border-color: #ff6b00; }
+        .op-btn.active-atom { background: #e7f1ff; color: #0056b3; border-color: #0d6efd; }
+        .op-btn.active-u9 { background: #f3e8ff; color: #6f42c1; border-color: #7c3aed; }
         .op-btn.active-any { background: #e8f5e9; color: #2e7d32; border-color: #2e7d32; }
 
-        /* Sub-category Tabs */
-        .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-        .sub-btn { flex: 1 1 30%; background: #eef6ff; color: #1a73e8; border: 1px solid #cce0ff; padding: 8px 4px; font-size: 12.5px; margin: 0; }
-        .sub-btn.active { background: #1a73e8; color: #ffffff; border-color: #1a73e8; }
+        /* Sub-tabs */
+        .sub-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .sub-btn { flex: 1 1 22%; background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0; padding: 7px 4px; font-size: 12px; margin: 0; border-radius: 8px; }
+        .sub-btn.active { background: #1a73e8; color: #fff; border-color: #1a73e8; }
 
-        /* Warning & Info Notes */
-        .note-box { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; margin-top: 10px; line-height: 1.5; white-space: pre-line; }
-        .danger-note { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 10px 12px; border-radius: 8px; font-size: 12.5px; margin: 10px 0; line-height: 1.5; font-weight: bold; }
+        /* Collapsible Notes */
+        details.note-details { background: #fff9e6; border: 1px solid #ffe08a; border-radius: 8px; padding: 7px 10px; margin-top: 8px; font-size: 12px; color: #7a5800; }
+        details.note-details summary { font-weight: 700; cursor: pointer; outline: none; }
+        .note-content { margin-top: 6px; line-height: 1.5; white-space: pre-line; }
+
+        .note-box { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; padding: 9px 11px; border-radius: 8px; font-size: 12px; margin: 8px 0; line-height: 1.5; white-space: pre-line; }
+        .danger-note { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; padding: 9px 11px; border-radius: 8px; font-size: 12px; margin: 8px 0; line-height: 1.5; font-weight: 600; }
 
         /* Package Card */
-        .pkg-card { border: 1px solid #e0e0e0; border-radius: 10px; padding: 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; background: #ffffff; gap: 8px; }
+        .pkg-card { border: 1px solid #e8edf2; border-radius: 12px; padding: 11px 12px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; background: #fff; gap: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.03); }
+        .pkg-card button { width: auto; padding: 8px 16px; margin: 0; font-size: 13px; border-radius: 8px; }
 
-        /* Exchange Mode Switcher */
-        .ex-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-        .ex-mode-btn { padding: 10px 6px; font-size: 12.5px; background: #f1f3f5; color: #495057; border: 2px solid transparent; margin: 0; border-radius: 10px; }
-        .ex-mode-btn.active { background: #eef6ff; color: #1a73e8; border-color: #1a73e8; }
+        /* Exchange Tabs */
+        .ex-mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+        .ex-mode-btn { padding: 9px 6px; font-size: 12px; background: #f1f3f5; color: #495057; border: 1.5px solid transparent; margin: 0; }
+        .ex-mode-btn.active { background: #e7f1ff; color: #0d47a1; border-color: #1a73e8; }
+        .ex-grid { display: grid; grid-template-columns: 1fr; gap: 6px; margin-bottom: 8px; }
+        .ex-btn { background: #f8fbff; color: #0d47a1; border: 1px solid #cfe2ff; text-align: left; padding: 10px 12px; font-size: 13.5px; margin: 0; }
+        .ex-btn.active { background: #1a73e8; color: #fff; border-color: #1a73e8; }
 
-        /* Exchange Option Buttons */
-        .ex-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 10px; }
-        .ex-btn { background: #eef6ff; color: #0d47a1; border: 1px solid #b8daff; text-align: left; padding: 12px; font-size: 14px; margin: 0; }
-        .ex-btn.active { background: #1a73e8; color: white; border-color: #1a73e8; }
+        /* Rewards & Share Hub Sub-tabs */
+        .hub-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 12px; background: #e9ecef; padding: 4px; border-radius: 12px; }
+        .hub-tab-btn { background: transparent; color: #495057; font-size: 12px; padding: 8px 4px; margin: 0; border-radius: 9px; }
+        .hub-tab-btn.active { background: #fff; color: #0d47a1; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
 
-        /* Referral & Community Card Styles */
-        .ref-banner { background: linear-gradient(135deg, #ff6b00, #f7931e); color: white; padding: 15px; border-radius: 12px; margin-bottom: 12px; }
-        .ref-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
-        .ref-stat-box { background: #f8fbff; border: 1px solid #cce0ff; border-radius: 10px; padding: 10px; text-align: center; }
-        .invite-code-box { background: #eef6ff; border: 2px dashed #1a73e8; padding: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin: 8px 0; }
-        .social-link-btn { display: flex; align-items: center; justify-content: space-between; padding: 13px 14px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 14px; margin-bottom: 10px; color: white; box-shadow: 0 3px 8px rgba(0,0,0,0.12); }
+        /* Check-in Grid */
+        .checkin-days-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 10px 0; }
+        .day-pill { background: #f1f3f5; border: 1px solid #dee2e6; border-radius: 8px; padding: 7px 2px; text-align: center; font-size: 10.5px; font-weight: bold; color: #666; }
+        .day-pill.done { background: #d4edda; border-color: #28a745; color: #155724; }
+        .day-pill.day7 { background: #fff3cd; border-color: #ffc107; color: #856404; }
+
+        /* Spin Wheel */
+        .wheel-wrapper { position: relative; width: 300px; height: 300px; margin: 12px auto; display: flex; align-items: center; justify-content: center; }
+        .wheel-pointer { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); font-size: 26px; z-index: 10; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4)); }
+        #spin-wheel-canvas { width: 300px; height: 300px; border-radius: 50%; border: 6px solid #0d47a1; box-shadow: 0 6px 18px rgba(0,0,0,0.2); display: block; }
+        .wheel-center-btn { position: absolute; width: 64px; height: 64px; border-radius: 50%; background: #fff; color: #0d47a1; border: 4px solid #ff6b00; font-size: 13px; font-weight: bold; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 10px rgba(0,0,0,0.28); z-index: 6; margin: 0; padding: 0; }
+
+        /* Referral & Social */
+        .ref-banner { background: linear-gradient(135deg, #ff6b00, #f7931e); color: #fff; padding: 13px; border-radius: 12px; margin-bottom: 10px; }
+        .ref-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+        .ref-stat-box { background: #f8fbff; border: 1px solid #d0e1fd; border-radius: 10px; padding: 9px; text-align: center; }
+        .invite-code-box { background: #eef6ff; border: 1.5px dashed #1a73e8; padding: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; margin: 8px 0; }
+        .social-link-btn { display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 10px; text-decoration: none; font-weight: bold; font-size: 13.5px; margin-bottom: 8px; color: #fff; }
         .btn-messenger { background: linear-gradient(90deg, #0084ff, #0066cc); }
         .btn-telegram { background: linear-gradient(90deg, #2aabee, #229ed9); }
 
-        /* Daily 7-Day Check-in Grid */
-        .checkin-days-grid {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 4px;
-            margin: 10px 0;
-        }
-        .day-pill {
-            background: #f1f3f5;
-            border: 1px solid #dee2e6;
-            border-radius: 8px;
-            padding: 8px 2px;
-            text-align: center;
-            font-size: 11px;
-            font-weight: bold;
-            color: #666;
-        }
-        .day-pill.done {
-            background: #d4edda;
-            border-color: #28a745;
-            color: #155724;
-        }
-        .day-pill.day7 {
-            background: #fff3cd;
-            border-color: #ffc107;
-            color: #856404;
-        }
+        /* Upload Zone */
+        .upload-zone { border: 2px dashed #1a73e8; background: #f8fbff; border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; margin: 6px 0 10px 0; }
+        .upload-zone.has-file { border-color: #198754; background: #f2fbf5; }
+        .upload-icon { font-size: 26px; display: block; margin-bottom: 3px; }
+        .upload-title { font-size: 13px; font-weight: bold; color: #0d47a1; display: block; }
+        .upload-sub { font-size: 11px; color: #6c757d; display: block; margin-top: 2px; }
+        .preview-img { max-width: 100%; max-height: 140px; border-radius: 8px; margin-top: 8px; }
+        .pay-info-card { background: #eef6ff; padding: 11px; border-radius: 10px; border: 1px dashed #1a73e8; margin: 8px 0; font-size: 13.5px; }
 
-        /* Canvas Spin Wheel Visual */
-        .wheel-wrapper {
-            position: relative;
-            width: 310px;
-            height: 310px;
-            margin: 14px auto;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .wheel-pointer {
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            font-size: 28px;
-            z-index: 10;
-            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45));
-        }
-        #spin-wheel-canvas {
-            width: 310px;
-            height: 310px;
-            border-radius: 50%;
-            border: 6px solid #0d47a1;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.22);
-            display: block;
-        }
-        .wheel-center-btn {
-            position: absolute;
-            width: 66px;
-            height: 66px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #ffffff, #f8f9fa);
-            color: #0d47a1;
-            border: 4px solid #ff6b00;
-            font-size: 13px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.3);
-            z-index: 6;
-            margin: 0;
-            padding: 0;
-        }
-
-        /* MLBB Custom Styles */
-        .mode-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
-        .mode-btn { background: #eef6ff; color: #1a73e8; border: 1px solid #cce0ff; padding: 9px 4px; font-size: 13px; margin: 0; }
-        .mode-btn.active { background: #1a73e8; color: #ffffff; }
-        .input-group { display: flex; gap: 8px; align-items: center; margin-bottom: 10px; }
+        /* MLBB */
+        .mode-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 8px; }
+        .mode-btn { background: #eef6ff; color: #1a73e8; border: 1px solid #cce0ff; padding: 8px 4px; font-size: 12.5px; margin: 0; }
+        .mode-btn.active { background: #1a73e8; color: #fff; }
+        .input-group { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
         .input-group input { margin: 0; }
-        .input-group button { margin: 0; width: 85px; }
-        
-        .autocomplete { position: relative; width: 100%; margin-bottom: 8px; }
-        .autocomplete-items { position: absolute; z-index: 99; top: 100%; left: 0; right: 0; max-height: 150px; overflow-y: auto; background: #ffffff; border: 1px solid #1a73e8; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); display: none; }
-        .autocomplete-items div { padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #f0f0f0; font-size: 14px; }
-        .autocomplete-items div:hover { background: #eef6ff; color: #1a73e8; font-weight: bold; }
+        .input-group button { margin: 0; width: 90px; }
+        .autocomplete { position: relative; width: 100%; margin-bottom: 6px; }
+        .autocomplete-items { position: absolute; z-index: 99; top: 100%; left: 0; right: 0; max-height: 140px; overflow-y: auto; background: #fff; border: 1px solid #1a73e8; border-radius: 8px; display: none; }
+        .autocomplete-items div { padding: 9px 12px; cursor: pointer; border-bottom: 1px solid #f0f0f0; font-size: 13.5px; }
+        .rule-list { list-style: none; padding: 0; margin: 0 0 8px 0; }
+        .rule-list li { background: #f8f9fa; padding: 6px 10px; margin-bottom: 4px; border-radius: 6px; display: flex; justify-content: space-between; border-left: 3px solid #1a73e8; font-size: 12.5px; }
+        .delete-btn { color: #dc3545; font-weight: bold; cursor: pointer; padding: 0 4px; }
+        .live-match-card { background: #f8fbff; border: 1px solid #cce0ff; border-left: 4px solid #198754; padding: 10px; margin-bottom: 8px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .accept-btn { background: #198754; color: #fff; width: auto; padding: 7px 12px; font-size: 12.5px; margin: 0; }
 
-        .rule-list { list-style: none; padding: 0; margin: 0 0 10px 0; }
-        .rule-list li { background: #f8f9fa; padding: 7px 10px; margin-bottom: 4px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; border-left: 3px solid #1a73e8; font-size: 13px; }
-        .delete-btn { color: #dc3545; font-weight: bold; cursor: pointer; padding: 2px 6px; }
-
-        .live-match-card { background: #f8fbff; border: 1px solid #cce0ff; border-left: 5px solid #28a745; padding: 12px; margin-bottom: 10px; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
-        .accept-btn { background: #28a745; color: white; width: auto; padding: 8px 14px; font-size: 13px; margin: 0; }
-
-        /* Modal Popup */
-        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); }
-        .modal-content { background: #ffffff; margin: 35% auto; padding: 20px; border-radius: 14px; width: 88%; max-width: 360px; box-shadow: 0 5px 20px rgba(0,0,0,0.3); }
-
-        .pay-info-card { background: #eef6ff; padding: 12px; border-radius: 10px; border: 1px dashed #1a73e8; margin: 8px 0; font-size: 14px; }
+        /* History */
         .filter-tabs { display: flex; gap: 6px; margin-bottom: 10px; }
-        .filter-btn { padding: 8px; font-size: 13px; background: #e9ecef; color: #495057; border-radius: 8px; margin: 0; }
+        .filter-btn { padding: 7px; font-size: 12.5px; background: #e9ecef; color: #495057; border-radius: 8px; margin: 0; }
         .filter-btn.active { background: #1a73e8; color: #fff; }
-        
-        .hist-card { background: #ffffff; border-radius: 10px; padding: 12px; margin-bottom: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); border-left: 5px solid #1a73e8; }
-        .hist-card.topup-type { border-left-color: #28a745; }
+        .hist-card { background: #fff; border-radius: 10px; padding: 11px; margin-bottom: 8px; box-shadow: 0 1px 5px rgba(0,0,0,0.05); border-left: 4px solid #1a73e8; }
+        .hist-card.topup-type { border-left-color: #198754; }
         .hist-card.buy-type { border-left-color: #ff6b00; }
-        .hist-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
-        .hist-badge { font-size: 11px; padding: 3px 8px; border-radius: 12px; font-weight: bold; display: inline-block; margin-bottom: 4px; }
+        .hist-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+        .hist-badge { font-size: 10.5px; padding: 2px 7px; border-radius: 10px; font-weight: bold; display: inline-block; margin-bottom: 3px; }
         .badge-topup { background: #d4edda; color: #155724; }
         .badge-buy { background: #ffe8d6; color: #b84400; }
-        .hist-time { font-size: 12px; color: #555; background: #f1f3f5; padding: 5px 8px; border-radius: 6px; margin-top: 6px; display: block; }
+        .hist-time { font-size: 11.5px; color: #666; background: #f1f3f5; padding: 4px 8px; border-radius: 6px; margin-top: 6px; display: block; }
 
-        /* Bottom Navigation Bar (5 Tabs) */
-        .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 420px; background: #ffffff; border-top: 1px solid #dee2e6; display: flex; justify-content: space-around; padding: 6px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.08); z-index: 100; }
-        .nav-item { background: none; color: #6c757d; border: none; margin: 0; padding: 5px 2px; font-size: 10.5px; display: flex; flex-direction: column; align-items: center; gap: 3px; border-radius: 0; }
-        .nav-item span.icon { font-size: 17px; }
-        .nav-item.active { color: #1a73e8; font-weight: bold; }
+        /* Modals */
+        .announce-overlay { display: none; position: fixed; z-index: 3000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.62); justify-content: center; align-items: center; padding: 20px; }
+        .announce-box { background: #fff; width: 100%; max-width: 360px; border-radius: 16px; padding: 18px; position: relative; border-top: 5px solid #1a73e8; }
+        .announce-close-x { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; background: #f8d7da; color: #dc3545; font-size: 14px; display: flex; align-items: center; justify-content: center; padding: 0; margin: 0; }
+        .announce-title { color: #0d47a1; font-size: 16px; font-weight: bold; margin: 0 30px 8px 0; }
+        .announce-body { font-size: 13px; color: #333; line-height: 1.55; white-space: pre-line; background: #f8fbff; padding: 10px; border-radius: 10px; max-height: 260px; overflow-y: auto; }
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); }
+        .modal-content { background: #fff; margin: 32% auto; padding: 18px; border-radius: 14px; width: 88%; max-width: 350px; }
+        .share-sheet-overlay { display: none; position: fixed; z-index: 3100; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.58); justify-content: center; align-items: flex-end; }
+        .share-sheet-box { background: #fff; width: 100%; max-width: 420px; border-radius: 18px 18px 0 0; padding: 16px 14px 22px 14px; }
+        .share-apps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
+        .share-app-item { display: flex; flex-direction: column; align-items: center; background: #f8f9fa; border: 1px solid #e9ecef; border-radius: 10px; padding: 9px 4px; text-decoration: none; color: #333; font-size: 11px; font-weight: bold; cursor: pointer; }
+        .share-app-icon { font-size: 22px; margin-bottom: 3px; }
 
-        .forgot-link { color: #dc3545; font-size: 13px; text-decoration: underline; cursor: pointer; font-weight: bold; }
-        label { font-size: 13px; font-weight: bold; color: #444; display: block; margin-top: 6px; }
+        /* Bottom Navigation Bar */
+        .bottom-nav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 420px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-around; padding: 6px 0 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.06); z-index: 100; }
+        .nav-item { background: none; color: #64748b; border: none; margin: 0; padding: 4px 2px; font-size: 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; border-radius: 0; }
+        .nav-item span.icon { font-size: 18px; }
+        .nav-item.active { color: #1a73e8; font-weight: 800; }
+
+        label { font-size: 12.5px; font-weight: 700; color: #475569; display: block; margin-top: 6px; }
     </style>
 </head>
 <body>
@@ -531,55 +189,41 @@
 <div class="container">
     <div class="notice-bar">
         <marquee behavior="scroll" direction="left" scrollamount="5">
-            📢 24 နာရီ (24Hr) အချိန်မရွေး Order တင်နိုင်ပါပြီ! 📅 နေ့စဉ် 7 ရက်ဝင်နှိပ်ရုံဖြင့် 100 Points (500 Points ပြည့် Auto 500 Ks) 🎡 ငွေသွင်း 50,000 Ks မှစ၍ Spin Ticket များရယူပြီး ငွေသားနှင့် ကြိုက်နှစ်သက်ရာ 1G လက်ဆောင် ကံစမ်းနိုင်ပါပြီ!
+            📢 24 နာရီ (24Hr) အချိန်မရွေး Order တင်နိုင်ပါပြီ! 📅 နေ့စဉ် 7-Day Check-in (500 Pts = 500 Ks Auto) 🎡 ငွေသွင်း 50,000 Ks မှစ၍ Spin Ticket များရယူပြီး ကံစမ်းနိုင်ပါပြီ!
         </marquee>
     </div>
 
     <div class="inner-pad">
-        <!-- 1. Smart Modern Login / Register Screen -->
+        <!-- 1. Auth Screen -->
         <div id="auth-screen" class="auth-wrapper">
-            <div id="auth-back-bar" class="auth-back-bar hidden" onclick="toggleAuthMode()">
-                <span>←</span>
-                <span>အကောင့်ဖွင့်မည်</span>
-            </div>
-
+            <div id="auth-back-bar" class="auth-back-bar hidden" onclick="toggleAuthMode()">← ပြန်သွားမည်</div>
             <div class="auth-header-block">
-                <h2 id="auth-title" class="auth-header-title">Welcome To Easy Data 🤝</h2>
+                <h2 id="auth-title" class="auth-header-title">Easy Data 🤝</h2>
                 <p id="auth-subtitle" class="auth-header-sub">ဆက်လက်အသုံးပြုဖို့ အကောင့်ဝင်ပါ</p>
             </div>
-
             <div class="smart-input-group">
                 <span class="smart-input-icon">📞</span>
-                <input type="tel" id="auth-phone" maxlength="11" inputmode="numeric" placeholder="ဖုန်းနံပါတ် (ဥပမာ - 09xxxxxxxxx)">
+                <input type="tel" id="auth-phone" maxlength="11" inputmode="numeric" placeholder="ဖုန်းနံပါတ် (09xxxxxxxxx)">
             </div>
-
             <div class="smart-input-group">
                 <span class="smart-input-icon">🔒</span>
-                <input type="password" id="auth-pass" placeholder="လျှို့ဝှက်နံပါတ် (Password)">
+                <input type="password" id="auth-pass" placeholder="Password">
                 <span class="eye-toggle-btn" onclick="togglePasswordVisibility('auth-pass', this)">👁️</span>
             </div>
-
             <div id="confirm-pass-box" class="smart-input-group hidden">
                 <span class="smart-input-icon">🔐</span>
-                <input type="password" id="auth-pass-confirm" placeholder="လျှို့ဝှက်နံပါတ် အတည်ပြုပါ">
+                <input type="password" id="auth-pass-confirm" placeholder="Password အတည်ပြုပါ">
                 <span class="eye-toggle-btn" onclick="togglePasswordVisibility('auth-pass-confirm', this)">👁️</span>
             </div>
-
             <div id="ref-input-box" class="smart-input-group hidden">
                 <span class="smart-input-icon">🎁</span>
-                <input type="text" id="auth-ref" maxlength="10" style="text-transform:uppercase;" placeholder="မိတ်ဆက်ကုဒ် Invite Code (မရှိပါက ကျော်ပါ)">
+                <input type="text" id="auth-ref" maxlength="10" style="text-transform:uppercase;" placeholder="Invite Code (မရှိပါက ကျော်ပါ)">
             </div>
-
             <div id="login-options-row" class="auth-options-row">
-                <label class="remember-label">
-                    <input type="checkbox" id="remember-me" checked>
-                    <span>မှတ်ထားမယ်</span>
-                </label>
-                <span class="forgot-link" onclick="openForgotModal()">Password မေ့နေပါသလား?</span>
+                <label class="remember-label"><input type="checkbox" id="remember-me" checked><span>မှတ်ထားမယ်</span></label>
+                <span class="forgot-link" onclick="openForgotModal()">Password မေ့နေလား?</span>
             </div>
-
             <button onclick="handleAuth()" id="auth-btn" class="smart-submit-btn">ဝင်မည် (Login)</button>
-
             <div class="auth-bottom-switch" id="auth-bottom-switch">
                 အကောင့်မရှိသေးဘူးလား? <span onclick="toggleAuthMode()">စာရင်းသွင်းမည်</span>
             </div>
@@ -588,69 +232,52 @@
         <!-- 2. Main Dashboard -->
         <div id="main-screen" class="hidden">
             
-            <!-- Wallet Card -->
+            <!-- Clean Wallet Card -->
             <div class="wallet-card">
                 <div class="wallet-top">
                     <div>
-                        <small id="user-display">Acc: 09xxxxxxxxx</small>
-                        <h2 style="color:white; margin: 4px 0; text-align:left;" id="balance-display">0 Ks</h2>
+                        <small style="opacity:0.85;" id="user-display">Acc: 09xxxxxxxxx</small>
+                        <div class="wallet-bal" id="balance-display">0 Ks</div>
                     </div>
-                    <span style="font-size:24px;">💳</span>
+                    <span style="font-size:22px; opacity:0.9;">💳</span>
                 </div>
-                <div class="wallet-badges">
-                    <span class="w-badge">⭐ <span id="badge-points">0</span>/500 Pts</span>
-                    <span class="w-badge">🎟 <span id="badge-tickets">0</span> Tickets</span>
-                    <span class="w-badge">🎁 <span id="badge-1gb">0</span> Free 1G</span>
+                <div class="wallet-mini-stats">
+                    <div class="w-pill">⭐ <span id="badge-points">0</span>/500</div>
+                    <div class="w-pill">🎟 <span id="badge-tickets">0</span> Tickets</div>
+                    <div class="w-pill">🎁 <span id="badge-1gb">0</span> Free 1G</div>
                 </div>
                 <div class="wallet-actions">
-                    <button style="background: #ffc107; color: #000;" onclick="switchPage('topup')">+ ငွေဖြည့်မည်</button>
-                    <button style="background: #28a745; color: #fff;" onclick="switchPage('withdraw')">💸 ငွေထုတ်မည်</button>
+                    <button style="background:#ffc107; color:#000;" onclick="switchPage('topup')">+ ငွေဖြည့်မည်</button>
+                    <button style="background:#198754; color:#fff;" onclick="switchPage('withdraw')">💸 ငွေထုတ်မည်</button>
                 </div>
             </div>
 
-            <!-- In-App Latest Status Alert Banner -->
+            <!-- In-App Alert -->
             <div id="inapp-alert-box" class="inapp-alert hidden">
                 <span id="inapp-alert-text"></span>
-                <span style="cursor:pointer; font-size:14px;" onclick="dismissInAppAlert()">✖</span>
+                <span style="cursor:pointer; font-size:13px;" onclick="dismissInAppAlert()">✖</span>
             </div>
 
-            <!-- Daily Check-in & Spin Wheel Quick Bar -->
-            <div class="rewards-bar">
-                <button class="reward-card-btn" onclick="switchPage('rewards')">
-                    <strong style="font-size:13px; color:#0d47a1;">📅 7-Day Check-in</strong><br>
-                    <small style="color:#555;" id="quick-checkin-sub">Day 0/7 (500 Pts = 500 Ks)</small>
-                </button>
-                <button class="reward-card-btn spin-highlight" onclick="switchPage('rewards')">
-                    <strong style="font-size:13px; color:#b84400;">🎡 Lucky Spin Wheel</strong><br>
-                    <small style="color:#795548;" id="quick-spin-sub">Tickets: 0 ကဒ် (ကံစမ်းမည်)</small>
-                </button>
-            </div>
-
-            <!-- ==================== PAGE 1: DATA / U9 / ANY BILL ဝယ်ယူရန် ==================== -->
+            <!-- ==================== PAGE 1: DATA / BILL (CLEAN) ==================== -->
             <div id="page-shop">
                 <div class="section-box">
-                    <div class="section-title">🛒 Data / U9 / Any Bill ဝယ်ယူရန် (24Hr)</div>
-                    <label>ထည့်သွင်းမည့် ဖုန်းနံပါတ် ရိုက်ထည့်ပါ:</label>
-                    <input type="tel" id="target-phone" maxlength="11" inputmode="numeric" placeholder="ဥပမာ - 09xxxxxxxxx">
+                    <div class="section-title">
+                        <span>🛒 Data / U9 / Any Bill</span>
+                        <small style="color:#64748b; font-weight:600;">24Hr</small>
+                    </div>
+                    <input type="tel" id="target-phone" maxlength="11" inputmode="numeric" placeholder="ဖုန်းနံပါတ် ရိုက်ထည့်ပါ (09xxxxxxxxx)">
 
-                    <!-- Saved Numbers Chips -->
                     <div id="saved-numbers-wrapper" class="hidden">
-                        <small style="color:#666; font-size:11.5px;">📌 ဝယ်ဖူးသော နံပါတ်များ (နှိပ်၍ ရွေးပါ):</small>
                         <div id="saved-numbers-list" class="saved-nums-row"></div>
                     </div>
 
-                    <!-- Free 1G Voucher Banner -->
                     <div id="voucher-use-banner" class="voucher-use-box hidden">
-                        <div style="display:flex; justify-content:space-between; align-items:center;">
-                            <span>🎁 သင့်ထံတွင် <b>ကြိုက်နှစ်သက်ရာ 1Gလက်ဆောင် (<span id="voucher-count-shop">0</span> စောင်)</b> ရှိပါသည်။</span>
-                        </div>
-                        <label style="display:flex; align-items:center; gap:8px; margin-top:6px; color:#1b5e20; cursor:pointer;">
-                            <input type="checkbox" id="use-free-1gb-checkbox" style="width:17px; height:17px; margin:0; accent-color:#2e7d32;">
-                            <span>1GB Data ဝယ်ယူရာတွင် 0 Ks (အခမဲ့) ဖြင့် အသုံးပြုမည်</span>
+                        <label style="display:flex; align-items:center; gap:8px; margin:0; color:#1b5e20; cursor:pointer;">
+                            <input type="checkbox" id="use-free-1gb-checkbox" style="width:16px; height:16px; margin:0; accent-color:#2e7d32;">
+                            <span>🎁 1Gလက်ဆောင် (<span id="voucher-count-shop">0</span>) ဖြင့် <b>0 Ks</b> ဝယ်မည်</span>
                         </label>
                     </div>
 
-                    <label>အမျိုးအစား ရွေးချယ်ပါ:</label>
                     <div class="op-grid">
                         <button id="op-mytel" class="op-btn active-mytel" onclick="selectOperator('mytel')">🟠 Mytel</button>
                         <button id="op-atom" class="op-btn" onclick="selectOperator('atom')">🔵 Atom</button>
@@ -659,357 +286,221 @@
                     </div>
 
                     <div id="sub-tabs-container" class="sub-tabs"></div>
-                    <div id="shop-note-box" class="hidden note-box"></div>
+
+                    <details id="shop-note-details" class="note-details hidden">
+                        <summary>ℹ️ သတိပြုရန် အချက်များ ကြည့်ရန်</summary>
+                        <div id="shop-note-box" class="note-content"></div>
+                    </details>
                 </div>
                 <div id="package-list"></div>
             </div>
 
-            <!-- ==================== PAGE 2: ငွေချိန်း & WAVE PASSWORD ငွေထုတ် ==================== -->
+            <!-- ==================== PAGE 2: ငွေချိန်း & WAVE PASS ==================== -->
             <div id="page-exchange" class="hidden">
                 <div class="section-box">
-                    <div class="section-title">💱 ငွေချိန်း & Wave Pass ငွေထုတ်စနစ်</div>
-
+                    <div class="section-title">💱 ငွေချိန်း & Wave Pass</div>
                     <div class="ex-mode-tabs">
-                        <button id="ex-tab-receipt" class="ex-mode-btn active" onclick="switchExchangeTab('receipt')">🔄 ပြေစာပို့ ငွေချိန်း/ဖြည့်</button>
-                        <button id="ex-tab-wavepass" class="ex-mode-btn" onclick="switchExchangeTab('wavepass')">🔐 Wave Pass ငွေထုတ်</button>
+                        <button id="ex-tab-receipt" class="ex-mode-btn active" onclick="switchExchangeTab('receipt')">🔄 ပြေစာပို့ ငွေချိန်း</button>
+                        <button id="ex-tab-wavepass" class="ex-mode-btn" onclick="switchExchangeTab('wavepass')">🔐 Wave Pass ထုတ်</button>
                     </div>
 
-                    <!-- MODE A: Receipt Exchange & MytelPay -->
                     <div id="ex-panel-receipt">
-                        <label>ဝန်ဆောင်မှု အမျိုးအစား ရွေးချယ်ပါ:</label>
                         <div class="ex-grid">
-                            <button id="ex-w2k" class="ex-btn active" onclick="selectExchange('Wave to KPay')">🟡 WavePay ➔ 🔵 KBZPay (ငွေချိန်း)</button>
-                            <button id="ex-k2w" class="ex-btn" onclick="selectExchange('KPay to Wave')">🔵 KBZPay ➔ 🟡 WavePay (ငွေချိန်း)</button>
-                            <button id="ex-mtp" class="ex-btn" onclick="selectExchange('MytelPay ငွေဖြည့်')">🟠 MytelPay ထဲသို့ ငွေဖြည့်သွင်းမည်</button>
+                            <button id="ex-w2k" class="ex-btn active" onclick="selectExchange('Wave to KPay')">🟡 WavePay ➔ 🔵 KBZPay</button>
+                            <button id="ex-k2w" class="ex-btn" onclick="selectExchange('KPay to Wave')">🔵 KBZPay ➔ 🟡 WavePay</button>
+                            <button id="ex-mtp" class="ex-btn" onclick="selectExchange('MytelPay ငွေဖြည့်')">🟠 MytelPay ငွေဖြည့်</button>
                         </div>
-
-                        <div class="danger-note">
-                            ⚠️ အရေးကြီး မှတ်ချက် - ဘယ်ကိုပဲ ငွေချိန်းချိန်း / MytelPay ဖြည့်ဖြည့် မည်သည့်ပမာဏမဆို ဝန်ဆောင်ခ (300 Ks) အပိုလွှဲပေးရပါမည်။<br>
-                            ❌ 300 Ks အပိုမလွှဲပါက ပြန်လွှဲပေးမည့် ငွေထဲမှ နုတ်ယူပြီး လွှဲပေးပါမည်။
-                        </div>
-
+                        <div class="danger-note">⚠️ ဝန်ဆောင်ခ (300 Ks) အပိုလွှဲပေးရပါမည်။ (မပါပါက ပြန်လွှဲငွေထဲမှ နုတ်ပါမည်)</div>
                         <div class="pay-info-card">
-                            <p style="margin:4px 0;"><strong>Admin ထံ ငွေလွှဲရမည့် နံပါတ် (KPay / Wave):</strong></p>
-                            <p style="margin:6px 0;"><span style="font-size:17px; font-weight:bold; color:#0d47a1;">09688022655</span> 
-                               <button onclick="copyNumber()" style="width:auto; padding:4px 10px; font-size:12px; margin-left:6px;">Copy</button>
-                            </p>
-                            <p style="margin:4px 0;"><strong>Acc Name:</strong> Htet Wai Yan</p>
+                            <strong>Admin KPay / Wave:</strong> 09688022655 (Htet Wai Yan)
+                            <button onclick="copyNumber()" style="width:auto; padding:3px 9px; font-size:11.5px; margin-left:6px;">Copy</button>
                         </div>
-
-                        <label>ငွေပြန်လက်ခံမည့် ဖုန်းနံပါတ်:</label>
-                        <input type="tel" id="ex-recv-phone" placeholder="ဥပမာ - 09xxxxxxxxx">
-
-                        <label>ငွေပြန်လက်ခံမည့် အကောင့်နာမည် (Acc Name):</label>
-                        <input type="text" id="ex-recv-name" placeholder="အကောင့်နာမည် အပြည့်အစုံ ရေးပါ">
-
-                        <label>ချိန်းမည့် / ဖြည့်မည့် ငွေပမာဏ (300 Ks အပိုပါပြီးသား ပမာဏ):</label>
-                        <input type="number" id="ex-amount" placeholder="ဥပမာ - 10000 ချိန်းလျှင် 10300 လွှဲပါ">
-
-                        <label>ပြေစာမှ လုပ်ငန်းစဉ်အမှတ် (နောက်ဆုံး ၆ လုံး):</label>
-                        <input type="number" id="ex-tid" placeholder="ဥပမာ - 123456">
-
-                        <label>ငွေလွှဲပြေစာ (Screenshot) ထည့်ရန်:</label>
+                        <input type="tel" id="ex-recv-phone" placeholder="ငွေပြန်လက်ခံမည့် ဖုန်းနံပါတ်">
+                        <input type="text" id="ex-recv-name" placeholder="လက်ခံမည့် Account Name">
+                        <input type="number" id="ex-amount" placeholder="ငွေပမာဏ (300 Ks အပိုပါပြီးသား)">
+                        <input type="number" id="ex-tid" placeholder="ပြေစာ ID နောက်ဆုံး ၆ လုံး">
                         <input type="file" id="ex-receipt" accept="image/*" class="hidden" onchange="previewReceipt(this, 'ex-zone', 'ex-preview', 'ex-fname')">
                         <div id="ex-zone" class="upload-zone" onclick="document.getElementById('ex-receipt').click()">
                             <span class="upload-icon">📸</span>
-                            <span class="upload-title" id="ex-fname">ပြေစာပုံ (Screenshot) ရွေးချယ်ရန် နှိပ်ပါ</span>
-                            <span class="upload-sub">JPG, PNG ပြေစာပုံ တိုက်ရိုက်ထည့်သွင်းနိုင်ပါသည်</span>
-                            <img id="ex-preview" class="preview-img hidden" alt="Receipt Preview">
+                            <span class="upload-title" id="ex-fname">ပြေစာပုံ ရွေးချယ်ရန် နှိပ်ပါ</span>
+                            <img id="ex-preview" class="preview-img hidden" alt="Preview">
                         </div>
-
                         <button class="btn-success" id="ex-submit-btn" onclick="submitExchange()">✅ ပြေစာပို့ပြီး ငွေချိန်း/ဖြည့်မည်</button>
                     </div>
 
-                    <!-- MODE B: Wave ID & 6-Digit Password Withdraw -->
                     <div id="ex-panel-wavepass" class="hidden">
-                        <div class="note-box" style="margin-top:0; margin-bottom:10px;">
-                            🔐 <b>Wave ID နှင့် Password (၆ လုံး)</b> ထည့်သွင်းပြီး မိမိ Wave အကောင့်ထဲမှ ငွေကို KBZPay (သို့) WavePay သို့ တိုက်ရိုက်ထုတ်ယူနိုင်ပါသည်။<br>
-                            ✂️ <b>ဝန်ဆောင်ခ အတွက် (200 Ks) ဖြတ်တောက်ပါမည်။</b>
-                        </div>
-
-                        <label>Wave ID (Wave ဖွင့်ထားသော ဖုန်းနံပါတ်):</label>
-                        <input type="tel" id="wp-wave-id" placeholder="ဥပမာ - 09xxxxxxxxx">
-
-                        <label>Wave Password (ဂဏန်း ၆ လုံး):</label>
-                        <input type="password" id="wp-wave-pass" maxlength="6" inputmode="numeric" placeholder="****** (ဂဏန်း ၆ လုံး ရိုက်ထည့်ပါ)">
-
-                        <label>ထုတ်ယူမည့် ငွေပမာဏ (Ks):</label>
-                        <input type="number" id="wp-amount" placeholder="ဥပမာ - 10000 (ဝန်ဆောင်ခ 200 Ks ဖြတ်ပါမည်)">
-
-                        <label>ငွေပြန်လက်ခံမည့် အမျိုးအစား (Wave / KPay):</label>
+                        <div class="note-box">🔐 Wave ID & 6-digit Password ဖြင့် ငွေထုတ် (ဝန်ဆောင်ခ 200 Ks ဖြတ်ပါမည်)</div>
+                        <input type="tel" id="wp-wave-id" placeholder="Wave ID (09xxxxxxxxx)">
+                        <input type="password" id="wp-wave-pass" maxlength="6" inputmode="numeric" placeholder="Wave Password (၆ လုံး)">
+                        <input type="number" id="wp-amount" placeholder="ထုတ်ယူမည့် ငွေပမာဏ (Ks)">
                         <select id="wp-recv-method">
                             <option value="KBZPay">🔵 KBZPay (KPay)</option>
                             <option value="WavePay">🟡 WavePay</option>
                         </select>
-
-                        <label>ငွေပြန်လက်ခံမည့် ဖုန်းနံပါတ်:</label>
-                        <input type="tel" id="wp-recv-phone" placeholder="ဥပမာ - 09xxxxxxxxx">
-
-                        <label>ငွေပြန်လက်ခံမည့် Account Name:</label>
-                        <input type="text" id="wp-recv-name" placeholder="အကောင့်နာမည် အပြည့်အစုံ ရေးပါ">
-
-                        <button class="btn-success" id="wp-submit-btn" onclick="submitWavePassWithdraw()" style="margin-top:10px;">🔐 Wave Password ဖြင့် ငွေထုတ်မည်</button>
+                        <input type="tel" id="wp-recv-phone" placeholder="လက်ခံမည့် ဖုန်းနံပါတ်">
+                        <input type="text" id="wp-recv-name" placeholder="လက်ခံမည့် Account Name">
+                        <button class="btn-success" id="wp-submit-btn" onclick="submitWavePassWithdraw()">🔐 Wave Password ဖြင့် ငွေထုတ်မည်</button>
                     </div>
                 </div>
             </div>
 
-            <!-- ==================== PAGE 3: MLBB CUSTOM MATCH ==================== -->
+            <!-- ==================== PAGE 3: MLBB ==================== -->
             <div id="page-mlbb" class="hidden">
-                <div class="section-box" id="liveMatchSection">
-                    <div class="section-title" style="color: #28a745;">🟢 Live Matches (လက်ရှိ စိန်ခေါ်မှုများ)</div>
-                    <div id="liveMatchesContainer">
-                        <small style="color:#888; display:block; text-align:center;">လက်ရှိ ပွဲရှာထားသူ မရှိသေးပါ။</small>
-                    </div>
-                </div>
-
                 <div class="section-box">
-                    <div class="section-title">⚔️ MLBB Custom ပွဲအသစ် ရှာမည်</div>
-                    <div class="note-box" style="margin-top:0; margin-bottom:10px;">
-                        ℹ️ ပွဲနိုင်သူသည် စုစုပေါင်းကြေးပမာဏ (၂ ဆ) ထဲမှ <b>5%</b> ဝန်ဆောင်ခ နုတ်ယူပြီး Wallet ထဲသို့ Auto ပြန်လည်ရရှိပါမည်။
-                    </div>
-                    
-                    <label>Mode ရွေးချယ်ပါ:</label>
+                    <div class="section-title" style="color:#198754;">🟢 Live Matches</div>
+                    <div id="liveMatchesContainer"><small style="color:#888; display:block; text-align:center;">လက်ရှိ ပွဲရှာထားသူ မရှိသေးပါ။</small></div>
+                </div>
+                <div class="section-box">
+                    <div class="section-title">⚔️ MLBB Custom ပွဲအသစ်ရှာမည်</div>
                     <div class="mode-grid">
-                        <button id="mode-1v1" class="mode-btn active" onclick="selectMode('1v1')">1 vs 1</button>
-                        <button id="mode-2v2" class="mode-btn" onclick="selectMode('2v2')">2 vs 2</button>
-                        <button id="mode-3v3" class="mode-btn" onclick="selectMode('3v3')">3 vs 3</button>
-                        <button id="mode-5v5" class="mode-btn" onclick="selectMode('5v5')">5 vs 5</button>
+                        <button id="mode-1v1" class="mode-btn active" onclick="selectMode('1v1')">1v1</button>
+                        <button id="mode-2v2" class="mode-btn" onclick="selectMode('2v2')">2v2</button>
+                        <button id="mode-3v3" class="mode-btn" onclick="selectMode('3v3')">3v3</button>
+                        <button id="mode-5v5" class="mode-btn" onclick="selectMode('5v5')">5v5</button>
                     </div>
-
-                    <label>ဂိမ်းအိုင်ဒီ (Game ID):</label>
-                    <input type="number" id="mlbb-gameId" placeholder="ဥပမာ - 123456789">
-
-                    <label>ဆက်သွယ်ရန် (Tg / Viber / Ph No):</label>
-                    <input type="text" id="mlbb-contact" placeholder="Admin ဆက်သွယ်ရန် ဖုန်း (သို့) Tg">
-
+                    <input type="number" id="mlbb-gameId" placeholder="Game ID (123456789)">
+                    <input type="text" id="mlbb-contact" placeholder="ဆက်သွယ်ရန် (Tg / Viber / Ph)">
                     <div id="heroContainer"></div>
-
-                    <label>စည်းကမ်းချက်များ (Custom Rules):</label>
                     <div class="input-group">
-                        <input type="text" id="ruleInput" placeholder="ဥပမာ - Recall မနှိပ်ရ">
-                        <button onclick="addRule()" style="background:#1a73e8;">+ Add</button>
+                        <input type="text" id="ruleInput" placeholder="စည်းကမ်းချက် (ဥပမာ- Recall မနှိပ်ရ)">
+                        <button onclick="addRule()">+ Add</button>
                     </div>
                     <ul id="ruleList" class="rule-list"></ul>
-
-                    <label>ကြေးပမာဏ (Ks) - Wallet ထဲမှ ဖြတ်ပါမည်:</label>
-                    <input type="number" id="mlbb-bet" placeholder="ဥပမာ - 5000">
-
-                    <button id="mlbb-submit-btn" onclick="submitMatch()" class="btn-success" style="margin-top: 10px;">🔍 ငွေချေပြီး ပွဲရှာမည် (Find Match)</button>
+                    <input type="number" id="mlbb-bet" placeholder="ကြေးပမာဏ (Ks) - 5% နုတ်ပါမည်">
+                    <button id="mlbb-submit-btn" onclick="submitMatch()" class="btn-success">🔍 ငွေချေပြီး ပွဲရှာမည်</button>
                 </div>
             </div>
 
-            <!-- ==================== PAGE 4: SHARE, COMMUNITY & REWARDS ==================== -->
-            <div id="page-share" class="hidden">
-                <!-- Quick Button to Check-in & Spin Wheel -->
-                <div class="section-box" style="background:linear-gradient(135deg, #eef6ff, #ffffff); border:1.5px solid #1a73e8;">
-                    <div class="section-title">🎡 Daily Check-in နှင့် Spin Wheel ကံစမ်းရန်</div>
-                    <p style="font-size:13px; color:#444; margin:0 0 10px 0;">
-                        နေ့စဉ် ၇ ရက်ပြည့် Check-in ဆုကြေး (500 Points = 500 Ks Auto) နှင့် ငွေသွင်း Ticket များဖြင့် Spin Wheel လှည့်ရန် အောက်ပါခလုတ်ကို နှိပ်ပါ—
-                    </p>
-                    <button class="btn-success" onclick="switchPage('rewards')">🎡 Check-in နှင့် Spin Wheel စာမျက်နှာသို့ သွားမည်</button>
+            <!-- ==================== PAGE 4: UNIFIED REWARDS / SPIN / SHARE HUB ==================== -->
+            <div id="page-hub" class="hidden">
+                <div class="hub-tabs">
+                    <button id="hub-tab-checkin" class="hub-tab-btn active" onclick="switchHubTab('checkin')">📅 Check-in</button>
+                    <button id="hub-tab-spin" class="hub-tab-btn" onclick="switchHubTab('spin')">🎡 Spin Wheel</button>
+                    <button id="hub-tab-share" class="hub-tab-btn" onclick="switchHubTab('share')">🎁 Share/GP</button>
                 </div>
 
-                <!-- Late Invite Code Binding (Within 24 Hours) -->
-                <div id="late-invite-box" class="section-box hidden" style="border:1.5px dashed #ff6b00;">
-                    <div class="section-title" style="color:#ff6b00;">🎁 မိတ်ဆက်ကုဒ် ဖြည့်သွင်းရန် (၂၄ နာရီအတွင်း)</div>
+                <!-- Hub Sub-Panel 1: 7-Day Check-in -->
+                <div id="hub-panel-checkin" class="section-box">
+                    <div class="section-title">📅 7-Day Daily Check-in</div>
                     <p style="font-size:12.5px; color:#555; margin:0 0 8px 0;">
-                        အကောင့်ဖွင့်စဉ်က Invite Code မထည့်မိခဲ့ပါက အကောင့်ဖွင့်ပြီး ၂၄ နာရီအတွင်း ဤနေရာတွင် ပြန်လည်ဖြည့်သွင်းနိုင်ပါသည်။
+                        ၇ ရက်ပြည့်တိုင်း <b>100 Points</b> ရရှိမည်။ <b>500 Points</b> ပြည့်ပါက Wallet ထဲသို့ <b>500 Ks Auto</b> ဝင်ပါမည်။
                     </p>
-                    <div class="input-group">
-                        <input type="text" id="late-invite-input" maxlength="10" style="text-transform:uppercase;" placeholder="Invite Code ထည့်ပါ">
-                        <button onclick="submitLateInvite()" style="width:110px; background:#ff6b00;">ချိတ်ဆက်မည်</button>
-                    </div>
-                </div>
-
-                <!-- Referral Program Box -->
-                <div class="section-box">
-                    <div class="ref-banner">
-                        <h3 style="color:white; margin:0 0 6px 0; text-align:left;">🎁 App ကို Share ပြီး 1,000 Ks ရယူပါ!</h3>
-                        <p style="margin:0; font-size:13px; line-height:1.5;">
-                            သူငယ်ချင်းထံ App ကို မျှဝေပေးပြီး သူငယ်ချင်းမှ အကောင့်ဖွင့်ကာ <b>ပထမဆုံး ငွေသွင်း 10,000 Ks</b> ပြုလုပ်လိုက်တာနဲ့ သင့် Wallet ထဲသို့ <b>1,000 Ks</b> အလိုအလျောက် ဝင်ရောက်ပါမည်။
-                        </p>
-                    </div>
-
                     <div class="ref-stats">
-                        <div class="ref-stat-box">
-                            <small style="color:#666;">မိတ်ဆက်ပြီးသူ အရေအတွက်</small><br>
-                            <strong style="font-size:18px; color:#1a73e8;" id="ref-count-display">0 ဦး</strong>
-                        </div>
-                        <div class="ref-stat-box">
-                            <small style="color:#666;">ရရှိပြီး ဆုကြေးစုစုပေါင်း</small><br>
-                            <strong style="font-size:18px; color:#28a745;" id="ref-earned-display">0 Ks</strong>
-                        </div>
+                        <div class="ref-stat-box"><small style="color:#666;">Points</small><br><strong style="font-size:17px; color:#1a73e8;"><span id="ci-points-display">0</span>/500</strong></div>
+                        <div class="ref-stat-box"><small style="color:#666;">Streak</small><br><strong style="font-size:17px; color:#198754;">Day <span id="ci-streak-display">0</span>/7</strong></div>
                     </div>
-
-                    <label>သင့်ကိုယ်ပိုင် မိတ်ဆက်ကုဒ် (Random Invite Code):</label>
-                    <div class="invite-code-box">
-                        <div>
-                            <small style="color:#555;">အကောင့်သစ်ဖွင့်ရာတွင် ထည့်ရန်:</small><br>
-                            <strong style="font-size:18px; color:#0d47a1; letter-spacing:1px;" id="my-invite-code">--------</strong>
-                        </div>
-                        <button onclick="copyInviteCode()" style="width:auto; padding:7px 12px; font-size:12px; margin:0;">Copy Code</button>
+                    <div class="checkin-days-grid">
+                        <div class="day-pill" id="day-pill-1">D1</div>
+                        <div class="day-pill" id="day-pill-2">D2</div>
+                        <div class="day-pill" id="day-pill-3">D3</div>
+                        <div class="day-pill" id="day-pill-4">D4</div>
+                        <div class="day-pill" id="day-pill-5">D5</div>
+                        <div class="day-pill" id="day-pill-6">D6</div>
+                        <div class="day-pill day7" id="day-pill-7">D7<br>+100</div>
                     </div>
-
-                    <button class="btn-success" onclick="openShareSheet()" style="margin-top:8px;">📤 သူငယ်ချင်းထံ App Share မည်</button>
-                </div>
-
-                <!-- Order Proof & Community Groups Box -->
-                <div class="section-box">
-                    <div class="section-title">📢 ပို့ပြီးသား Data မှတ်တမ်းများ ကြည့်ရှုရန်</div>
-                    <p style="font-size:13px; color:#555; margin-top:0; margin-bottom:10px; line-height:1.5;">
-                        ဝယ်ယူထားသော Data / Bill ပို့ဆောင်ပြီးစီးကြောင်း ပြေစာမှတ်တမ်းများနှင့် အထူးပရိုမိုးရှင်းများကို အောက်ပါ Group နှင့် Channel များတွင် ဝင်ရောက်ကြည့်ရှုနိုင်ပါသည်—
-                    </p>
-
-                    <div class="note-box" style="margin-top:0; margin-bottom:10px; background:#fff3cd; border-color:#ffeeba; color:#856404;">
-                        ⚠️ <b>သတိပြုရန်:</b> Messenger Group သို့ ဝင်ရောက်ရန် <b>VPN</b> ချိတ်ဆက်ထားရန် လိုအပ်ပါသည်။
-                    </div>
-
-                    <a href="https://m.me/j/JFoQ9H0zgGZgAWT1/?send_source=gc%3Acopy_invite_link_t" target="_blank" class="social-link-btn btn-messenger">
-                        <span>🔵 Messenger Group သို့ ဝင်ရန် (VPN လိုအပ်)</span>
-                        <span>➔</span>
-                    </a>
-
-                    <a href="https://t.me/+wP-xWh_3t3E2M2Zl" target="_blank" class="social-link-btn btn-telegram">
-                        <span>✈️ Telegram Channel သို့ ဝင်ရန်</span>
-                        <span>➔</span>
-                    </a>
-                </div>
-            </div>
-
-            <!-- ==================== PAGE 5: DAILY 7-DAY CHECK-IN & SPIN WHEEL ==================== -->
-            <div id="page-rewards" class="hidden">
-                <!-- Daily 7-Day Check-in Section -->
-                <div class="section-box">
-                    <div class="section-title">📅 နေ့စဉ် 7-Day Check-in ဆုကြေး</div>
-                    <p style="font-size:13px; color:#555; margin:0 0 8px 0; line-height:1.5;">
-                        နေ့စဉ် ဝင်ရောက်နှိပ်ပြီး <b>၇ ရက်ပြည့်တိုင်း 100 Points</b> ရရှိပါမည်။<br>
-                        စုစုပေါင်း <b>500 Points ပြည့်သည်နှင့် Main Wallet ထဲသို့ 500 Ks အလိုအလျောက် (Auto) ဝင်ရောက်ပါမည်။</b>
-                    </p>
-
-                    <div class="ref-stats">
-                        <div class="ref-stat-box">
-                            <small style="color:#666;">လက်ရှိ စုဆောင်းမိသော Points</small><br>
-                            <strong style="font-size:18px; color:#1a73e8;"><span id="ci-points-display">0</span> / 500 Pts</strong>
-                        </div>
-                        <div class="ref-stat-box">
-                            <small style="color:#666;">လက်ရှိ ရက်ဆက်တိုက် (Streak)</small><br>
-                            <strong style="font-size:18px; color:#28a745;">Day <span id="ci-streak-display">0</span> / 7</strong>
-                        </div>
-                    </div>
-
-                    <div class="checkin-days-grid" id="checkin-days-grid">
-                        <div class="day-pill" id="day-pill-1">Day 1</div>
-                        <div class="day-pill" id="day-pill-2">Day 2</div>
-                        <div class="day-pill" id="day-pill-3">Day 3</div>
-                        <div class="day-pill" id="day-pill-4">Day 4</div>
-                        <div class="day-pill" id="day-pill-5">Day 5</div>
-                        <div class="day-pill" id="day-pill-6">Day 6</div>
-                        <div class="day-pill day7" id="day-pill-7">Day 7<br>+100P</div>
-                    </div>
-
                     <button id="checkin-btn" class="btn-success" onclick="submitDailyCheckin()">✅ ယနေ့ Check-in ဝင်မည်</button>
                 </div>
 
-                <!-- Spin Wheel Section -->
-                <div class="section-box">
-                    <div class="section-title">🎡 Lucky Spin Wheel ကံစမ်းမဲ</div>
-                    <div class="note-box" style="margin-top:0; margin-bottom:10px;">
-                        🎟 <b>Spin Ticket ရယူနည်း (တစ်ကြိမ်တည်း ငွေသွင်းမှု):</b><br>
-                        • <b>50,000 Ks</b> သွင်းလျှင် ➔ Ticket <b>1 ကဒ်</b><br>
-                        • <b>100,000 Ks</b> သွင်းလျှင် ➔ Ticket <b>2 ကဒ်</b><br>
-                        • <b>200,000 Ks</b> နှင့်အထက် ➔ Ticket <b>5 ကဒ်</b> Auto ရရှိပါမည်။
+                <!-- Hub Sub-Panel 2: Spin Wheel -->
+                <div id="hub-panel-spin" class="section-box hidden">
+                    <div class="section-title">🎡 Lucky Spin Wheel</div>
+                    <div class="note-box" style="margin:0 0 8px 0;">
+                        🎟 <b>50,000</b>=1 ကဒ် | <b>100,000</b>=2 ကဒ် | <b>200,000+</b>=5 ကဒ်
                     </div>
-
                     <div class="ref-stats">
-                        <div class="ref-stat-box">
-                            <small style="color:#666;">လက်ရှိ Spin Tickets</small><br>
-                            <strong style="font-size:18px; color:#ff6b00;"><span id="spin-tickets-display">0</span> ကဒ်</strong>
-                        </div>
-                        <div class="ref-stat-box">
-                            <small style="color:#666;">1G လက်ဆောင် Vouchers</small><br>
-                            <strong style="font-size:18px; color:#2e7d32;"><span id="free-1gb-display">0</span> စောင်</strong>
-                        </div>
+                        <div class="ref-stat-box"><small style="color:#666;">Spin Tickets</small><br><strong style="font-size:17px; color:#ff6b00;"><span id="spin-tickets-display">0</span> ကဒ်</strong></div>
+                        <div class="ref-stat-box"><small style="color:#666;">1G လက်ဆောင်</small><br><strong style="font-size:17px; color:#2e7d32;"><span id="free-1gb-display">0</span> စောင်</strong></div>
                     </div>
-
                     <div class="wheel-wrapper">
                         <div class="wheel-pointer">🔻</div>
-                        <canvas id="spin-wheel-canvas" width="620" height="620"></canvas>
+                        <canvas id="spin-wheel-canvas" width="600" height="600"></canvas>
                         <button id="spin-now-btn" class="wheel-center-btn" onclick="triggerSpinWheel()">SPIN</button>
                     </div>
+                    <div id="spin-result-banner" class="note-box hidden" style="text-align:center; font-weight:bold;"></div>
+                </div>
 
-                    <div id="spin-result-banner" class="note-box hidden" style="text-align:center; font-weight:bold; font-size:13.5px;"></div>
+                <!-- Hub Sub-Panel 3: Share & Channel -->
+                <div id="hub-panel-share" class="hidden">
+                    <div id="late-invite-box" class="section-box hidden" style="border:1.5px dashed #ff6b00;">
+                        <div class="section-title" style="color:#ff6b00;">🎁 Invite Code ဖြည့်ရန် (၂၄ နာရီအတွင်း)</div>
+                        <div class="input-group">
+                            <input type="text" id="late-invite-input" maxlength="10" style="text-transform:uppercase;" placeholder="Invite Code ထည့်ပါ">
+                            <button onclick="submitLateInvite()" style="background:#ff6b00;">ချိတ်ဆက်</button>
+                        </div>
+                    </div>
+
+                    <div class="section-box">
+                        <div class="ref-banner">
+                            <strong style="font-size:15px;">🎁 Share ပြီး 1,000 Ks ရယူပါ!</strong>
+                            <p style="margin:4px 0 0 0; font-size:12.5px;">သူငယ်ချင်းမှ ပထမဆုံး 10,000 Ks သွင်းပါက 1,000 Ks Auto ဝင်ပါမည်။</p>
+                        </div>
+                        <div class="ref-stats">
+                            <div class="ref-stat-box"><small style="color:#666;">မိတ်ဆက်ပြီး</small><br><strong style="font-size:17px; color:#1a73e8;" id="ref-count-display">0 ဦး</strong></div>
+                            <div class="ref-stat-box"><small style="color:#666;">ရရှိပြီးဆုကြေး</small><br><strong style="font-size:17px; color:#198754;" id="ref-earned-display">0 Ks</strong></div>
+                        </div>
+                        <div class="invite-code-box">
+                            <strong style="font-size:17px; color:#0d47a1;" id="my-invite-code">--------</strong>
+                            <button onclick="copyInviteCode()" style="width:auto; padding:6px 12px; font-size:12px; margin:0;">Copy Code</button>
+                        </div>
+                        <button class="btn-success" onclick="openShareSheet()">📤 သူငယ်ချင်းထံ App Share မည်</button>
+                    </div>
+
+                    <div class="section-box">
+                        <div class="section-title">📢 Order Proof Channel & Group</div>
+                        <a href="https://t.me/+wP-xWh_3t3E2M2Zl" target="_blank" class="social-link-btn btn-telegram">
+                            <span>✈️ Telegram Channel</span><span>➔</span>
+                        </a>
+                        <a href="https://m.me/j/JFoQ9H0zgGZgAWT1/?send_source=gc%3Acopy_invite_link_t" target="_blank" class="social-link-btn btn-messenger">
+                            <span>🔵 Messenger Group (VPN)</span><span>➔</span>
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            <!-- ==================== PAGE 6: WALLET ငွေဖြည့်သွင်းရန် (TOP-UP WITH AUTO OCR FILL) ==================== -->
+            <!-- ==================== PAGE 5: TOP-UP ==================== -->
             <div id="page-topup" class="hidden">
                 <div class="section-box">
-                    <div class="section-title">💳 Wallet ထဲသို့ ငွေဖြည့်သွင်းရန် (Top-up)</div>
-                    <div style="display:flex; gap:10px;">
+                    <div class="section-title">💳 Wallet ငွေဖြည့်ရန် (Top-up)</div>
+                    <div style="display:flex; gap:8px;">
                         <button onclick="selectPay('KPay')" style="background:#0056b3;">KBZPay</button>
                         <button onclick="selectPay('WavePay')" style="background:#e6a800; color:#000;">WavePay</button>
                     </div>
-
                     <div id="pay-details" class="hidden" style="margin-top:10px;">
                         <div class="pay-info-card">
-                            <p style="margin:4px 0;"><strong>Payment:</strong> <span id="pay-method-name" style="color:#1a73e8; font-weight:bold;"></span></p>
-                            <p style="margin:6px 0;"><strong>ငွေလွှဲနံပါတ်:</strong> <span style="font-size:16px; font-weight:bold;">09688022655</span> 
-                               <button onclick="copyNumber()" style="width:auto; padding:4px 10px; font-size:12px; margin-left:5px;">Copy</button>
-                            </p>
-                            <p style="margin:4px 0;"><strong>Acc Name:</strong> Htet Wai Yan</p>
+                            <strong><span id="pay-method-name" style="color:#1a73e8;"></span>:</strong> 09688022655 (Htet Wai Yan)
+                            <button onclick="copyNumber()" style="width:auto; padding:3px 9px; font-size:11.5px; margin-left:6px;">Copy</button>
                         </div>
-
-                        <label>ငွေလွှဲပြေစာ (Screenshot) ထည့်ရန် (ပုံရွေးတာနဲ့ Amount & ID Auto ဖြည့်ပေးပါမည်):</label>
                         <input type="file" id="receipt-file" accept="image/*" class="hidden" onchange="handleTopupReceiptSelect(this)">
                         <div id="topup-zone" class="upload-zone" onclick="document.getElementById('receipt-file').click()">
                             <span class="upload-icon">📸</span>
-                            <span class="upload-title" id="topup-fname">ပြေစာပုံ (Screenshot) ရွေးချယ်ရန် နှိပ်ပါ</span>
-                            <span class="upload-sub" id="topup-ocr-status">ပုံရွေးလိုက်သည်နှင့် ငွေပမာဏနှင့် ID ကို Auto ဖတ်ပေးပါမည်</span>
-                            <img id="topup-preview" class="preview-img hidden" alt="Receipt Preview">
+                            <span class="upload-title" id="topup-fname">ပြေစာပုံ ရွေးချယ်ရန် နှိပ်ပါ</span>
+                            <span class="upload-sub" id="topup-ocr-status">ပုံရွေးတာနဲ့ Amount & ID Auto ဖတ်ပေးပါမည်</span>
+                            <img id="topup-preview" class="preview-img hidden" alt="Preview">
                         </div>
-
-                        <label>သွင်းမည့် ငွေပမာဏ (Ks):</label>
-                        <input type="number" id="topup-amount" placeholder="ဥပမာ - 10000">
-                        
-                        <label>ပြေစာမှ လုပ်ငန်းစဉ်အမှတ် (နောက်ဆုံး ၆ လုံး - Auto ဖတ်ပေးပါမည်):</label>
-                        <input type="number" id="topup-tid" placeholder="Auto ဖြည့်ပေးပါမည် (သို့) ၆ လုံး ရိုက်ထည့်ပါ">
-                        
+                        <input type="number" id="topup-amount" placeholder="သွင်းမည့် ငွေပမာဏ (Ks)">
+                        <input type="number" id="topup-tid" placeholder="ပြေစာ ID နောက်ဆုံး ၆ လုံး (Auto ဖြည့်ပေးပါမည်)">
                         <button class="btn-success" id="upload-btn" onclick="submitReceipt()">✅ ပြေစာပို့မည် (Upload)</button>
                     </div>
                 </div>
             </div>
 
-            <!-- ==================== PAGE 7: WALLET ငွေထုတ်ရန် (WITHDRAW) ==================== -->
+            <!-- ==================== PAGE 6: WITHDRAW ==================== -->
             <div id="page-withdraw" class="hidden">
                 <div class="section-box">
-                    <div class="section-title">💸 Wallet ထဲမှ ငွေထုတ်ယူရန် (Withdraw)</div>
-                    <div class="note-box" style="margin-top:0; margin-bottom:10px;">
-                        ⚠️ အနည်းဆုံး <b>၅,၀၀၀ ကျပ် (5,000 Ks)</b> မှစ၍ ထုတ်ယူနိုင်ပါသည်။
-                    </div>
-
-                    <label>ငွေလက်ခံမည့် အမျိုးအစား:</label>
-                    <select id="wd-method">
-                        <option value="KBZPay">KBZPay</option>
-                        <option value="WavePay">WavePay</option>
-                    </select>
-
-                    <label>ထုတ်ယူမည့် ငွေပမာဏ (အနည်းဆုံး 5,000 Ks):</label>
-                    <input type="number" id="wd-amount" placeholder="ဥပမာ - 5000">
-
-                    <label>ငွေလက်ခံမည့် ဖုန်းနံပါတ်:</label>
-                    <input type="tel" id="wd-phone" placeholder="ဥပမာ - 09xxxxxxxxx">
-
-                    <label>ငွေလက်ခံမည့် အကောင့်နာမည် (Acc Name):</label>
-                    <input type="text" id="wd-name" placeholder="အကောင့်နာမည် အပြည့်အစုံ ရေးပါ">
-
-                    <button id="wd-submit-btn" onclick="submitWithdraw()" class="btn-success" style="margin-top:10px;">💸 ငွေထုတ်ယူမည်</button>
+                    <div class="section-title">💸 Wallet ငွေထုတ်ရန်</div>
+                    <div class="note-box">⚠️ အနည်းဆုံး <b>5,000 Ks</b> မှစ၍ ထုတ်ယူနိုင်ပါသည်။</div>
+                    <select id="wd-method"><option value="KBZPay">KBZPay</option><option value="WavePay">WavePay</option></select>
+                    <input type="number" id="wd-amount" placeholder="ထုတ်ယူမည့် ငွေပမာဏ (5,000+)">
+                    <input type="tel" id="wd-phone" placeholder="လက်ခံမည့် ဖုန်းနံပါတ်">
+                    <input type="text" id="wd-name" placeholder="လက်ခံမည့် Account Name">
+                    <button id="wd-submit-btn" onclick="submitWithdraw()" class="btn-success">💸 ငွေထုတ်ယူမည်</button>
                 </div>
             </div>
 
-            <!-- ==================== PAGE 8: HISTORY မှတ်တမ်း ==================== -->
+            <!-- ==================== PAGE 7: HISTORY ==================== -->
             <div id="page-history" class="hidden">
                 <div class="section-box">
-                    <div class="section-title">📜 ငွေဖြည့် / အသုံးပြုမှု မှတ်တမ်း (History)</div>
+                    <div class="section-title">📜 မှတ်တမ်း (History)</div>
                     <div class="filter-tabs">
                         <button id="filt-all" class="filter-btn active" onclick="setHistoryFilter('all')">အားလုံး</button>
                         <button id="filt-buy" class="filter-btn" onclick="setHistoryFilter('buy')">🛒 ဝယ်/ထုတ်/ပွဲ</button>
@@ -1017,66 +508,37 @@
                     </div>
                     <div id="history-list"><small style="color:#888;">မှတ်တမ်း မရှိသေးပါ။</small></div>
                 </div>
-                <button class="btn-danger" style="margin-top:10px;" onclick="logout()">🚪 အကောင့်မှထွက်ရန် (Logout)</button>
+                <button class="btn-danger" onclick="logout()">🚪 အကောင့်မှထွက်ရန် (Logout)</button>
             </div>
-
         </div>
     </div>
 
-    <!-- Forgot Password Contact Popup Modal -->
+    <!-- Modals -->
     <div id="forgotModal" class="announce-overlay">
         <div class="announce-box">
             <button class="announce-close-x" onclick="closeForgotModal()">✖</button>
             <h3 class="announce-title">🔑 Password မေ့နေပါသလား?</h3>
-            <p style="font-size:13px; color:#555; margin:0 0 12px 0;">
-                Password အသစ်ပြန်လည်ရယူရန် အောက်ပါ Admin အကောင့်များသို့ နှိပ်၍ ဆက်သွယ်ပေးပါ—
-            </p>
-            <a href="https://t.me/htet7701" target="_blank" class="social-link-btn btn-telegram" style="margin-bottom:8px;">
-                <span>✈️ Telegram: @htet7701</span>
-                <span>ဆက်သွယ်ရန် ➔</span>
-            </a>
-            <a href="viber://chat?number=%2B959764088902" onclick="copyViberNumber()" class="social-link-btn" style="background:linear-gradient(90deg, #7360f2, #59267c); margin-bottom:0;">
-                <span>📞 Viber: 09764088902</span>
-                <span>ဆက်သွယ်/Copy ➔</span>
-            </a>
+            <a href="https://t.me/htet7701" target="_blank" class="social-link-btn btn-telegram"><span>✈️ Telegram: @htet7701</span><span>➔</span></a>
+            <a href="viber://chat?number=%2B959764088902" onclick="copyViberNumber()" class="social-link-btn" style="background:#7360f2; margin-bottom:0;"><span>📞 Viber: 09764088902</span><span>➔</span></a>
         </div>
     </div>
 
-    <!-- Share App Bottom Sheet -->
     <div id="shareSheetModal" class="share-sheet-overlay" onclick="if(event.target===this) closeShareSheet()">
         <div class="share-sheet-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <strong style="font-size:16px; color:#0d47a1;">📤 App ကို သူငယ်ချင်းထံ Share မည်</strong>
-                <button onclick="closeShareSheet()" style="width:30px; height:30px; padding:0; margin:0; border-radius:50%; background:#f1f3f5; color:#333;">✖</button>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="color:#0d47a1;">📤 App Share မည်</strong>
+                <button onclick="closeShareSheet()" style="width:28px; height:28px; padding:0; margin:0; border-radius:50%; background:#f1f3f5; color:#333;">✖</button>
             </div>
-            <p style="font-size:12.5px; color:#555; margin:0 0 8px 0;">
-                သင့် Invite Code (<b id="sheet-invite-code" style="color:#1a73e8;"></b>) ပါဝင်သော လင့်ခ်ကို ရွေးချယ်ပေးပို့ပါ—
-            </p>
-
+            <p style="font-size:12px; color:#555; margin:6px 0;">Invite Code: <b id="sheet-invite-code" style="color:#1a73e8;"></b></p>
             <div class="share-apps-grid">
-                <a id="share-tg-btn" href="#" target="_blank" class="share-app-item">
-                    <span class="share-app-icon">✈️</span>
-                    <span>Telegram</span>
-                </a>
-                <a id="share-vb-btn" href="#" target="_blank" class="share-app-item">
-                    <span class="share-app-icon">📞</span>
-                    <span>Viber</span>
-                </a>
-                <div onclick="triggerSystemShare()" class="share-app-item">
-                    <span class="share-app-icon">📱</span>
-                    <span>More Apps</span>
-                </div>
-                <div onclick="copyShareMessage()" class="share-app-item" style="background:#eef6ff; border-color:#1a73e8; color:#0d47a1;">
-                    <span class="share-app-icon">📋</span>
-                    <span>Copy Link</span>
-                </div>
+                <a id="share-tg-btn" href="#" target="_blank" class="share-app-item"><span class="share-app-icon">✈️</span><span>Telegram</span></a>
+                <a id="share-vb-btn" href="#" target="_blank" class="share-app-item"><span class="share-app-icon">📞</span><span>Viber</span></a>
+                <div onclick="triggerSystemShare()" class="share-app-item"><span class="share-app-icon">📱</span><span>More</span></div>
+                <div onclick="copyShareMessage()" class="share-app-item" style="background:#eef6ff; color:#0d47a1;"><span class="share-app-icon">📋</span><span>Copy</span></div>
             </div>
-
-            <button class="btn-success" onclick="copyShareMessage()" style="margin-top:4px;">📋 Link နှင့် Invite Code ကို Copy ကူးမည်</button>
         </div>
     </div>
 
-    <!-- Announcement / Notice Popup Modal -->
     <div id="announceModal" class="announce-overlay">
         <div class="announce-box">
             <button class="announce-close-x" onclick="closeAnnouncement()">✖</button>
@@ -1085,46 +547,24 @@
         </div>
     </div>
 
-    <!-- Accept Match Modal Popup -->
     <div id="acceptModal" class="modal">
         <div class="modal-content">
-            <h3 style="color: #28a745; margin-top:0;">✅ MLBB ပွဲလက်ခံမည်</h3>
-            <p id="modalMatchInfo" style="color: #0d47a1; font-weight: bold; text-align: center; background:#eef6ff; padding:8px; border-radius:8px;"></p>
-            <p style="font-size:12px; color:#dc3545; text-align:center;">* လက်ခံပါက သင့် Wallet ထဲမှ ကြေးပမာဏ ဖြတ်တောက်ပါမည်။</p>
-            
-            <label>သင့် ဂိမ်းအိုင်ဒီ (Game ID):</label>
-            <input type="number" id="acceptGameId" placeholder="ဥပမာ - 987654321">
-
-            <label>ဆက်သွယ်ရန် (Tg / Viber / Ph No):</label>
-            <input type="text" id="acceptContact" placeholder="Admin ဆက်သွယ်ရန် ဖြည့်ပါ">
-
-            <button id="confirm-accept-btn" onclick="confirmAccept()" class="btn-success" style="margin-top: 10px;">ငွေချေပြီး လက်ခံမည်</button>
-            <button onclick="closeModal()" class="btn-secondary" style="margin-top: 6px;">ပိတ်မည်</button>
+            <h3 style="color:#198754; margin-top:0;">✅ MLBB ပွဲလက်ခံမည်</h3>
+            <p id="modalMatchInfo" style="color:#0d47a1; font-weight:bold; text-align:center; background:#eef6ff; padding:8px; border-radius:8px;"></p>
+            <input type="number" id="acceptGameId" placeholder="Game ID">
+            <input type="text" id="acceptContact" placeholder="ဆက်သွယ်ရန် (Tg / Viber / Ph)">
+            <button id="confirm-accept-btn" onclick="confirmAccept()" class="btn-success" style="margin-top:8px;">ငွေချေပြီး လက်ခံမည်</button>
+            <button onclick="closeModal()" class="btn-secondary">ပိတ်မည်</button>
         </div>
     </div>
 
-    <!-- Bottom Navigation Bar (5 Tabs) -->
+    <!-- Bottom Navigation (5 Clean Tabs) -->
     <div id="bottom-nav" class="bottom-nav hidden">
-        <button id="nav-shop" class="nav-item active" onclick="switchPage('shop')">
-            <span class="icon">🛒</span>
-            <span>Data/Bill</span>
-        </button>
-        <button id="nav-exchange" class="nav-item" onclick="switchPage('exchange')">
-            <span class="icon">💱</span>
-            <span>ငွေချိန်း</span>
-        </button>
-        <button id="nav-mlbb" class="nav-item" onclick="switchPage('mlbb')">
-            <span class="icon">🎮</span>
-            <span>MLBB ပွဲရှာ</span>
-        </button>
-        <button id="nav-share" class="nav-item" onclick="switchPage('share')">
-            <span class="icon">🎁</span>
-            <span>Share/GP</span>
-        </button>
-        <button id="nav-history" class="nav-item" onclick="switchPage('history')">
-            <span class="icon">📜</span>
-            <span>History</span>
-        </button>
+        <button id="nav-shop" class="nav-item active" onclick="switchPage('shop')"><span class="icon">🛒</span><span>Data/Bill</span></button>
+        <button id="nav-exchange" class="nav-item" onclick="switchPage('exchange')"><span class="icon">💱</span><span>ငွေချိန်း</span></button>
+        <button id="nav-mlbb" class="nav-item" onclick="switchPage('mlbb')"><span class="icon">🎮</span><span>MLBB</span></button>
+        <button id="nav-hub" class="nav-item" onclick="switchPage('hub')"><span class="icon">🎁</span><span>ဆုကြေး/Share</span></button>
+        <button id="nav-history" class="nav-item" onclick="switchPage('history')"><span class="icon">📜</span><span>History</span></button>
     </div>
 </div>
 
@@ -1132,55 +572,40 @@
     const API_URL = "https://data-seller-7pfm.onrender.com";
     const CLIENT_OCR_KEY = "K8909142741377488957";
 
-    // Spin Wheel (10 Slots) အတိအကျ:
-    // 100ks / 300ks / Thank U 😄 / 50ks / ကြိုက်နှစ်သက်ရာ 1Gလက်ဆောင် / Thank U😃 / 500ks / 150ks / 500ks / Thank U😃
     const WHEEL_SLOTS = [
-        { id: 0, label: "100ks", color: "#1e88e5", textColor: "#ffffff" },
-        { id: 1, label: "300ks", color: "#fb8c00", textColor: "#ffffff" },
-        { id: 2, label: "Thank U 😄", color: "#78909c", textColor: "#ffffff" },
-        { id: 3, label: "50ks", color: "#43a047", textColor: "#ffffff" },
-        { id: 4, label: "ကြိုက်နှစ်သက်ရာ\n1Gလက်ဆောင်", color: "#8e24aa", textColor: "#ffffff" },
-        { id: 5, label: "Thank U😃", color: "#90a4ae", textColor: "#ffffff" },
-        { id: 6, label: "500ks", color: "#e53935", textColor: "#ffffff" },
-        { id: 7, label: "150ks", color: "#00897b", textColor: "#ffffff" },
-        { id: 8, label: "500ks", color: "#d81b60", textColor: "#ffffff" },
-        { id: 9, label: "Thank U😃", color: "#607d8b", textColor: "#ffffff" }
+        { id: 0, label: "100ks", color: "#1e88e5", textColor: "#fff" },
+        { id: 1, label: "300ks", color: "#fb8c00", textColor: "#fff" },
+        { id: 2, label: "Thank U 😄", color: "#78909c", textColor: "#fff" },
+        { id: 3, label: "50ks", color: "#43a047", textColor: "#fff" },
+        { id: 4, label: "ကြိုက်နှစ်သက်ရာ\n1Gလက်ဆောင်", color: "#8e24aa", textColor: "#fff" },
+        { id: 5, label: "Thank U😃", color: "#90a4ae", textColor: "#fff" },
+        { id: 6, label: "500ks", color: "#e53935", textColor: "#fff" },
+        { id: 7, label: "150ks", color: "#00897b", textColor: "#fff" },
+        { id: 8, label: "500ks", color: "#d81b60", textColor: "#fff" },
+        { id: 9, label: "Thank U😃", color: "#607d8b", textColor: "#fff" }
     ];
 
     let packages = {};
     const heroes = [
-        "Aamon", "Akai", "Aldous", "Alice", "Alpha", "Alucard", "Angela", "Argus", "Arlott", "Atlas", 
-        "Aulus", "Aurora", "Badang", "Balmond", "Bane", "Barats", "Baxia", "Beatrix", "Belerick", "Benedetta", 
-        "Brody", "Bruno", "Carmilla", "Cecilion", "Chang'e", "Chip", "Chou", "Cici", "Clint", "Cyclops", 
-        "Diggie", "Dyrroth", "Edith", "Estes", "Eudora", "Fanny", "Faramis", "Franco", "Fredrinn", "Freya", 
-        "Gatotkaca", "Gloo", "Gord", "Granger", "Guinevere", "Gusion", "Hanabi", "Hanzo", "Harith", "Harley", 
-        "Hayabusa", "Helcurt", "Hilda", "Hirara", "Hylos", "Irithel", "Ixia", "Jawhead", "Johnson", "Joy", 
-        "Julian", "Kadita", "Kagura", "Kaja", "Karina", "Karrie", "Khaleed", "Khufra", "Kimmy", "Lancelot", 
-        "Lapu-Lapu", "Layla", "Leomord", "Lesley", "Ling", "Lolita", "Lukas", "Lunox", "Luo Yi", "Lylia", 
-        "Martis", "Masha", "Mathilda", "Melissa", "Minotaur", "Minsitthar", "Miya", "Moskov", "Nana", "Natalia", 
-        "Natan", "Nolan", "Novaria", "Odette", "Paquito", "Pharsa", "Phoveus", "Popol and Kupa", "Rafaela", "Roger", 
-        "Ruby", "Saber", "Selena", "Silvanna", "Sun", "Suyou", "Terizla", "Thamuz", "Tigreal", "Uranus", 
-        "Vale", "Valentina", "Valir", "Vexana", "Wanwan", "X.Borg", "Xavier", "Yi Sun-shin", "Yin", "Yu Zhong", 
-        "Yve", "Zhask", "Zhuxin", "Zilong"
+        "Aamon","Akai","Aldous","Alice","Alpha","Alucard","Angela","Argus","Arlott","Atlas",
+        "Aulus","Aurora","Badang","Balmond","Bane","Barats","Baxia","Beatrix","Belerick","Benedetta",
+        "Brody","Bruno","Carmilla","Cecilion","Chang'e","Chip","Chou","Cici","Clint","Cyclops",
+        "Diggie","Dyrroth","Edith","Estes","Eudora","Fanny","Faramis","Franco","Fredrinn","Freya",
+        "Gatotkaca","Gloo","Gord","Granger","Guinevere","Gusion","Hanabi","Hanzo","Harith","Harley",
+        "Hayabusa","Helcurt","Hilda","Hirara","Hylos","Irithel","Ixia","Jawhead","Johnson","Joy",
+        "Julian","Kadita","Kagura","Kaja","Karina","Karrie","Khaleed","Khufra","Kimmy","Lancelot",
+        "Lapu-Lapu","Layla","Leomord","Lesley","Ling","Lolita","Lukas","Lunox","Luo Yi","Lylia",
+        "Martis","Masha","Mathilda","Melissa","Minotaur","Minsitthar","Miya","Moskov","Nana","Natalia",
+        "Natan","Nolan","Novaria","Odette","Paquito","Pharsa","Phoveus","Popol and Kupa","Rafaela","Roger",
+        "Ruby","Saber","Selena","Silvanna","Sun","Suyou","Terizla","Thamuz","Tigreal","Uranus",
+        "Vale","Valentina","Valir","Vexana","Wanwan","X.Borg","Xavier","Yi Sun-shin","Yin","Yu Zhong",
+        "Yve","Zhask","Zhuxin","Zilong"
     ];
 
-    let isLoginMode = true;
-    let currentUser = null;
-    let currentInviteCode = "";
-    let currentOperator = 'mytel';
-    let currentSubCat = 'mytel_normal';
-    let selectedExchangeType = 'Wave to KPay';
-    let autoRefreshTimer = null;
-    let allHistoryItems = [];
-    let historyFilter = 'all';
-    let wheelAngleRad = 0;
-    let isSpinning = false;
-    let dismissedAlertText = "";
-
-    // MLBB Variables
-    let currentMode = "1v1";
-    let rulesArray = [];
-    let selectedMatchId = null;
+    let isLoginMode = true, currentUser = null, currentInviteCode = "", currentOperator = 'mytel', currentSubCat = 'mytel_normal';
+    let selectedExchangeType = 'Wave to KPay', autoRefreshTimer = null, allHistoryItems = [], historyFilter = 'all';
+    let wheelAngleRad = 0, isSpinning = false, dismissedAlertText = "";
+    let currentMode = "1v1", rulesArray = [], selectedMatchId = null;
 
     window.addEventListener('DOMContentLoaded', () => {
         const savedPhone = localStorage.getItem('easydata_saved_phone');
@@ -1196,71 +621,27 @@
     function drawSpinWheel(rotationRad) {
         const canvas = document.getElementById('spin-wheel-canvas');
         if (!canvas) return;
-        const ctx = canvas.getContext('2d');
-        const cx = canvas.width / 2;
-        const cy = canvas.height / 2;
-        const radius = cx - 8;
-        const numSlots = WHEEL_SLOTS.length;
-        const arc = (2 * Math.PI) / numSlots;
-
+        const ctx = canvas.getContext('2d'), cx = canvas.width / 2, cy = canvas.height / 2, radius = cx - 8;
+        const arc = (2 * Math.PI) / WHEEL_SLOTS.length;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        for (let i = 0; i < numSlots; i++) {
-            const slot = WHEEL_SLOTS[i];
-            const startAngle = rotationRad + i * arc - Math.PI / 2;
-            const endAngle = startAngle + arc;
-
-            ctx.beginPath();
-            ctx.moveTo(cx, cy);
-            ctx.arc(cx, cy, radius, startAngle, endAngle);
-            ctx.closePath();
-            ctx.fillStyle = slot.color;
-            ctx.fill();
-
-            ctx.lineWidth = 3;
-            ctx.strokeStyle = "#ffffff";
-            ctx.stroke();
-
-            ctx.save();
-            ctx.translate(cx, cy);
-            ctx.rotate(startAngle + arc / 2);
-            ctx.textAlign = "right";
-            ctx.fillStyle = slot.textColor;
-
+        for (let i = 0; i < WHEEL_SLOTS.length; i++) {
+            const slot = WHEEL_SLOTS[i], start = rotationRad + i * arc - Math.PI / 2, end = start + arc;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, radius, start, end); ctx.closePath();
+            ctx.fillStyle = slot.color; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#fff"; ctx.stroke();
+            ctx.save(); ctx.translate(cx, cy); ctx.rotate(start + arc / 2); ctx.textAlign = "right"; ctx.fillStyle = slot.textColor;
             const lines = slot.label.split("\n");
-            if (lines.length > 1) {
-                ctx.font = "bold 20px sans-serif";
-                ctx.fillText(lines[0], radius - 22, -6);
-                ctx.fillText(lines[1], radius - 22, 18);
-            } else {
-                ctx.font = "bold 24px sans-serif";
-                ctx.fillText(slot.label, radius - 24, 8);
-            }
+            if (lines.length > 1) { ctx.font = "bold 19px sans-serif"; ctx.fillText(lines[0], radius - 20, -6); ctx.fillText(lines[1], radius - 20, 17); }
+            else { ctx.font = "bold 23px sans-serif"; ctx.fillText(slot.label, radius - 22, 8); }
             ctx.restore();
         }
     }
 
-    function togglePasswordVisibility(inputId, iconEl) {
-        const inp = document.getElementById(inputId);
-        if (inp.type === "password") {
-            inp.type = "text";
-            iconEl.innerText = "🙈";
-        } else {
-            inp.type = "password";
-            iconEl.innerText = "👁️";
-        }
-    }
-
-    function openForgotModal() {
-        document.getElementById('forgotModal').style.display = "flex";
-    }
-    function closeForgotModal() {
-        document.getElementById('forgotModal').style.display = "none";
-    }
-    function copyViberNumber() {
-        navigator.clipboard.writeText("09764088902");
-        alert("Viber နံပါတ် 09764088902 ကို Copy ကူးပြီးပါပြီ!");
-    }
+    function togglePasswordVisibility(id, el) { const i = document.getElementById(id); i.type = i.type === "password" ? "text" : "password"; el.innerText = i.type === "password" ? "👁️" : "🙈"; }
+    function openForgotModal() { document.getElementById('forgotModal').style.display = "flex"; }
+    function closeForgotModal() { document.getElementById('forgotModal').style.display = "none"; }
+    function copyViberNumber() { navigator.clipboard.writeText("09764088902"); alert("Viber 09764088902 Copy ကူးပြီးပါပြီ!"); }
+    function closeAnnouncement() { document.getElementById('announceModal').style.display = "none"; }
+    function dismissInAppAlert() { dismissedAlertText = document.getElementById('inapp-alert-text').innerText; document.getElementById('inapp-alert-box').classList.add('hidden'); }
 
     async function showLoginAnnouncement() {
         try {
@@ -1276,133 +657,30 @@
         } catch (e) {}
     }
 
-    function closeAnnouncement() {
-        document.getElementById('announceModal').style.display = "none";
-    }
-
-    function dismissInAppAlert() {
-        dismissedAlertText = document.getElementById('inapp-alert-text').innerText;
-        document.getElementById('inapp-alert-box').classList.add('hidden');
-    }
-
-    // Smart Upload Preview Function
-    function previewReceipt(input, zoneId, previewId, textId) {
-        const zone = document.getElementById(zoneId);
-        const preview = document.getElementById(previewId);
-        const label = document.getElementById(textId);
-
-        if (input.files && input.files[0]) {
-            const file = input.files[0];
-            zone.classList.add('has-file');
-            label.innerText = "✅ ရွေးချယ်ပြီး: " + file.name;
-            label.style.color = "#155724";
-
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                preview.src = e.target.result;
-                preview.classList.remove('hidden');
-            };
-            reader.readAsDataURL(file);
-        } else {
-            resetUploadZone(zoneId, previewId, textId);
-        }
-    }
-
-    // Top-up Receipt Auto-Fill Amount & TID via OCR
-    async function handleTopupReceiptSelect(input) {
-        previewReceipt(input, 'topup-zone', 'topup-preview', 'topup-fname');
-        const statusEl = document.getElementById('topup-ocr-status');
-        if (!input.files || !input.files[0]) {
-            statusEl.innerText = "ပုံရွေးလိုက်သည်နှင့် ငွေပမာဏနှင့် ID ကို Auto ဖတ်ပေးပါမည်";
-            return;
-        }
-
-        statusEl.innerText = "⏳ ပြေစာထဲမှ ငွေပမာဏနှင့် ID ကို Auto ဖတ်နေပါသည်...";
-        statusEl.style.color = "#1a73e8";
-
-        try {
-            const fd = new FormData();
-            fd.append("file", input.files[0]);
-            fd.append("apikey", CLIENT_OCR_KEY);
-            fd.append("language", "eng");
-            fd.append("isOverlayRequired", "false");
-            fd.append("scale", "true");
-            fd.append("OCREngine", "2");
-
-            const res = await fetch("https://api.ocr.space/parse/image", { method: "POST", body: fd });
-            const data = await res.json();
-            const parsedResults = data.ParsedResults || [];
-            const rawText = parsedResults.map(r => r.ParsedText || "").join("\n");
-
-            if (rawText) {
-                const cleanText = rawText.replace(/,/g, "");
-                const lowerText = cleanText.toLowerCase();
-
-                const labeledTid = lowerText.match(/(?:transaction\s*id|trans\s*id|txn\s*id|ref(?:erence)?\s*(?:no|id)?|လုပ်ငန်းစဉ်အမှတ်)[:.\s#-]*(\d{6,25})/);
-                const allNums = cleanText.match(/\d{6,25}/g) || [];
-                const nonPhones = allNums.filter(t => !(t.startsWith("09") && t.length >= 9 && t.length <= 11));
-
-                let fullTid = "";
-                if (labeledTid) fullTid = labeledTid[1];
-                else if (nonPhones.length > 0) fullTid = nonPhones.reduce((a, b) => a.length >= b.length ? a : b);
-                else if (allNums.length > 0) fullTid = allNums[allNums.length - 1];
-
-                if (fullTid && fullTid.length >= 6) {
-                    document.getElementById('topup-tid').value = fullTid.slice(-6);
-                }
-
-                const amtMatch = lowerText.match(/(?:amount|ပမာဏ|transferred)?[:\s-]*(\d{3,9})(?:\.00)?\s*(?:ks|mmk|kyat|ကျပ်)/);
-                if (amtMatch && amtMatch[1]) {
-                    document.getElementById('topup-amount').value = parseInt(amtMatch[1], 10);
-                }
-
-                statusEl.innerText = "✅ ပြေစာမှ ငွေပမာဏနှင့် ID ကို Auto ဖြည့်ပြီးပါပြီ (မှန်/မမှန် စစ်ဆေးပါ)";
-                statusEl.style.color = "#155724";
-            } else {
-                statusEl.innerText = "⚠️ ပုံထဲမှ စာသားဖတ်မရပါ (ကိုယ်တိုင် ရိုက်ထည့်နိုင်ပါသည်)";
-                statusEl.style.color = "#856404";
-            }
-        } catch (e) {
-            statusEl.innerText = "⚠️ လိုင်းနှေးနေပါသဖြင့် ငွေပမာဏ ရိုက်ထည့်ပြီး တိုက်ရိုက်တင်နိုင်ပါသည်";
-            statusEl.style.color = "#856404";
-        }
-    }
-
-    function resetUploadZone(zoneId, previewId, textId) {
-        const zone = document.getElementById(zoneId);
-        const preview = document.getElementById(previewId);
-        const label = document.getElementById(textId);
-        if (zone) zone.classList.remove('has-file');
-        if (preview) { preview.src = ""; preview.classList.add('hidden'); }
-        if (label) {
-            label.innerText = "ပြေစာပုံ (Screenshot) ရွေးချယ်ရန် နှိပ်ပါ";
-            label.style.color = "#0d47a1";
-        }
-    }
-
-    function switchPage(pageName) {
-        ['shop', 'exchange', 'mlbb', 'share', 'rewards', 'topup', 'withdraw', 'history'].forEach(p => {
-            const el = document.getElementById(`page-${p}`);
-            if (el) el.classList.add('hidden');
-            const navEl = document.getElementById(`nav-${p}`);
-            if (navEl) navEl.classList.remove('active');
+    function switchPage(page) {
+        ['shop','exchange','mlbb','hub','topup','withdraw','history'].forEach(p => {
+            document.getElementById(`page-${p}`)?.classList.add('hidden');
+            document.getElementById(`nav-${p}`)?.classList.remove('active');
         });
-        document.getElementById(`page-${pageName}`).classList.remove('hidden');
-        const activeNav = document.getElementById(`nav-${pageName}`);
-        if (activeNav) activeNav.classList.add('active');
+        document.getElementById(`page-${page}`).classList.remove('hidden');
+        document.getElementById(`nav-${page}`)?.classList.add('active');
+        if (page === 'hub') drawSpinWheel(wheelAngleRad);
+        if (page === 'mlbb') fetchLiveMatches();
+        if (page === 'history' || page === 'hub') syncUserData();
+    }
 
-        if (pageName === 'rewards') drawSpinWheel(wheelAngleRad);
-        if (pageName === 'mlbb') fetchLiveMatches();
-        if (pageName === 'history' || pageName === 'share' || pageName === 'rewards') syncUserData();
+    function switchHubTab(tab) {
+        ['checkin','spin','share'].forEach(t => {
+            document.getElementById(`hub-tab-${t}`).classList.toggle('active', t === tab);
+            document.getElementById(`hub-panel-${t}`).classList.toggle('hidden', t !== tab);
+        });
+        if (tab === 'spin') drawSpinWheel(wheelAngleRad);
     }
 
     async function fetchServerPackages() {
         try {
             const res = await fetch(`${API_URL}/packages`);
-            if (res.ok) {
-                packages = await res.json();
-                if (currentUser) loadSubPackages(currentSubCat);
-            }
+            if (res.ok) { packages = await res.json(); if (currentUser) loadSubPackages(currentSubCat); }
         } catch (e) {}
     }
     fetchServerPackages();
@@ -1410,13 +688,12 @@
     function toggleAuthMode() {
         isLoginMode = !isLoginMode;
         document.getElementById('auth-back-bar').classList.toggle('hidden', isLoginMode);
-        document.getElementById('auth-title').innerText = isLoginMode ? "Welcome To Easy Data 🤝" : "Easy Data နှင့် ပူးပေါင်းမည်";
-        document.getElementById('auth-subtitle').innerText = isLoginMode ? "ဆက်လက်အသုံးပြုဖို့ အကောင့်ဝင်ပါ" : "အသုံးပြုဖို့ အကောင့်အသစ်ဖွင့်ပါ";
+        document.getElementById('auth-title').innerText = isLoginMode ? "Easy Data 🤝" : "အကောင့်အသစ်ဖွင့်မည်";
+        document.getElementById('auth-subtitle').innerText = isLoginMode ? "ဆက်လက်အသုံးပြုဖို့ အကောင့်ဝင်ပါ" : "အသုံးပြုဖို့ အချက်အလက်ဖြည့်ပါ";
         document.getElementById('auth-btn').innerText = isLoginMode ? "ဝင်မည် (Login)" : "အကောင့်ဖွင့်မည် (Register)";
         document.getElementById('confirm-pass-box').classList.toggle('hidden', isLoginMode);
         document.getElementById('ref-input-box').classList.toggle('hidden', isLoginMode);
         document.getElementById('login-options-row').classList.toggle('hidden', !isLoginMode);
-
         document.getElementById('auth-bottom-switch').innerHTML = isLoginMode
             ? `အကောင့်မရှိသေးဘူးလား? <span onclick="toggleAuthMode()">စာရင်းသွင်းမည်</span>`
             : `အကောင့်ရှိပြီးသားလား? <span onclick="toggleAuthMode()">ဝင်မည်</span>`;
@@ -1427,57 +704,23 @@
         const pass = document.getElementById('auth-pass').value.trim();
         const passConfirm = document.getElementById('auth-pass-confirm').value.trim();
         const refCode = document.getElementById('auth-ref').value.trim().toUpperCase();
-
-        if (!phone || !pass) return alert("ဖုန်းနံပါတ်နှင့် Password ပြည့်စုံစွာထည့်ပါ။");
-
+        if (!phone || !pass) return alert("ဖုန်းနံပါတ်နှင့် Password ထည့်ပါ။");
         if (!isLoginMode) {
-            if (!/^09\d{7,9}$/.test(phone)) {
-                return alert("⚠️ ဖုန်းနံပါတ် မှားယွင်းနေပါသည်။\n09 ဖြင့်စသော ဂဏန်းသီးသန့် (၉ လုံး မှ ၁၁ လုံးအတွင်း) သာ ရိုက်ထည့်ပါ။");
-            }
-            if (pass !== passConfirm) {
-                return alert("⚠️ လျှို့ဝှက်နံပါတ် (Password) နှစ်ခု တူညီမှု မရှိပါ။ ပြန်လည်စစ်ဆေးပါ။");
-            }
+            if (!/^09\d{7,9}$/.test(phone)) return alert("09 ဖြင့်စသော ဖုန်းနံပါတ် မှန်ကန်စွာ ထည့်ပါ။");
+            if (pass !== passConfirm) return alert("Password နှစ်ခု မတူပါ။");
         }
-
-        const btn = document.getElementById('auth-btn');
-        btn.innerText = "ခေတ္တစောင့်ပါ...";
-
+        const btn = document.getElementById('auth-btn'); btn.innerText = "ခေတ္တစောင့်ပါ...";
         try {
-            const res = await fetch(`${API_URL}/auth`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    mode: isLoginMode ? "login" : "register",
-                    phone: phone,
-                    password: pass,
-                    ref_code: refCode
-                })
-            });
+            const res = await fetch(`${API_URL}/auth`, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({mode: isLoginMode?"login":"register", phone, password: pass, ref_code: refCode}) });
             const data = await res.json();
             if (data.status === "success") {
                 if (isLoginMode) {
-                    if (document.getElementById('remember-me').checked) {
-                        localStorage.setItem('easydata_saved_phone', phone);
-                        localStorage.setItem('easydata_saved_pass', pass);
-                    } else {
-                        localStorage.removeItem('easydata_saved_phone');
-                        localStorage.removeItem('easydata_saved_pass');
-                    }
-                    currentUser = phone;
-                    currentInviteCode = data.invite_code || "";
-                    enterDashboard(data.balance);
-                } else {
-                    alert(data.msg);
-                    document.getElementById('auth-pass-confirm').value = "";
-                    document.getElementById('auth-ref').value = "";
-                    toggleAuthMode();
-                }
-            } else {
-                alert(data.msg);
-            }
-        } catch (err) {
-            alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
-        }
+                    if (document.getElementById('remember-me').checked) { localStorage.setItem('easydata_saved_phone', phone); localStorage.setItem('easydata_saved_pass', pass); }
+                    else { localStorage.removeItem('easydata_saved_phone'); localStorage.removeItem('easydata_saved_pass'); }
+                    currentUser = phone; currentInviteCode = data.invite_code || ""; enterDashboard(data.balance);
+                } else { alert(data.msg); toggleAuthMode(); }
+            } else alert(data.msg);
+        } catch (e) { alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။"); }
         btn.innerText = isLoginMode ? "ဝင်မည် (Login)" : "အကောင့်ဖွင့်မည် (Register)";
     }
 
@@ -1485,23 +728,11 @@
         document.getElementById('auth-screen').classList.add('hidden');
         document.getElementById('main-screen').classList.remove('hidden');
         document.getElementById('bottom-nav').classList.remove('hidden');
-        document.getElementById('user-display').innerText = "Acc ID: " + currentUser;
-        document.getElementById('my-invite-code').innerText = currentInviteCode || "Loading...";
+        document.getElementById('user-display').innerText = "Acc: " + currentUser;
         document.getElementById('balance-display').innerText = bal.toLocaleString() + " Ks";
-        
-        switchPage('shop');
-        fetchServerPackages();
-        selectOperator('mytel');
-        selectMode('1v1');
-        syncUserData();
-        fetchLiveMatches();
-        showLoginAnnouncement();
-
+        switchPage('shop'); fetchServerPackages(); selectOperator('mytel'); selectMode('1v1'); syncUserData(); fetchLiveMatches(); showLoginAnnouncement();
         if (autoRefreshTimer) clearInterval(autoRefreshTimer);
-        autoRefreshTimer = setInterval(() => {
-            syncUserData();
-            fetchLiveMatches();
-        }, 5000);
+        autoRefreshTimer = setInterval(() => { syncUserData(); fetchLiveMatches(); }, 5000);
     }
 
     async function syncUserData() {
@@ -1510,75 +741,32 @@
             const res = await fetch(`${API_URL}/user_data/${currentUser}`);
             const data = await res.json();
             document.getElementById('balance-display').innerText = data.balance.toLocaleString() + " Ks";
-            document.getElementById('ref-count-display').innerText = (data.ref_count || 0) + " ဦး";
-            document.getElementById('ref-earned-display').innerText = (data.ref_earned || 0).toLocaleString() + " Ks";
-
-            const pts = data.points || 0;
-            const streak = data.checkin_streak || 0;
-            const tickets = data.spin_tickets || 0;
-            const free1gb = data.free_1gb_vouchers || 0;
-
+            const pts = data.points || 0, streak = data.checkin_streak || 0, tickets = data.spin_tickets || 0, free1gb = data.free_1gb_vouchers || 0;
             document.getElementById('badge-points').innerText = pts;
             document.getElementById('badge-tickets').innerText = tickets;
             document.getElementById('badge-1gb').innerText = free1gb;
-
-            document.getElementById('quick-checkin-sub').innerText = `Day ${streak}/7 (${pts}/500 Pts)`;
-            document.getElementById('quick-spin-sub').innerText = `Tickets: ${tickets} ကဒ် (${tickets > 0 ? 'ယခုလှည့်မည်!' : '50k+ သွင်းရန်'})`;
-
             document.getElementById('ci-points-display').innerText = pts;
             document.getElementById('ci-streak-display').innerText = streak;
             document.getElementById('spin-tickets-display').innerText = tickets;
             document.getElementById('free-1gb-display').innerText = free1gb;
-
-            for (let d = 1; d <= 7; d++) {
-                const pill = document.getElementById(`day-pill-${d}`);
-                if (pill) {
-                    if (d <= streak) pill.classList.add('done');
-                    else pill.classList.remove('done');
-                }
-            }
-
+            document.getElementById('ref-count-display').innerText = (data.ref_count || 0) + " ဦး";
+            document.getElementById('ref-earned-display').innerText = (data.ref_earned || 0).toLocaleString() + " Ks";
+            for (let d = 1; d <= 7; d++) document.getElementById(`day-pill-${d}`)?.classList.toggle('done', d <= streak);
             const ciBtn = document.getElementById('checkin-btn');
-            if (data.checked_in_today) {
-                ciBtn.innerText = "✅ ယနေ့ Check-in ဝင်ပြီးပါပြီ (မနက်ဖြန်မှ ထပ်ဝင်ပါ)";
-                ciBtn.style.background = "#6c757d";
-            } else {
-                ciBtn.innerText = "✅ ယနေ့ Check-in ဝင်မည်";
-                ciBtn.style.background = "#28a745";
-            }
-
-            const vBox = document.getElementById('voucher-use-banner');
-            if (free1gb > 0) {
-                vBox.classList.remove('hidden');
-                document.getElementById('voucher-count-shop').innerText = free1gb;
-            } else {
-                vBox.classList.add('hidden');
-                document.getElementById('use-free-1gb-checkbox').checked = false;
-            }
-
+            ciBtn.innerText = data.checked_in_today ? "✅ ယနေ့ Check-in ဝင်ပြီးပါပြီ" : "✅ ယနေ့ Check-in ဝင်မည်";
+            ciBtn.style.background = data.checked_in_today ? "#6c757d" : "#198754";
+            document.getElementById('voucher-use-banner').classList.toggle('hidden', free1gb <= 0);
+            document.getElementById('voucher-count-shop').innerText = free1gb;
             const savedNums = data.saved_numbers || [];
-            const savedWrap = document.getElementById('saved-numbers-wrapper');
-            const savedList = document.getElementById('saved-numbers-list');
-            if (savedNums.length > 0) {
-                savedWrap.classList.remove('hidden');
-                savedList.innerHTML = savedNums.map(num => `<button type="button" class="saved-chip" onclick="pickSavedNumber('${num}')">📞 ${num}</button>`).join('');
-            } else {
-                savedWrap.classList.add('hidden');
-            }
-
+            document.getElementById('saved-numbers-wrapper').classList.toggle('hidden', savedNums.length === 0);
+            document.getElementById('saved-numbers-list').innerHTML = savedNums.map(n => `<button type="button" class="saved-chip" onclick="pickSavedNumber('${n}')">${n}</button>`).join('');
             document.getElementById('late-invite-box').classList.toggle('hidden', !data.can_bind_invite);
-
             if (data.latest_alert && data.latest_alert !== dismissedAlertText) {
                 document.getElementById('inapp-alert-text').innerText = data.latest_alert;
                 document.getElementById('inapp-alert-box').classList.remove('hidden');
             }
-
-            if (data.invite_code) {
-                currentInviteCode = data.invite_code;
-                document.getElementById('my-invite-code').innerText = currentInviteCode;
-            }
-            allHistoryItems = data.history || [];
-            renderHistory();
+            if (data.invite_code) { currentInviteCode = data.invite_code; document.getElementById('my-invite-code').innerText = currentInviteCode; }
+            allHistoryItems = data.history || []; renderHistory();
         } catch (e) {}
     }
 
@@ -1589,751 +777,234 @@
         else if (num.startsWith('099')) selectOperator('u9');
     }
 
-    // ==================== DAILY CHECK-IN & 2.0s MULTI-STAGE SPIN WHEEL ====================
     async function submitDailyCheckin() {
-        const btn = document.getElementById('checkin-btn');
-        btn.innerText = "လုပ်ဆောင်နေပါသည်...";
         try {
-            const res = await fetch(`${API_URL}/daily_checkin`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ user_phone: currentUser })
-            });
-            const data = await res.json();
-            alert(data.msg);
-            syncUserData();
-        } catch (e) {
-            alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
-        }
+            const res = await fetch(`${API_URL}/daily_checkin`, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({user_phone: currentUser}) });
+            const data = await res.json(); alert(data.msg); syncUserData();
+        } catch (e) { alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။"); }
     }
 
-    // 2.0 sec Multi-Stage Deceleration:
-    // 0.0s - 0.8s: Fast (1.0x)
-    // 0.8s - 1.6s: Gradual slow down (1.0x -> 0.3x)
-    // 1.6s - 1.8s: 0.3x speed
-    // 1.8s - 2.0s: 0.2x speed until exact stop
     function getSpinProgressAtTime(tMs) {
-        if (tMs <= 0) return 0;
-        if (tMs >= 2000) return 1;
-
-        const d1 = 0.80; // 0.0s - 0.8s at 1.0x
-        const d2 = 0.52; // 0.8s - 1.6s avg 0.65x
-        const d3 = 0.06; // 1.6s - 1.8s at 0.3x
-        const d4 = 0.04; // 1.8s - 2.0s at 0.2x
-        const totalD = d1 + d2 + d3 + d4; // 1.42
-
+        if (tMs <= 0) return 0; if (tMs >= 2000) return 1;
+        const d1 = 0.80, d2 = 0.52, d3 = 0.06, d4 = 0.04, totalD = 1.42;
         let raw = 0;
-        if (tMs <= 800) {
-            raw = (tMs / 1000) * 1.0;
-        } else if (tMs <= 1600) {
-            const u = (tMs - 800) / 800;
-            raw = d1 + (0.8 * (1.0 * u - 0.35 * u * u));
-        } else if (tMs <= 1800) {
-            raw = d1 + d2 + ((tMs - 1600) / 1000) * 0.3;
-        } else {
-            raw = d1 + d2 + d3 + ((tMs - 1800) / 1000) * 0.2;
-        }
+        if (tMs <= 800) raw = (tMs / 1000) * 1.0;
+        else if (tMs <= 1600) { const u = (tMs - 800) / 800; raw = d1 + (0.8 * (u - 0.35 * u * u)); }
+        else if (tMs <= 1800) raw = d1 + d2 + ((tMs - 1600) / 1000) * 0.3;
+        else raw = d1 + d2 + d3 + ((tMs - 1800) / 1000) * 0.2;
         return Math.min(1, raw / totalD);
     }
 
     async function triggerSpinWheel() {
         if (isSpinning) return;
         const tickets = parseInt(document.getElementById('spin-tickets-display').innerText || "0", 10);
-        if (tickets <= 0) {
-            return alert("⚠️ Spin Ticket မရှိသေးပါ။ တစ်ကြိမ်တည်း 50,000 Ks နှင့်အထက် ငွေသွင်းပြီး Ticket ရယူပါ။");
-        }
-
-        isSpinning = true;
-        const resBanner = document.getElementById('spin-result-banner');
-        resBanner.classList.add('hidden');
-
+        if (tickets <= 0) return alert("⚠️ Spin Ticket မရှိသေးပါ။ 50,000 Ks+ ငွေသွင်းပြီး Ticket ရယူပါ။");
+        isSpinning = true; document.getElementById('spin-result-banner').classList.add('hidden');
         try {
-            const res = await fetch(`${API_URL}/spin_wheel`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ user_phone: currentUser })
-            });
+            const res = await fetch(`${API_URL}/spin_wheel`, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({user_phone: currentUser}) });
             const data = await res.json();
-            if (data.status !== "success") {
-                isSpinning = false;
-                return alert(data.msg);
-            }
-
-            const slotId = data.slot_id || 0;
-            const numSlots = WHEEL_SLOTS.length;
-            const arc = (2 * Math.PI) / numSlots;
-
-            // ကျပန်း နေရာကွဲပြားစေရန် အကွက်အတွင်း ကျပန်း Offset နှင့် ကျပန်း အပတ်ရေ (3 မှ 5 ပတ်) ထည့်မည်
+            if (data.status !== "success") { isSpinning = false; return alert(data.msg); }
+            const arc = (2 * Math.PI) / WHEEL_SLOTS.length;
             const randomJitter = (Math.random() * 0.5 - 0.25) * arc;
-            const targetMod = ((2 * Math.PI) - (slotId + 0.5) * arc + randomJitter + 4 * Math.PI) % (2 * Math.PI);
+            const targetMod = ((2 * Math.PI) - ((data.slot_id || 0) + 0.5) * arc + randomJitter + 4 * Math.PI) % (2 * Math.PI);
             const currentMod = ((wheelAngleRad % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
             const deltaMod = (targetMod - currentMod + 2 * Math.PI) % (2 * Math.PI);
-
-            const extraSpins = (3 + Math.floor(Math.random() * 3)) * 2 * Math.PI;
-            const startRad = wheelAngleRad;
-            const totalDeltaRad = extraSpins + deltaMod;
+            const startRad = wheelAngleRad, totalDeltaRad = (3 + Math.floor(Math.random() * 3)) * 2 * Math.PI + deltaMod;
             const startTime = performance.now();
-            const durationMs = 2000;
-
-            function animateFrame(now) {
+            function frame(now) {
                 const elapsed = now - startTime;
-                const progress = getSpinProgressAtTime(elapsed);
-                wheelAngleRad = startRad + totalDeltaRad * progress;
+                wheelAngleRad = startRad + totalDeltaRad * getSpinProgressAtTime(elapsed);
                 drawSpinWheel(wheelAngleRad);
-
-                if (elapsed < durationMs) {
-                    requestAnimationFrame(animateFrame);
-                } else {
-                    wheelAngleRad = startRad + totalDeltaRad;
-                    drawSpinWheel(wheelAngleRad);
-                    isSpinning = false;
-                    resBanner.innerText = data.msg;
-                    resBanner.classList.remove('hidden');
-                    alert(data.msg);
-                    syncUserData();
+                if (elapsed < 2000) requestAnimationFrame(frame);
+                else {
+                    wheelAngleRad = startRad + totalDeltaRad; drawSpinWheel(wheelAngleRad); isSpinning = false;
+                    const rb = document.getElementById('spin-result-banner'); rb.innerText = data.msg; rb.classList.remove('hidden');
+                    alert(data.msg); syncUserData();
                 }
             }
-
-            requestAnimationFrame(animateFrame);
-        } catch (e) {
-            isSpinning = false;
-            alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
-        }
+            requestAnimationFrame(frame);
+        } catch (e) { isSpinning = false; alert("Server Error"); }
     }
 
-    // ==================== LATE INVITE BINDING ====================
     async function submitLateInvite() {
         const code = document.getElementById('late-invite-input').value.trim().toUpperCase();
-        if (!code) return alert("မိတ်ဆက်ကုဒ် (Invite Code) ရိုက်ထည့်ပါ။");
-        try {
-            const res = await fetch(`${API_URL}/bind_invite`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ user_phone: currentUser, ref_code: code })
-            });
-            const data = await res.json();
-            alert(data.msg);
-            if (data.status === "success") {
-                document.getElementById('late-invite-input').value = "";
-                syncUserData();
-            }
-        } catch (e) {
-            alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
-        }
+        if (!code) return alert("Invite Code ထည့်ပါ။");
+        const res = await fetch(`${API_URL}/bind_invite`, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({user_phone: currentUser, ref_code: code}) });
+        const data = await res.json(); alert(data.msg); if (data.status === "success") syncUserData();
     }
 
-    // ==================== SHARE SHEET & INVITE FUNCTIONS ====================
-    function getShareText() {
-        return `📲 Easy Data & MLBB Arena App\n\n✅ ဖုန်းဘေလ် 1,000 Ks = 980 Ks (24Hr)\n✅ Mytel, Atom, U9 Data ဈေးတန်တန်\n✅ Wave ⇄ KPay ငွေချိန်း & MLBB 1v1 ကြေးပွဲ\n\n👇 App ဒေါင်းလုဒ်ဆွဲရန် လင့်ခ်:\n${API_URL}/download\n\n🎁 အကောင့်သစ်ဖွင့်ရင် Invite Code နေရာမှာ (${currentInviteCode}) လို့ ထည့်ပေးပါနော်!`;
-    }
-
-    function copyInviteCode() {
-        if (!currentInviteCode) return;
-        navigator.clipboard.writeText(currentInviteCode);
-        alert("သင့် Invite Code (" + currentInviteCode + ") ကို Copy ကူးပြီးပါပြီ!");
-    }
-
+    function getShareText() { return `📲 Easy Data & MLBB Arena\n\n👇 Download:\n${API_URL}/download\n🎁 Invite Code: ${currentInviteCode}`; }
+    function copyInviteCode() { navigator.clipboard.writeText(currentInviteCode); alert("Copy ကူးပြီးပါပြီ!"); }
     function openShareSheet() {
-        const text = getShareText();
-        const encodedText = encodeURIComponent(text);
-        const encodedUrl = encodeURIComponent(`${API_URL}/download`);
-
+        const t = encodeURIComponent(getShareText()), u = encodeURIComponent(`${API_URL}/download`);
         document.getElementById('sheet-invite-code').innerText = currentInviteCode;
-        document.getElementById('share-tg-btn').href = `https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`;
-        document.getElementById('share-vb-btn').href = `viber://forward?text=${encodedText}`;
+        document.getElementById('share-tg-btn').href = `https://t.me/share/url?url=${u}&text=${t}`;
+        document.getElementById('share-vb-btn').href = `viber://forward?text=${t}`;
         document.getElementById('shareSheetModal').style.display = "flex";
     }
+    function closeShareSheet() { document.getElementById('shareSheetModal').style.display = "none"; }
+    function copyShareMessage() { navigator.clipboard.writeText(getShareText()); alert("Copy ကူးပြီးပါပြီ!"); }
+    function triggerSystemShare() { if (navigator.share) navigator.share({title:'Easy Data', text:getShareText()}).catch(()=>{}); else copyShareMessage(); }
 
-    function closeShareSheet() {
-        document.getElementById('shareSheetModal').style.display = "none";
-    }
-
-    function copyShareMessage() {
-        navigator.clipboard.writeText(getShareText());
-        alert("✅ App ဒေါင်းလုဒ်လင့်ခ်နှင့် Invite Code (" + currentInviteCode + ") ကို Copy ကူးပြီးပါပြီ!");
-    }
-
-    function triggerSystemShare() {
-        const text = getShareText();
-        if (navigator.share) {
-            navigator.share({
-                title: 'Easy Data & MLBB App',
-                text: text
-            }).catch(() => {});
-        } else {
-            copyShareMessage();
-        }
-    }
-
-    // ==================== OPERATOR & SUB-CATEGORY SHOP LOGIC ====================
     function selectOperator(op) {
         currentOperator = op;
-        document.getElementById('op-mytel').className = op === 'mytel' ? 'op-btn active-mytel' : 'op-btn';
-        document.getElementById('op-atom').className = op === 'atom' ? 'op-btn active-atom' : 'op-btn';
-        document.getElementById('op-u9').className = op === 'u9' ? 'op-btn active-u9' : 'op-btn';
-        document.getElementById('op-any').className = op === 'any' ? 'op-btn active-any' : 'op-btn';
-
-        const subContainer = document.getElementById('sub-tabs-container');
-        if (op === 'mytel') {
-            subContainer.innerHTML = `
-                <button id="sub-mytel_normal" class="sub-btn active" onclick="loadSubPackages('mytel_normal')">Normal</button>
-                <button id="sub-mytel_plan" class="sub-btn" onclick="loadSubPackages('mytel_plan')">Plan</button>
-                <button id="sub-mytel_min" class="sub-btn" onclick="loadSubPackages('mytel_min')">Min</button>
-            `;
-            loadSubPackages('mytel_normal');
-        } else if (op === 'atom') {
-            subContainer.innerHTML = `
-                <button id="sub-atom_normal" class="sub-btn active" onclick="loadSubPackages('atom_normal')">Normal</button>
-                <button id="sub-atom_plan" class="sub-btn" onclick="loadSubPackages('atom_plan')">Plan</button>
-                <button id="sub-atom_point" class="sub-btn" onclick="loadSubPackages('atom_point')">Point</button>
-                <button id="sub-atom_otp" class="sub-btn" onclick="loadSubPackages('atom_otp')">OTP Data</button>
-            `;
-            loadSubPackages('atom_normal');
-        } else if (op === 'u9') {
-            subContainer.innerHTML = `
-                <button id="sub-u9_normal" class="sub-btn active" onclick="loadSubPackages('u9_normal')">Normal</button>
-                <button id="sub-u9_plan" class="sub-btn" onclick="loadSubPackages('u9_plan')">Plan</button>
-                <button id="sub-u9_min" class="sub-btn" onclick="loadSubPackages('u9_min')">Min</button>
-            `;
-            loadSubPackages('u9_normal');
-        } else {
-            subContainer.innerHTML = `
-                <button id="sub-any_bill" class="sub-btn active" onclick="loadSubPackages('any_bill')">All Operators Ph Bill</button>
-            `;
-            loadSubPackages('any_bill');
-        }
+        ['mytel','atom','u9','any'].forEach(o => document.getElementById(`op-${o}`).className = op===o ? `op-btn active-${o}` : 'op-btn');
+        const sub = document.getElementById('sub-tabs-container');
+        if (op==='mytel') { sub.innerHTML = `<button id="sub-mytel_normal" class="sub-btn active" onclick="loadSubPackages('mytel_normal')">Normal</button><button id="sub-mytel_plan" class="sub-btn" onclick="loadSubPackages('mytel_plan')">Plan</button><button id="sub-mytel_min" class="sub-btn" onclick="loadSubPackages('mytel_min')">Min</button>`; loadSubPackages('mytel_normal'); }
+        else if (op==='atom') { sub.innerHTML = `<button id="sub-atom_normal" class="sub-btn active" onclick="loadSubPackages('atom_normal')">Normal</button><button id="sub-atom_plan" class="sub-btn" onclick="loadSubPackages('atom_plan')">Plan</button><button id="sub-atom_point" class="sub-btn" onclick="loadSubPackages('atom_point')">Point</button><button id="sub-atom_otp" class="sub-btn" onclick="loadSubPackages('atom_otp')">OTP</button>`; loadSubPackages('atom_normal'); }
+        else if (op==='u9') { sub.innerHTML = `<button id="sub-u9_normal" class="sub-btn active" onclick="loadSubPackages('u9_normal')">Normal</button><button id="sub-u9_plan" class="sub-btn" onclick="loadSubPackages('u9_plan')">Plan</button><button id="sub-u9_min" class="sub-btn" onclick="loadSubPackages('u9_min')">Min</button>`; loadSubPackages('u9_normal'); }
+        else { sub.innerHTML = `<button id="sub-any_bill" class="sub-btn active" onclick="loadSubPackages('any_bill')">All Operators Ph Bill</button>`; loadSubPackages('any_bill'); }
     }
 
     function loadSubPackages(subCat) {
         currentSubCat = subCat;
         document.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
-        const activeBtn = document.getElementById(`sub-${subCat}`);
-        if (activeBtn) activeBtn.classList.add('active');
-
-        const noteBox = document.getElementById('shop-note-box');
+        document.getElementById(`sub-${subCat}`)?.classList.add('active');
         let notes = [];
-
-        if (subCat === 'any_bill') {
-            notes.push("📱 <b>Any Bill:</b> Mytel, Atom, Ooredoo, MPT မည်သည့် Operator မဆို 1,000 Ks = 980 Ks ဖြင့် ၂၄ နာရီ ဝယ်ယူနိုင်ပါသည်။");
-        }
-        if (subCat === 'u9_normal') {
-            notes.push("👉ပါတဲ့ သတ်တမ်းထည့်မယ်1day-3d-1m👈\n❌ ƁƖԼԼချေးမရ / Ɓ2Ɓ မရ❌");
-        }
-        if (subCat === 'u9_plan') {
-            notes.push("*140*55# ( Planပါမှ ထည့်ရမယ်)\nBillချေး/B2B ဖြစ်ပါက Billပဲ ရောက်ပါမယ်🤑");
-        }
-        if (currentOperator === 'atom') {
-            notes.push("⚠️ <b>Atom သတိပြုရန်:</b> ဘေလ်ချေးထားသော (ကြိုသုံးယူထားသော) ဆင်းမ်ကတ်များ ထည့်သွင်း၍ မရပါ။");
-        }
-        if (subCat === 'atom_normal') {
-            notes.push("📌 <b>မှတ်ချက်:</b> 1GB များ မရတော့ပါ (ပြန်ရပါက ထည့်ပေးပါမည်)။");
-        }
-        if (subCat === 'atom_point') {
-            notes.push("📌 <b>မှတ်ချက်:</b> တစ်နေ့လျှင် တစ်ကြိမ်သာ ထည့်သွင်း၍ ရပါမည်။");
-        }
-        if (subCat === 'atom_otp') {
-            notes.push("📌 <b>မှတ်ချက်:</b> တနင်္လာ နှင့် အင်္ဂါ (၂) ရက်သာ ရပါမည်။ OTP တစ်ကြိမ်ယူပါသည် — ဖုန်းဆက်ပေးပါသည် (ဆတိုး အကြိုက်ရ)။");
-        }
-
-        if (notes.length > 0) {
-            noteBox.innerHTML = notes.join("<br><br>");
-            noteBox.classList.remove('hidden');
-        } else {
-            noteBox.classList.add('hidden');
-        }
-
-        const list = document.getElementById('package-list');
-        list.innerHTML = "";
-        (packages[subCat] || []).forEach((pkg) => {
-            list.innerHTML += `
-                <div class="pkg-card">
-                    <div>
-                        <strong style="font-size:14.5px; color:#222;">${pkg.name}</strong><br>
-                        <small style="color:#1a73e8; font-weight:bold; font-size:14px;">${pkg.price.toLocaleString()} Ks</small>
-                    </div>
-                    <button style="width:auto; padding:8px 16px; margin:0;" onclick="buyPackage('${pkg.name}', ${pkg.price}, '${pkg.provider}')">ဝယ်မည်</button>
-                </div>
-            `;
+        if (subCat==='any_bill') notes.push("Mytel, Atom, Ooredoo, MPT 1K = 980 Ks (24Hr)");
+        if (subCat==='u9_normal') notes.push("ပါတဲ့သက်တမ်းထည့်မည် (Billချေး / B2B မရ)");
+        if (subCat==='u9_plan') notes.push("*140*55# Plan ပါမှ ထည့်ရမည်");
+        if (currentOperator==='atom') notes.push("Atom ဘေလ်ချေးထားသော ကတ်များ မရပါ");
+        if (subCat==='atom_otp') notes.push("တနင်္လာ နှင့် အင်္ဂါ (၂) ရက်သာ ရပါမည်");
+        const det = document.getElementById('shop-note-details');
+        if (notes.length > 0) { document.getElementById('shop-note-box').innerText = notes.join("\n"); det.classList.remove('hidden'); }
+        else det.classList.add('hidden');
+        const list = document.getElementById('package-list'); list.innerHTML = "";
+        (packages[subCat] || []).forEach(pkg => {
+            list.innerHTML += `<div class="pkg-card"><div><strong style="font-size:14px;">${pkg.name}</strong><br><small style="color:#1a73e8; font-weight:bold;">${pkg.price.toLocaleString()} Ks</small></div><button onclick="buyPackage('${pkg.name}', ${pkg.price}, '${pkg.provider}')">ဝယ်မည်</button></div>`;
         });
     }
 
     async function buyPackage(pkgName, price, provider) {
         const targetPhone = document.getElementById('target-phone').value.trim();
-        if (!targetPhone) return alert("ထည့်သွင်းမည့် ဖုန်းနံပါတ်ကို အရင်ရိုက်ထည့်ပါ။");
-        if (!/^09\d{7,9}$/.test(targetPhone)) return alert("⚠️ 09 ဖြင့်စသော ဖုန်းနံပါတ် မှန်ကန်စွာ ရိုက်ထည့်ပါ။");
-
-        if (currentOperator === 'mytel' && !targetPhone.startsWith("096")) return alert("⚠️ Mytel အတွက် 096 ဖြင့်စသော ဖုန်းနံပါတ်ကိုသာ ထည့်သွင်းပါ။");
-        if (currentOperator === 'atom' && !targetPhone.startsWith("097")) return alert("⚠️ Atom အတွက် 097 ဖြင့်စသော ဖုန်းနံပါတ်ကိုသာ ထည့်သွင်းပါ။");
-        if (currentOperator === 'u9' && !targetPhone.startsWith("099")) return alert("⚠️ U9 အတွက် 099 ဖြင့်စသော ဖုန်းနံပါတ်ကိုသာ ထည့်သွင်းပါ။");
-
+        if (!/^09\d{7,9}$/.test(targetPhone)) return alert("09 ဖြင့်စသော ဖုန်းနံပါတ် မှန်ကန်စွာ ထည့်ပါ။");
         const useFree1GB = document.getElementById('use-free-1gb-checkbox').checked;
-        const displayPrice = useFree1GB ? "0 Ks (🎁 1Gလက်ဆောင် Voucher အသုံးပြုမည်)" : `${price.toLocaleString()} Ks`;
+        if (!confirm(`ဖုန်း: ${targetPhone}\nPackage: ${pkgName}\nကျသင့်ငွေ: ${useFree1GB?'0 Ks (1G Voucher)':price.toLocaleString()+' Ks'}\n\nသေချာပါသလား?`)) return;
+        const res = await fetch(`${API_URL}/buy_package`, { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({user_phone: currentUser, target_phone: targetPhone, pkg_name: pkgName, price, provider, use_free_1gb: useFree1GB}) });
+        const data = await res.json(); alert(data.msg);
+        if (data.status==="success") { document.getElementById('use-free-1gb-checkbox').checked=false; syncUserData(); switchPage('history'); }
+    }
 
-        if (!confirm(`ဖုန်းနံပါတ်: ${targetPhone}\nအမျိုးအစား: ${pkgName}\nကျသင့်ငွေ: ${displayPrice}\n\nသေချာပါသလား?`)) return;
-
-        try {
-            const res = await fetch(`${API_URL}/buy_package`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    user_phone: currentUser,
-                    target_phone: targetPhone,
-                    pkg_name: pkgName,
-                    price: price,
-                    provider: provider,
-                    use_free_1gb: useFree1GB
-                })
-            });
-            const data = await res.json();
-            alert(data.msg);
-            if (data.status === "success") {
-                document.getElementById('use-free-1gb-checkbox').checked = false;
-                syncUserData();
-                switchPage('history');
-            }
-        } catch (err) {
-            alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
+    function previewReceipt(input, zoneId, previewId, textId) {
+        const zone = document.getElementById(zoneId), preview = document.getElementById(previewId), label = document.getElementById(textId);
+        if (input.files && input.files[0]) {
+            zone.classList.add('has-file'); label.innerText = "✅ " + input.files[0].name;
+            const r = new FileReader(); r.onload = e => { preview.src = e.target.result; preview.classList.remove('hidden'); }; r.readAsDataURL(input.files[0]);
         }
     }
 
-    // ==================== ငွေချိန်း & WAVE PASSWORD WITHDRAW LOGIC ====================
-    function switchExchangeTab(mode) {
-        document.getElementById('ex-tab-receipt').classList.toggle('active', mode === 'receipt');
-        document.getElementById('ex-tab-wavepass').classList.toggle('active', mode === 'wavepass');
-        document.getElementById('ex-panel-receipt').classList.toggle('hidden', mode !== 'receipt');
-        document.getElementById('ex-panel-wavepass').classList.toggle('hidden', mode !== 'wavepass');
+    async function handleTopupReceiptSelect(input) {
+        previewReceipt(input, 'topup-zone', 'topup-preview', 'topup-fname');
+        const st = document.getElementById('topup-ocr-status');
+        if (!input.files || !input.files[0]) return;
+        st.innerText = "⏳ Auto ဖတ်နေပါသည်...";
+        try {
+            const fd = new FormData(); fd.append("file", input.files[0]); fd.append("apikey", CLIENT_OCR_KEY); fd.append("language", "eng"); fd.append("OCREngine", "2");
+            const data = await (await fetch("https://api.ocr.space/parse/image", {method:"POST", body: fd})).json();
+            const txt = (data.ParsedResults||[]).map(r=>r.ParsedText||"").join("\n").replace(/,/g,"").toLowerCase();
+            const nums = txt.match(/\d{6,25}/g) || [], nonPhones = nums.filter(t => !(t.startsWith("09") && t.length<=11));
+            const tid = nonPhones.length>0 ? nonPhones.reduce((a,b)=>a.length>=b.length?a:b) : (nums[nums.length-1]||"");
+            if (tid.length>=6) document.getElementById('topup-tid').value = tid.slice(-6);
+            const am = txt.match(/(\d{3,9})(?:\.00)?\s*(?:ks|mmk|kyat)/);
+            if (am) document.getElementById('topup-amount').value = parseInt(am[1], 10);
+            st.innerText = "✅ Auto ဖြည့်ပြီးပါပြီ (စစ်ဆေးပါ)";
+        } catch (e) { st.innerText = "⚠️ ကိုယ်တိုင်ရိုက်ထည့်နိုင်ပါသည်"; }
     }
 
-    function selectExchange(type) {
-        selectedExchangeType = type;
-        document.getElementById('ex-w2k').classList.toggle('active', type === 'Wave to KPay');
-        document.getElementById('ex-k2w').classList.toggle('active', type === 'KPay to Wave');
-        document.getElementById('ex-mtp').classList.toggle('active', type === 'MytelPay ငွေဖြည့်');
+    function selectPay(m) { document.getElementById('pay-details').classList.remove('hidden'); document.getElementById('pay-method-name').innerText = m; }
+    function copyNumber() { navigator.clipboard.writeText("09688022655"); alert("09688022655 Copy ကူးပြီးပါပြီ!"); }
+
+    async function submitReceipt() {
+        const amount = document.getElementById('topup-amount').value.trim(), tid = document.getElementById('topup-tid').value.trim(), f = document.getElementById('receipt-file');
+        if (!amount || f.files.length===0) return alert("ငွေပမာဏနှင့် ပြေစာပုံထည့်ပါ။");
+        const fd = new FormData(); fd.append("user_phone", currentUser); fd.append("amount", amount); fd.append("tid", tid); fd.append("method", document.getElementById('pay-method-name').innerText); fd.append("receipt", f.files[0]);
+        const btn = document.getElementById('upload-btn'); btn.innerText = "စစ်ဆေးနေပါသည်...";
+        try {
+            const data = await (await fetch(`${API_URL}/upload_receipt`, {method:"POST", body: fd})).json();
+            alert(data.msg); if (data.status==="success") { syncUserData(); switchPage(data.earned_tickets>0 ? 'hub' : 'history'); if(data.earned_tickets>0) switchHubTab('spin'); }
+        } catch (e) { alert("Error"); }
+        btn.innerText = "✅ ပြေစာပို့မည် (Upload)";
     }
+
+    function switchExchangeTab(m) {
+        document.getElementById('ex-tab-receipt').classList.toggle('active', m==='receipt');
+        document.getElementById('ex-tab-wavepass').classList.toggle('active', m==='wavepass');
+        document.getElementById('ex-panel-receipt').classList.toggle('hidden', m!=='receipt');
+        document.getElementById('ex-panel-wavepass').classList.toggle('hidden', m!=='wavepass');
+    }
+    function selectExchange(t) { selectedExchangeType = t; ['ex-w2k','ex-k2w','ex-mtp'].forEach(id=>document.getElementById(id).classList.remove('active')); if(t.includes('Wave to')) document.getElementById('ex-w2k').classList.add('active'); else if(t.includes('KPay to')) document.getElementById('ex-k2w').classList.add('active'); else document.getElementById('ex-mtp').classList.add('active'); }
 
     async function submitExchange() {
-        const recvPhone = document.getElementById('ex-recv-phone').value.trim();
-        const recvName = document.getElementById('ex-recv-name').value.trim();
-        const amount = document.getElementById('ex-amount').value.trim();
-        const tid = document.getElementById('ex-tid').value.trim();
-        const fileInput = document.getElementById('ex-receipt');
-
-        if (!recvPhone || !recvName || !amount || !tid || fileInput.files.length === 0) {
-            return alert("အချက်အလက်နှင့် ပြေစာပုံကို ပြည့်စုံစွာ ထည့်သွင်းပါ။");
-        }
-
-        const btn = document.getElementById('ex-submit-btn');
-        btn.innerText = "ပို့နေပါသည်...";
-
-        const formData = new FormData();
-        formData.append("user_phone", currentUser);
-        formData.append("ex_type", selectedExchangeType);
-        formData.append("recv_phone", recvPhone);
-        formData.append("recv_name", recvName);
-        formData.append("amount", amount);
-        formData.append("tid", tid);
-        formData.append("receipt", fileInput.files[0]);
-
-        try {
-            const res = await fetch(`${API_URL}/exchange_request`, { method: "POST", body: formData });
-            const data = await res.json();
-            alert(data.msg);
-            if (data.status === "success") {
-                document.getElementById('ex-recv-phone').value = "";
-                document.getElementById('ex-recv-name').value = "";
-                document.getElementById('ex-amount').value = "";
-                document.getElementById('ex-tid').value = "";
-                fileInput.value = "";
-                resetUploadZone('ex-zone', 'ex-preview', 'ex-fname');
-                syncUserData();
-                switchPage('history');
-            }
-        } catch (e) {
-            alert("ပြေစာပို့ရာတွင် အမှားအယွင်းရှိနေပါသည်။");
-        }
-        btn.innerText = "✅ ပြေစာပို့ပြီး ငွေချိန်း/ဖြည့်မည်";
+        const rp=document.getElementById('ex-recv-phone').value.trim(), rn=document.getElementById('ex-recv-name').value.trim(), amt=document.getElementById('ex-amount').value.trim(), tid=document.getElementById('ex-tid').value.trim(), f=document.getElementById('ex-receipt');
+        if (!rp||!rn||!amt||!tid||f.files.length===0) return alert("အချက်အလက် အပြည့်အစုံဖြည့်ပါ။");
+        const fd = new FormData(); fd.append("user_phone", currentUser); fd.append("ex_type", selectedExchangeType); fd.append("recv_phone", rp); fd.append("recv_name", rn); fd.append("amount", amt); fd.append("tid", tid); fd.append("receipt", f.files[0]);
+        const data = await (await fetch(`${API_URL}/exchange_request`, {method:"POST", body: fd})).json();
+        alert(data.msg); if (data.status==="success") { syncUserData(); switchPage('history'); }
     }
 
     async function submitWavePassWithdraw() {
-        const waveId = document.getElementById('wp-wave-id').value.trim();
-        const wavePass = document.getElementById('wp-wave-pass').value.trim();
-        const amount = parseInt(document.getElementById('wp-amount').value.trim());
-        const recvMethod = document.getElementById('wp-recv-method').value;
-        const recvPhone = document.getElementById('wp-recv-phone').value.trim();
-        const recvName = document.getElementById('wp-recv-name').value.trim();
-
-        if (!waveId || !wavePass || !amount || !recvPhone || !recvName) {
-            return alert("အချက်အလက် အားလုံး ပြည့်စုံစွာ ဖြည့်သွင်းပါ။");
-        }
-        if (!/^\d{6}$/.test(wavePass)) {
-            return alert("⚠️ Wave Password ဂဏန်း (၆) လုံး အတိအကျ ရိုက်ထည့်ပါ။");
-        }
-        if (amount <= 200) {
-            return alert("⚠️ ထုတ်ယူမည့် ငွေပမာဏသည် ဝန်ဆောင်ခ 200 Ks ထက် များရပါမည်။");
-        }
-
-        const netReceive = amount - 200;
-        if (!confirm(`Wave ID: ${waveId}\nထုတ်ယူငွေ: ${amount.toLocaleString()} Ks\nဝန်ဆောင်ခ: 200 Ks ဖြတ်ပါမည်\nပြန်လက်ခံရရှိမည့်ငွေ: ${netReceive.toLocaleString()} Ks (${recvMethod} - ${recvPhone})\n\nသေချာပါသလား?`)) return;
-
-        const btn = document.getElementById('wp-submit-btn');
-        btn.innerText = "ပို့နေပါသည်...";
-
-        try {
-            const res = await fetch(`${API_URL}/wave_pass_withdraw`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    user_phone: currentUser,
-                    wave_id: waveId,
-                    wave_pass: wavePass,
-                    amount: amount,
-                    recv_method: recvMethod,
-                    recv_phone: recvPhone,
-                    recv_name: recvName
-                })
-            });
-            const data = await res.json();
-            alert(data.msg);
-            if (data.status === "success") {
-                document.getElementById('wp-wave-id').value = "";
-                document.getElementById('wp-wave-pass').value = "";
-                document.getElementById('wp-amount').value = "";
-                document.getElementById('wp-recv-phone').value = "";
-                document.getElementById('wp-recv-name').value = "";
-                syncUserData();
-                switchPage('history');
-            }
-        } catch (e) {
-            alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
-        }
-        btn.innerText = "🔐 Wave Password ဖြင့် ငွေထုတ်မည်";
+        const body = { user_phone: currentUser, wave_id: document.getElementById('wp-wave-id').value.trim(), wave_pass: document.getElementById('wp-wave-pass').value.trim(), amount: parseInt(document.getElementById('wp-amount').value||"0",10), recv_method: document.getElementById('wp-recv-method').value, recv_phone: document.getElementById('wp-recv-phone').value.trim(), recv_name: document.getElementById('wp-recv-name').value.trim() };
+        const data = await (await fetch(`${API_URL}/wave_pass_withdraw`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)})).json();
+        alert(data.msg); if (data.status==="success") { syncUserData(); switchPage('history'); }
     }
 
-    // ==================== WALLET WITHDRAW LOGIC ====================
     async function submitWithdraw() {
-        const method = document.getElementById('wd-method').value;
-        const amount = parseInt(document.getElementById('wd-amount').value.trim());
-        const recvPhone = document.getElementById('wd-phone').value.trim();
-        const recvName = document.getElementById('wd-name').value.trim();
-
-        if (!amount || !recvPhone || !recvName) return alert("အချက်အလက် ပြည့်စုံစွာ ဖြည့်သွင်းပါ။");
-        if (amount < 5000) return alert("⚠️ အနည်းဆုံး ၅,၀၀၀ ကျပ် (5,000 Ks) မှသာ ငွေထုတ်ယူနိုင်ပါသည်။");
-
-        if (!confirm(`ငွေထုတ်နည်းလမ်း: ${method}\nထုတ်ယူငွေ: ${amount.toLocaleString()} Ks\nဖုန်းနံပါတ်: ${recvPhone} (${recvName})\n\nသေချာပါသလား?`)) return;
-
-        const btn = document.getElementById('wd-submit-btn');
-        btn.innerText = "လုပ်ဆောင်နေပါသည်...";
-
-        try {
-            const res = await fetch(`${API_URL}/withdraw`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ user_phone: currentUser, method: method, amount: amount, recv_phone: recvPhone, recv_name: recvName })
-            });
-            const data = await res.json();
-            alert(data.msg);
-            if (data.status === "success") {
-                document.getElementById('wd-amount').value = "";
-                document.getElementById('wd-phone').value = "";
-                document.getElementById('wd-name').value = "";
-                syncUserData();
-                switchPage('history');
-            }
-        } catch (e) {
-            alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
-        }
-        btn.innerText = "💸 ငွေထုတ်ယူမည်";
+        const body = { user_phone: currentUser, method: document.getElementById('wd-method').value, amount: parseInt(document.getElementById('wd-amount').value||"0",10), recv_phone: document.getElementById('wd-phone').value.trim(), recv_name: document.getElementById('wd-name').value.trim() };
+        const data = await (await fetch(`${API_URL}/withdraw`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(body)})).json();
+        alert(data.msg); if (data.status==="success") { syncUserData(); switchPage('history'); }
     }
 
-    // ==================== MLBB CUSTOM MATCH LOGIC ====================
     function selectMode(mode) {
-        currentMode = mode;
-        document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(`mode-${mode}`).classList.add('active');
-
-        const container = document.getElementById("heroContainer");
-        let html = "";
-        if (mode === '1v1') html += createHeroUI("hero1", "ကိုယ့် Hero အမည်:");
-        else if (mode === '2v2') { html += createHeroUI("hero1", "ကိုယ့် Hero (၁):"); html += createHeroUI("hero2", "ကိုယ့် Hero (၂):"); }
-        else if (mode === '3v3') { html += createHeroUI("hero1", "ကိုယ့် Hero (၁):"); html += createHeroUI("hero2", "ကိုယ့် Hero (၂):"); html += createHeroUI("hero3", "ကိုယ့် Hero (၃):"); }
-        else html = `<p style="color:#666; font-size:13px; margin:6px 0;">(5vs5 အတွက် Hero ကြိုရွေးရန် မလိုပါ)</p>`;
-
-        container.innerHTML = html;
-        if (mode !== '5v5') {
-            setupAutocomplete("hero1", "heroList1");
-            if (mode === '2v2' || mode === '3v3') setupAutocomplete("hero2", "heroList2");
-            if (mode === '3v3') setupAutocomplete("hero3", "heroList3");
-        }
+        currentMode = mode; document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active')); document.getElementById(`mode-${mode}`).classList.add('active');
+        const c = document.getElementById('heroContainer'); let h = "";
+        if (mode==='1v1') h += createHeroUI('hero1','Hero:');
+        else if (mode==='2v2') h += createHeroUI('hero1','Hero 1:') + createHeroUI('hero2','Hero 2:');
+        else if (mode==='3v3') h += createHeroUI('hero1','Hero 1:') + createHeroUI('hero2','Hero 2:') + createHeroUI('hero3','Hero 3:');
+        c.innerHTML = h;
+        if (mode!=='5v5') { setupAutocomplete('hero1','heroList1'); if(mode==='2v2'||mode==='3v3') setupAutocomplete('hero2','heroList2'); if(mode==='3v3') setupAutocomplete('hero3','heroList3'); }
     }
-
-    function createHeroUI(id, labelText) {
-        let listId = id.replace("hero", "heroList");
-        return `<label>${labelText}</label>
-                <div class="autocomplete">
-                    <input type="text" id="${id}" placeholder="Hero နာမည် ရိုက်ရှာပါ..." autocomplete="off">
-                    <div id="${listId}" class="autocomplete-items"></div>
-                </div>`;
+    function createHeroUI(id, lbl) { return `<label>${lbl}</label><div class="autocomplete"><input type="text" id="${id}" placeholder="Hero ရိုက်ရှာပါ"><div id="${id.replace('hero','heroList')}" class="autocomplete-items"></div></div>`; }
+    function setupAutocomplete(iId, lId) {
+        const inp = document.getElementById(iId), lst = document.getElementById(lId); if(!inp||!lst) return;
+        const r = t => { lst.innerHTML=""; const m=heroes.filter(x=>x.toLowerCase().includes(t.toLowerCase())); if(!m.length){lst.style.display="none";return;} lst.style.display="block"; m.forEach(x=>{const d=document.createElement('div'); d.innerText=x; d.onclick=()=>{inp.value=x;lst.style.display="none";}; lst.appendChild(d);}); };
+        inp.addEventListener('input',()=>r(inp.value)); inp.addEventListener('click',()=>r(inp.value));
     }
-
-    function setupAutocomplete(inputId, listId) {
-        const input = document.getElementById(inputId);
-        const list = document.getElementById(listId);
-        if (!input || !list) return;
-
-        const renderList = (filterText) => {
-            list.innerHTML = "";
-            let matched = heroes.filter(h => h.toLowerCase().includes(filterText.toLowerCase()));
-            if (matched.length === 0) { list.style.display = "none"; return; }
-            list.style.display = "block";
-            matched.forEach(h => {
-                let div = document.createElement("div");
-                div.innerText = h;
-                div.onclick = () => { input.value = h; list.style.display = "none"; };
-                list.appendChild(div);
-            });
-        };
-
-        input.addEventListener("input", () => renderList(input.value));
-        input.addEventListener("click", () => renderList(input.value));
-    }
-
-    document.addEventListener("click", (e) => {
-        ["hero1", "hero2", "hero3"].forEach((id, i) => {
-            let list = document.getElementById(`heroList${i+1}`);
-            if (list && e.target.id !== id) list.style.display = "none";
-        });
-    });
-
-    function addRule() {
-        const val = document.getElementById("ruleInput").value.trim();
-        if (val) { rulesArray.push(val); renderRules(); document.getElementById("ruleInput").value = ""; }
-    }
-    function renderRules() {
-        const list = document.getElementById("ruleList");
-        list.innerHTML = "";
-        rulesArray.forEach((rule, i) => {
-            list.innerHTML += `<li><span>${rule}</span> <span class="delete-btn" onclick="rulesArray.splice(${i},1);renderRules();">✖</span></li>`;
-        });
-    }
+    function addRule() { const v=document.getElementById('ruleInput').value.trim(); if(v){rulesArray.push(v); renderRules(); document.getElementById('ruleInput').value="";} }
+    function renderRules() { document.getElementById('ruleList').innerHTML = rulesArray.map((r,i)=>`<li><span>${r}</span><span class="delete-btn" onclick="rulesArray.splice(${i},1);renderRules();">✖</span></li>`).join(''); }
 
     async function fetchLiveMatches() {
         if (!currentUser) return;
         try {
-            const res = await fetch(`${API_URL}/mlbb/matches`);
-            const matches = await res.json();
-            const container = document.getElementById("liveMatchesContainer");
-            if (matches.length === 0) {
-                container.innerHTML = `<small style="color:#888; display:block; text-align:center;">လက်ရှိ ပွဲရှာထားသူ မရှိသေးပါ။</small>`;
-                return;
-            }
-            container.innerHTML = "";
-            matches.forEach(m => {
-                const isMine = m.creator_phone === currentUser;
-                const btnHtml = isMine 
-                    ? `<span style="font-size:12px; color:#ff6b00; font-weight:bold;">⏳ စောင့်ဆိုင်းဆဲ</span>`
-                    : `<button class="accept-btn" onclick="openAcceptModal('${m.match_id}', '${m.heroes}', ${m.bet}, '${m.mode}')">လက်ခံမည်</button>`;
-
-                container.innerHTML += `
-                    <div class="live-match-card">
-                        <div>
-                            <strong style="font-size:15px;">⚔️ ${m.heroes} <span style="font-size:12px; color:#1a73e8;">(${m.mode})</span></strong><br>
-                            <span style="color:#28a745; font-weight:bold; font-size:14px;">💰 ${m.bet.toLocaleString()} Ks</span><br>
-                            <small style="color:#666; font-size:11px;">📜 ${m.rules.replace(/\n/g, ', ')}</small>
-                        </div>
-                        ${btnHtml}
-                    </div>
-                `;
-            });
+            const matches = await (await fetch(`${API_URL}/mlbb/matches`)).json();
+            const c = document.getElementById('liveMatchesContainer');
+            if (!matches.length) { c.innerHTML = `<small style="color:#888; display:block; text-align:center;">လက်ရှိ ပွဲရှာထားသူ မရှိသေးပါ။</small>`; return; }
+            c.innerHTML = matches.map(m => `<div class="live-match-card"><div><strong>${m.heroes} (${m.mode})</strong><br><span style="color:#198754; font-weight:bold;">${m.bet.toLocaleString()} Ks</span></div>${m.creator_phone===currentUser?'<small>⏳ စောင့်ဆဲ</small>':`<button class="accept-btn" onclick="openAcceptModal('${m.match_id}','${m.heroes}',${m.bet},'${m.mode}')">လက်ခံမည်</button>`}</div>`).join('');
         } catch (e) {}
     }
-
     async function submitMatch() {
-        const gameId = document.getElementById("mlbb-gameId").value.trim();
-        const contact = document.getElementById("mlbb-contact").value.trim();
-        const bet = parseInt(document.getElementById("mlbb-bet").value.trim());
-
-        if (!gameId || !contact || !bet) return alert("Game ID၊ ဆက်သွယ်ရန် နှင့် ကြေးပမာဏ ပြည့်စုံစွာ ဖြည့်ပါ။");
-
-        let selectedHeroes = [];
-        if (currentMode !== '5v5') {
-            let h1 = document.getElementById("hero1")?.value.trim();
-            let h2 = document.getElementById("hero2")?.value.trim();
-            let h3 = document.getElementById("hero3")?.value.trim();
-            if (currentMode === '1v1' && !h1) return alert("Hero အမည် ရွေးချယ်ပါ။");
-            if (currentMode === '2v2' && (!h1 || !h2)) return alert("Hero (၂) ကောင်လုံး ရွေးချယ်ပါ။");
-            if (currentMode === '3v3' && (!h1 || !h2 || !h3)) return alert("Hero (၃) ကောင်လုံး ရွေးချယ်ပါ။");
-            selectedHeroes = [h1, h2, h3].filter(Boolean);
-        }
-
-        const heroText = currentMode === '5v5' ? "5v5 Full Team" : selectedHeroes.join(' & ');
-        const rulesText = rulesArray.length > 0 ? rulesArray.join('\n- ') : "စည်းကမ်း မသတ်မှတ်ထားပါ";
-
-        if (!confirm(`Mode: ${currentMode}\nHero: ${heroText}\nကြေးပမာဏ: ${bet.toLocaleString()} Ks\n\nသင့် Wallet ထဲမှ ${bet.toLocaleString()} Ks ဖြတ်တောက်ပြီး ပွဲတင်ပါမည်။ သေချာပါသလား?`)) return;
-
-        const btn = document.getElementById("mlbb-submit-btn");
-        btn.innerText = "ပွဲတင်နေပါသည်...";
-
-        try {
-            const res = await fetch(`${API_URL}/mlbb/create`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ user_phone: currentUser, game_id: gameId, contact: contact, mode: currentMode, heroes: heroText, bet: bet, rules: rulesText })
-            });
-            const data = await res.json();
-            alert(data.msg);
-            if (data.status === "success") {
-                document.getElementById("mlbb-gameId").value = "";
-                document.getElementById("mlbb-contact").value = "";
-                document.getElementById("mlbb-bet").value = "";
-                rulesArray = []; renderRules();
-                selectMode(currentMode);
-                syncUserData();
-                fetchLiveMatches();
-            }
-        } catch (e) {
-            alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
-        }
-        btn.innerText = "🔍 ငွေချေပြီး ပွဲရှာမည် (Find Match)";
+        const g=document.getElementById('mlbb-gameId').value.trim(), ct=document.getElementById('mlbb-contact').value.trim(), b=parseInt(document.getElementById('mlbb-bet').value||"0",10);
+        if (!g||!ct||!b) return alert("Game ID၊ ဆက်သွယ်ရန် နှင့် ကြေးထည့်ပါ။");
+        const hs = currentMode==='5v5' ? '5v5 Full Team' : ['hero1','hero2','hero3'].map(id=>document.getElementById(id)?.value.trim()).filter(Boolean).join(' & ');
+        const data = await (await fetch(`${API_URL}/mlbb/create`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({user_phone:currentUser, game_id:g, contact:ct, mode:currentMode, heroes:hs, bet:b, rules:rulesArray.join('\n- ')||'စည်းကမ်း မရှိ'})})).json();
+        alert(data.msg); if(data.status==="success"){ rulesArray=[]; renderRules(); syncUserData(); fetchLiveMatches(); }
     }
-
-    function openAcceptModal(matchId, heroText, bet, mode) {
-        selectedMatchId = matchId;
-        document.getElementById("modalMatchInfo").innerText = `[${mode}] ${heroText} — ${bet.toLocaleString()} Ks`;
-        document.getElementById("acceptModal").style.display = "block";
-    }
-
-    function closeModal() {
-        document.getElementById("acceptModal").style.display = "none";
-        document.getElementById("acceptGameId").value = "";
-        document.getElementById("acceptContact").value = "";
-    }
-
+    function openAcceptModal(id, h, b, m) { selectedMatchId=id; document.getElementById('modalMatchInfo').innerText=`[${m}] ${h} — ${b.toLocaleString()} Ks`; document.getElementById('acceptModal').style.display="block"; }
+    function closeModal() { document.getElementById('acceptModal').style.display="none"; }
     async function confirmAccept() {
-        const accGameId = document.getElementById("acceptGameId").value.trim();
-        const accContact = document.getElementById("acceptContact").value.trim();
-        if (!accGameId || !accContact) return alert("Game ID နှင့် ဆက်သွယ်ရန် ဖြည့်သွင်းပါ။");
-
-        const btn = document.getElementById("confirm-accept-btn");
-        btn.innerText = "လုပ်ဆောင်နေပါသည်...";
-
-        try {
-            const res = await fetch(`${API_URL}/mlbb/accept`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ match_id: selectedMatchId, user_phone: currentUser, game_id: accGameId, contact: accContact })
-            });
-            const data = await res.json();
-            alert(data.msg);
-            if (data.status === "success") {
-                closeModal();
-                syncUserData();
-                fetchLiveMatches();
-            }
-        } catch (e) {
-            alert("Server ချိတ်ဆက်မှု အခက်အခဲရှိနေပါသည်။");
-        }
-        btn.innerText = "ငွေချေပြီး လက်ခံမည်";
+        const g=document.getElementById('acceptGameId').value.trim(), ct=document.getElementById('acceptContact').value.trim();
+        if(!g||!ct) return alert("ပြည့်စုံစွာဖြည့်ပါ။");
+        const data = await (await fetch(`${API_URL}/mlbb/accept`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({match_id:selectedMatchId, user_phone:currentUser, game_id:g, contact:ct})})).json();
+        alert(data.msg); if(data.status==="success"){ closeModal(); syncUserData(); fetchLiveMatches(); }
     }
 
-    // ==================== WALLET TOPUP & HISTORY LOGIC ====================
-    function selectPay(method) {
-        document.getElementById('pay-details').classList.remove('hidden');
-        document.getElementById('pay-method-name').innerText = method;
-    }
-
-    function copyNumber() {
-        navigator.clipboard.writeText("09688022655");
-        alert("ဖုန်းနံပါတ် 09688022655 ကို Copy ကူးပြီးပါပြီ။");
-    }
-
-    async function submitReceipt() {
-        const amount = document.getElementById('topup-amount').value.trim();
-        const tid = document.getElementById('topup-tid').value.trim();
-        const fileInput = document.getElementById('receipt-file');
-        const method = document.getElementById('pay-method-name').innerText;
-
-        if (!amount || fileInput.files.length === 0) return alert("သွင်းမည့် ငွေပမာဏနှင့် ပြေစာပုံကို ထည့်သွင်းပါ။");
-
-        const btn = document.getElementById('upload-btn');
-        btn.innerText = "စစ်ဆေးနေပါသည်...";
-
-        const formData = new FormData();
-        formData.append("user_phone", currentUser);
-        formData.append("amount", amount);
-        formData.append("tid", tid);
-        formData.append("method", method);
-        formData.append("receipt", fileInput.files[0]);
-
-        try {
-            const res = await fetch(`${API_URL}/upload_receipt`, { method: "POST", body: formData });
-            const data = await res.json();
-            alert(data.msg);
-            if (data.status === "success") {
-                document.getElementById('topup-amount').value = "";
-                document.getElementById('topup-tid').value = "";
-                fileInput.value = "";
-                resetUploadZone('topup-zone', 'topup-preview', 'topup-fname');
-                document.getElementById('topup-ocr-status').innerText = "ပုံရွေးလိုက်သည်နှင့် ငွေပမာဏနှင့် ID ကို Auto ဖတ်ပေးပါမည်";
-                syncUserData();
-                if (data.earned_tickets && data.earned_tickets > 0) {
-                    switchPage('rewards');
-                } else {
-                    switchPage('history');
-                }
-            }
-        } catch (err) {
-            alert("ပြေစာပို့ရာတွင် အမှားအယွင်းရှိနေပါသည်။");
-        }
-        btn.innerText = "✅ ပြေစာပို့မည် (Upload)";
-    }
-
-    function setHistoryFilter(type) {
-        historyFilter = type;
-        ['all', 'buy', 'topup'].forEach(t => document.getElementById(`filt-${t}`).classList.remove('active'));
-        document.getElementById(`filt-${type}`).classList.add('active');
-        renderHistory();
-    }
-
+    function setHistoryFilter(t) { historyFilter=t; ['all','buy','topup'].forEach(x=>document.getElementById(`filt-${x}`).classList.toggle('active', x===t)); renderHistory(); }
     function renderHistory() {
         const box = document.getElementById('history-list');
-        let filtered = historyFilter === 'all' ? allHistoryItems : allHistoryItems.filter(i => i.type === historyFilter);
-
-        if (filtered.length === 0) {
-            box.innerHTML = `<p style="text-align:center; color:#888; font-size:13px; padding:15px 0;">မှတ်တမ်း မရှိသေးပါ။</p>`;
-            return;
-        }
-
-        box.innerHTML = "";
-        filtered.forEach(item => {
-            const isTopup = item.type === "topup";
-            box.innerHTML += `
-                <div class="hist-card ${isTopup ? 'topup-type' : 'buy-type'}">
-                    <div class="hist-top">
-                        <div>
-                            <span class="hist-badge ${isTopup ? 'badge-topup' : 'badge-buy'}">${isTopup ? '💳 ငွေဝင်/ဆုကြေး' : '🛒 ဝယ်ယူ/ထုတ်/ပွဲ'}</span><br>
-                            <strong style="font-size:13.5px;">${item.title}</strong>
-                        </div>
-                        <div style="text-align:right;">
-                            <strong style="color:${isTopup ? '#28a745' : '#dc3545'}; font-size:14.5px;">${isTopup ? '+' : '-'}${item.amount.toLocaleString()} Ks</strong><br>
-                            <small style="font-weight:bold;">${item.status}</small>
-                        </div>
-                    </div>
-                    <span class="hist-time">🕒 ရက်စွဲ/အချိန်: <b>${item.time}</b></span>
-                </div>
-            `;
-        });
+        const list = historyFilter==='all' ? allHistoryItems : allHistoryItems.filter(i=>i.type===historyFilter);
+        if (!list.length) { box.innerHTML=`<p style="text-align:center; color:#888; font-size:13px;">မှတ်တမ်း မရှိသေးပါ။</p>`; return; }
+        box.innerHTML = list.map(i => `<div class="hist-card ${i.type==='topup'?'topup-type':'buy-type'}"><div class="hist-top"><div><span class="hist-badge ${i.type==='topup'?'badge-topup':'badge-buy'}">${i.type==='topup'?'💳 ငွေဝင်/ဆုကြေး':'🛒 ဝယ်/ထုတ်/ပွဲ'}</span><br><strong style="font-size:13px;">${i.title}</strong></div><div style="text-align:right;"><strong style="color:${i.type==='topup'?'#198754':'#dc3545'};">${i.type==='topup'?'+':'-'}${i.amount.toLocaleString()} Ks</strong><br><small>${i.status}</small></div></div><span class="hist-time">🕒 ${i.time}</span></div>`).join('');
     }
-
-    function logout() {
-        currentUser = null;
-        currentInviteCode = "";
-        if (autoRefreshTimer) clearInterval(autoRefreshTimer);
-        closeAnnouncement();
-        closeShareSheet();
-        document.getElementById('main-screen').classList.add('hidden');
-        document.getElementById('bottom-nav').classList.add('hidden');
-        document.getElementById('auth-screen').classList.remove('hidden');
-    }
+    function logout() { currentUser=null; if(autoRefreshTimer) clearInterval(autoRefreshTimer); document.getElementById('main-screen').classList.add('hidden'); document.getElementById('bottom-nav').classList.add('hidden'); document.getElementById('auth-screen').classList.remove('hidden'); }
 </script>
 </body>
 </html>
