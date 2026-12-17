@@ -15,6 +15,7 @@ from telebot.types import InlineKeyboardMarkup, InlineKeyboardButton
 # ================= CONFIG (Bot ၂ ခုအတွက် Token နှင့် Admin ID များ) =================
 DATA_BOT_TOKEN = "9232024866:AAGdO3i-s20H16KkLifls500wVmWb5AK_ZA"
 DATA_ADMIN_ID = "7102568821"
+PROOF_CHANNEL_ID = "-1004300725921"
 
 MLBB_BOT_TOKEN = "9165666227:AAHh5qF4vDppjxcFmQ4k9vcKABiMXBEAzYw"
 MLBB_ADMIN_ID = "7102568821"
@@ -114,6 +115,28 @@ SPIN_SLOTS = [
     {"id": 8, "type": "cash", "value": 500, "label": "500ks", "weight": 2},
     {"id": 9, "type": "thanks", "value": 0, "label": "Thank U😃", "weight": 11},
 ]
+
+def mask_phone(phone):
+    p = str(phone).strip()
+    if len(p) >= 8:
+        return p[:5] + "****" + p[-2:]
+    return "****"
+
+def post_order_proof_to_channel(pkg_name, target_phone, title="✅ Order ပို့ဆောင်ပြီးစီးပါပြီ!"):
+    if not PROOF_CHANNEL_ID:
+        return
+    try:
+        masked_target = mask_phone(target_phone)
+        channel_msg = (
+            f"<b>{title}</b>\n\n"
+            f"📦 Package: <b>{pkg_name}</b>\n"
+            f"📱 ဖုန်းနံပါတ်: <code>{masked_target}</code>\n"
+            f"🕒 အချိန်: {get_mm_time()}\n"
+            f"🙏 Easy Data ကို ယုံကြည်စွာ အားပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။"
+        )
+        data_bot.send_message(PROOF_CHANNEL_ID, channel_msg, parse_mode="HTML")
+    except Exception as e:
+        print("Channel Proof Post Error:", e)
 
 def get_mm_now():
     return datetime.utcnow() + timedelta(hours=6, minutes=30)
@@ -606,7 +629,7 @@ def process_incoming_payment_notification(sender, message):
 # ================= WEB, DOWNLOAD & OTA UI ROUTES =================
 @app.route('/', methods=['GET'])
 def index():
-    return "Easy Data 24Hr, U9, Any Bill, OCR Auto-TID, 7-Day Check-in & Custom 10-Slot Spin Wheel Server V32 is Running!", 200
+    return "Easy Data 24Hr, U9, Any Bill, OCR Auto-TID, 7-Day Check-in & Custom 10-Slot Spin Wheel Server V33 (Auto Channel Proof) is Running!", 200
 
 @app.route('/app', methods=['GET'])
 def serve_app_ui():
@@ -1531,7 +1554,7 @@ def handle_data_commands(message):
 
     if cmd in ['/start', '/help']:
         help_text = (
-            "🛠 Data & Exchange Admin Bot (V32 - Custom 10-Slot True Random Spin)\n\n"
+            "🛠 Data & Exchange Admin Bot (V33 - Auto Channel Proof + Spin)\n\n"
             "📊 နေ့စဉ် အရှုံး/အမြတ် စာရင်းချုပ်ကြည့်ရန်:\n"
             "/report (ယနေ့စာရင်း) | /report 05/12/2026\n\n"
             "📢 App အဝင် ကြော်ငြာ Popup ပြင်ရန်:\n"
@@ -1815,7 +1838,16 @@ def handle_data_callbacks(call):
             ts = data[2]
             add_history(user_phone, f"ord_{ts}", {"status": "✅ ဝယ်ယူပြီး"})
             set_user_alert(user_phone, "✅ သင်မှာယူထားသော Data/Bill အော်ဒါ ပို့ဆောင်ပြီးပါပြီ!")
-            data_bot.answer_callback_query(call.id, "✅ ပို့ပြီးကြောင်း မှတ်သားပြီးပါပြီ!")
+
+            # Order တင်တဲ့ အကောင့်နံပါတ် မပါဘဲ Channel ဆီ Auto Post တင်မည်
+            ord_res = requests.get(f"{FIREBASE_URL}/history/{user_phone}/ord_{ts}.json")
+            if ord_res.status_code == 200 and ord_res.json():
+                ord_title = str(ord_res.json().get("title", ""))
+                if "->" in ord_title:
+                    pkg_part, phone_part = ord_title.split("->", 1)
+                    post_order_proof_to_channel(pkg_part.strip(), phone_part.strip())
+
+            data_bot.answer_callback_query(call.id, "✅ ပို့ပြီးကြောင်း မှတ်သားပြီး Channel သို့ တင်ပြီးပါပြီ!")
             data_bot.edit_message_text(text=f"{call.message.text}\n\n✅ <b>ပို့ဆောင်ပြီး (Done)</b> - {get_mm_time()}", chat_id=call.message.chat.id, message_id=call.message.message_id, parse_mode="HTML")
 
         elif action == "refund":
