@@ -126,17 +126,17 @@ def post_order_proof_to_channel(pkg_name, target_phone, title="✅ Order ပိ�
     if not PROOF_CHANNEL_ID:
         return
     try:
-        masked_target = mask_phone(target_phone)
         channel_msg = (
             f"<b>{title}</b>\n\n"
             f"📦 Package: <b>{pkg_name}</b>\n"
-            f"📱 ဖုန်းနံပါတ်: <code>{masked_target}</code>\n"
+            f"📱 ဖုန်းနံပါတ်: <code>{target_phone}</code>\n"
             f"🕒 အချိန်: {get_mm_time()}\n"
             f"🙏 Easy Data ကို ယုံကြည်စွာ အားပေးသည့်အတွက် ကျေးဇူးတင်ပါသည်။"
         )
         data_bot.send_message(PROOF_CHANNEL_ID, channel_msg, parse_mode="HTML")
     except Exception as e:
         print("Channel Proof Post Error:", e)
+
 
 def get_mm_now():
     return datetime.utcnow() + timedelta(hours=6, minutes=30)
