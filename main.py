@@ -455,7 +455,9 @@ def verify_receipt_with_ocr_space(image_bytes, filename, expected_amount, expect
 
     if not parsed_text:
         return False, f"OCR ဖတ်မရပါ ({last_err})", expected_tid_last6, None
-
+    mm_to_en = str.maketrans("၀၁၂၃၄၅၆၇၈၉", "0123456789")
+    parsed_text = parsed_text.translate(mm_to_en)
+    
     clean_text = parsed_text.replace(",", "")
     lower_text = clean_text.lower()
 
