@@ -1053,5 +1053,67 @@
     }
     function logout() { currentUser=null; if(autoRefreshTimer) clearInterval(autoRefreshTimer); document.getElementById('main-screen').classList.add('hidden'); document.getElementById('bottom-nav').classList.add('hidden'); document.getElementById('auth-screen').classList.remove('hidden'); }
 </script>
+    <!-- App Update Popup -->
+<div id="updatePopupOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:99999; justify-content:center; align-items:center; padding:16px;">
+  <div style="background:#ffffff; width:100%; max-width:340px; border-radius:18px; padding:20px; box-shadow:0 10px 30px rgba(0,0,0,0.25); font-family:sans-serif;">
+    
+    <!-- Header -->
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+      <div style="font-size:17px; font-weight:bold; color:#0b57d0;">
+        👻 APP UPDATE 👻
+      </div>
+      <button onclick="closeUpdatePopup()" style="background:#fce8e6; color:#d93025; border:none; width:30px; height:30px; border-radius:50%; font-size:16px; font-weight:bold; cursor:pointer; display:flex; align-items:center; justify-content:center;">
+        ×
+      </button>
+    </div>
+
+    <!-- Body Box -->
+    <div style="background:#f8f9fa; border-radius:12px; padding:14px; text-align:center;">
+      <p style="margin:0 0 12px 0; font-size:14px; color:#333;">
+        အောက်ပါ Link ကိုနှိပ်ရန်
+      </p>
+      
+      <button onclick="downloadNewApp()" style="width:100%; background:#0b57d0; color:#ffffff; border:none; padding:12px 16px; border-radius:10px; font-size:15px; font-weight:bold; cursor:pointer;">
+        App Download (v1.0.3)
+      </button>
+      
+      <p style="margin:10px 0 0 0; font-size:11px; color:#666;">
+        * တစ်ကြိမ် Download ပြီးပါက ဤစာမျက်နှာ ထပ်ပေါ်တော့မည် မဟုတ်ပါ။
+      </p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const LATEST_APP_VERSION = "1.0.3";
+  const APK_DOWNLOAD_URL = "https://github.com/chittel59810-commits/Data-Seller/releases/download/v1.0/Easy.Data.apk";
+
+  // App ဖွင့်လိုက်တာနဲ့ Version 1.0.3 ကို ဒေါင်းပြီးပြီလား စစ်မယ်
+  window.addEventListener("load", function() {
+    const downloadedVersion = localStorage.getItem("easydata_downloaded_version");
+    if (downloadedVersion !== LATEST_APP_VERSION) {
+      document.getElementById("updatePopupOverlay").style.display = "flex";
+    }
+  });
+
+  // App Download ခလုတ်နှိပ်ရင်
+  function downloadNewApp() {
+    // 1.0.3 ကို ဒေါင်းပြီးပြီလို့ မှတ်ထားမယ် (နောက်ထပ် ထပ်မပေါ်အောင်)
+    localStorage.setItem("easydata_downloaded_version", LATEST_APP_VERSION);
+    
+    // Popup ကို ပိတ်မယ်
+    document.getElementById("updatePopupOverlay").style.display = "none";
+    
+    // APK ဒေါင်းလုဒ်ဆွဲမယ်
+    window.location.href = APK_DOWNLOAD_URL;
+  }
+
+  // အနီရောင် × ခလုတ်နှိပ်ပြီး ပိတ်ရင်
+  function closeUpdatePopup() {
+    document.getElementById("updatePopupOverlay").style.display = "none";
+  }
+</script>
+    
 </body>
 </html>
