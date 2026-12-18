@@ -135,7 +135,7 @@ def post_order_proof_to_channel(pkg_name, target_phone, title="✅ Order ပိ�
         )
         markup = InlineKeyboardMarkup()
         markup.add(
-            InlineKeyboardButton("🛒 Easy Data App မှ ဝယ်ယူရန်", url=f"{WEB_URL}/app")
+                    InlineKeyboardButton("🛒 Easy Data App မှ ဝယ်ယူရန်", url="https://data-seller-1.onrender.com/app")
         )
         data_bot.send_message(PROOF_CHANNEL_ID, channel_msg, parse_mode="HTML", reply_markup=markup)
     except Exception as e:
